@@ -125,6 +125,7 @@ Infinity is a native Windows application built with C#, WinUI, Windows App SDK, 
 
 - Windows 11
 - Visual Studio with desktop C++ and Windows application development tooling, or the equivalent .NET and MSBuild workloads
+- Windows SDK 10.0.28000 for native builds
 - The .NET SDK selected by [`global.json`](global.json)
 - Access to the private Elysium Studio GitHub Packages feed
 
@@ -147,7 +148,14 @@ dotnet restore Infinity.Tests/Infinity.Tests.csproj -p:Platform=x64
 dotnet test Infinity.Tests/Infinity.Tests.csproj -c Release -p:Platform=x64 --no-restore
 ```
 
-GitHub Actions runs the same tests for every pull request and every push to `main`, retaining TRX results and Cobertura coverage for 14 days. The workflow uses the `ELYSIUM_PACKAGES_TOKEN` repository secret for the private feed and falls back to `GITHUB_TOKEN` when the repository has direct package access.
+Build and run the native platform tests from a Visual Studio developer shell:
+
+```powershell
+msbuild Infinity.Tests/Native/Infinity.Tests.Native.vcxproj /p:Configuration=Release /p:Platform=x64 /m /nologo
+./Infinity.Tests/Native/x64/Release/Infinity.Tests.Native.exe Infinity.Platform.Windows.Native/x64/Release/Infinity.Platform.Windows.Native.dll
+```
+
+GitHub Actions runs the managed and native tests for every pull request and every push to `main`, retaining TRX results and Cobertura coverage for 14 days. The workflow uses the `ELYSIUM_PACKAGES_TOKEN` repository secret for the private feed and falls back to `GITHUB_TOKEN` when the repository has direct package access.
 
 ## Feedback and support
 

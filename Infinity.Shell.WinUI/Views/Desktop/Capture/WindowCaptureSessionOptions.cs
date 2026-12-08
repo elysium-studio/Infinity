@@ -10,8 +10,13 @@ internal static unsafe class WindowCaptureSessionOptions
 {
     public static void Apply(GraphicsCaptureSession session, bool borderless)
     {
-        session.IsCursorCaptureEnabled = false;
-        if (ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.GraphicsCaptureSession", "IsBorderRequired"))
+        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 19041))
+        {
+            session.IsCursorCaptureEnabled = false;
+        }
+
+        if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 20348) &&
+            ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.GraphicsCaptureSession", "IsBorderRequired"))
         {
             session.IsBorderRequired = !borderless;
         }

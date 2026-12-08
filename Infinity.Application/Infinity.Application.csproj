@@ -9,7 +9,7 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Elysium.Application.Abstractions" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Platform.Abstractions" Version="$(ElysiumVersion)" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.10" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Infinity.Application.Abstractions\Infinity.Application.Abstractions.csproj" />

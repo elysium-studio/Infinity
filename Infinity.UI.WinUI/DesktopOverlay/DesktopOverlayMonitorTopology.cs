@@ -26,14 +26,14 @@ internal sealed class DesktopOverlayMonitorTopology
         DesktopOverlayMonitor activeDisplay = monitors[monitorIndex];
         if (!spanningEnabled)
         {
-            return CreateSpan([activeDisplay]);
+            return CreateSpan(new[] { activeDisplay });
         }
 
         List<DesktopOverlayMonitor> compatible = [.. monitors.Where(monitor => IsCompatible(activeDisplay, monitor)).OrderBy(monitor => monitor.Bounds.X)];
         int activeIndex = compatible.FindIndex(monitor => monitor.Handle == activeMonitor);
         if (activeIndex < 0)
         {
-            return CreateSpan([activeDisplay]);
+            return CreateSpan(new[] { activeDisplay });
         }
 
         int firstIndex = activeIndex;

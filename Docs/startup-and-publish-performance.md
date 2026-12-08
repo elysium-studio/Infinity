@@ -4,11 +4,11 @@ Infinity already publishes with Native AOT, self-contained deployment, invariant
 
 ## Optional Windows App SDK components
 
-`Build/WindowsAppSdkFeatures.props` excludes the unused AI, ML, MachineLearning, and Widgets package assets from both WinUI projects. The explicit references override the transitive references from the Windows App SDK metapackage and Elysium. The packages remain in the dependency graph, but their compile, runtime, native, and build assets are not consumed.
+`Build/WindowsAppSdkFeatures.props` excludes the unused AI, ML, MachineLearning, Search, and Widgets package assets from both WinUI projects. The explicit references override the transitive references from the Windows App SDK metapackage and Elysium. The packages remain in the dependency graph, but their compile, runtime, native, and build assets are not consumed.
 
 WinUI, Foundation, InteractiveExperiences, DirectWrite, Win2D, and the runtime resource needed by the existing self-contained deployment remain included. No DLLs are deleted from published output by a post-publish script. Excluding the component build assets also keeps their activation entries out of the generated self-contained manifest.
 
-The versions in this file match Windows App SDK 2.2.0. Review them when upgrading the SDK, and recheck both native dependencies and application usage before adding or excluding a component.
+The versions in this file match Windows App SDK 2.7.0. Review them when upgrading the SDK, and recheck both native dependencies and application usage before adding or excluding a component.
 
 For a comparison with the complete SDK payload, restore and publish with `-p:InfinityIncludeOptionalWindowsAppSdkComponents=true`. Omit that property to use the smaller payload. Always compare fresh output directories: publishing over an old directory can leave obsolete DLLs behind.
 

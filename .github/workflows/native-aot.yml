@@ -19,33 +19,43 @@ concurrency:
 
 jobs:
   native-build:
-    name: Native C++ build (x64)
+    name: Native C++ build and tests (x64)
     runs-on: windows-latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up NuGet
-        uses: NuGet/setup-nuget@v2
-
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Restore native packages
-        run: >-
-          nuget restore Infinity.Platform.Windows.Native/packages.config
-          -PackagesDirectory packages
-          -Source https://api.nuget.org/v3/index.json
-          -NonInteractive
+      - name: Install Windows SDK 10.0.28000
+        shell: pwsh
+        run: |
+          $sdkHeaders = "${env:ProgramFiles(x86)}\Windows Kits\10\Include\10.0.28000.0\um\Windows.h"
+          if (Test-Path -LiteralPath $sdkHeaders) {
+            return
+          }
 
-      - name: Build native component
+          $installer = Join-Path $env:RUNNER_TEMP "winsdksetup.exe"
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/?linkid=2389013" -OutFile $installer
+          $process = Start-Process -FilePath $installer -ArgumentList "/quiet", "/norestart", "/features", "OptionId.DesktopCPPx64" -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -notin @(0, 3010) -or -not (Test-Path -LiteralPath $sdkHeaders)) {
+            throw "Windows SDK installation failed with exit code $($process.ExitCode)."
+          }
+
+      - name: Build native component and tests
         run: >-
-          msbuild Infinity.Platform.Windows.Native/Infinity.Platform.Windows.Native.vcxproj
+          msbuild Infinity.Tests/Native/Infinity.Tests.Native.vcxproj
           /p:Configuration=Release
           /p:Platform=x64
           /m
           /nologo
+
+      - name: Run native tests
+        run: >-
+          ./Infinity.Tests/Native/x64/Release/Infinity.Tests.Native.exe
+          Infinity.Platform.Windows.Native/x64/Release/Infinity.Platform.Windows.Native.dll
 
       - name: Verify native output
         shell: pwsh
@@ -80,7 +90,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 11.0.100-preview.6.26359.118
+          global-json-file: global.json
 
       - name: Download native component
         uses: actions/download-artifact@v4

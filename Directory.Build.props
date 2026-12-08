@@ -1,6 +1,14 @@
 <Project>
     <PropertyGroup>
-        <ElysiumVersion>0.1.0-preview.112</ElysiumVersion>
+        <ElysiumVersion>0.1.0-preview.115</ElysiumVersion>
+        <InfinityWindowsSdkTargetVersion>10.0.28000.0</InfinityWindowsSdkTargetVersion>
         <LangVersion>preview</LangVersion>
     </PropertyGroup>
+    <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.vcxproj'">
+        <WindowsTargetPlatformVersion>$(InfinityWindowsSdkTargetVersion)</WindowsTargetPlatformVersion>
+    </PropertyGroup>
+    <!-- .NET SDK 11.0.101 does not register the 28000 targeting pack. -->
+    <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+        <WindowsSdkSupportedTargetPlatformVersion Include="$(InfinityWindowsSdkTargetVersion)" WindowsSdkPackageVersion="10.0.28000.87" MinimumNETVersion="11.0" />
+    </ItemGroup>
 </Project>

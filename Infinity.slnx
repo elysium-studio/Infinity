@@ -45,6 +45,10 @@
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="*|ARM64" Project="ARM64" />
   </Project>
+  <Project Path="Infinity.Tests/Native/Infinity.Tests.Native.vcxproj" Id="9a1c130a-51d0-4be0-982f-34626a4d2ec4">
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|ARM64" Project="ARM64" />
+  </Project>
   <Project Path="Infinity.UI.WinUI/Infinity.UI.WinUI.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="*|ARM64" Project="ARM64" />

@@ -85,7 +85,7 @@ public sealed class DesktopOverviewLayoutPresenter(
     public void SetPageReorderState(DesktopPageReorderPreviewState? state, int monitorOriginX, int monitorOriginY, double spacingProgress, TimeSpan? transitionDuration)
     {
         pageReorderState = state;
-        IReadOnlyList<TrackedWindow> windows = [..windowCollection.AllTrackedWindows];
+        TrackedWindow[] windows = [.. windowCollection.AllTrackedWindows];
         previews.SetPageReorderState(state, windows, workspace.Width);
         foreach (TrackedWindow window in windows)
         {

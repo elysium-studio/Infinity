@@ -1,15 +1,30 @@
 #include <windows.h>
 #include <cassert>
+#include <cstring>
 #include <cstdio>
 
 using GetIcon = int(__stdcall*)(HWND, int, unsigned char**, int*, int*);
 using FreeIcon = void(__stdcall*)(unsigned char*);
 
-int wmain(int argc, wchar_t** argv)
+void RunWindowIconTests(const wchar_t* libraryPath)
 {
-    assert(argc == 2);
-    HMODULE library = LoadLibraryW(argv[1]);
+    HMODULE library = LoadLibraryW(libraryPath);
     assert(library != nullptr);
+    constexpr const char* exports[] = {
+        "ApplicationCatalog_Enumerate",
+        "ApplicationCatalog_Free",
+        "ApplicationCatalog_GetIcon",
+        "ApplicationCatalog_FreeIcon",
+        "ApplicationLauncher_Launch",
+        "ContentDragProbe_Create",
+        "ContentDragProbe_Poll",
+        "ContentDragProbe_Destroy",
+        "WindowIcon_GetIcon"
+    };
+    for (const char* name : exports)
+    {
+        assert(GetProcAddress(library, name) != nullptr);
+    }
     GetIcon getIcon = reinterpret_cast<GetIcon>(GetProcAddress(library, "WindowIcon_GetIcon"));
     FreeIcon freeIcon = reinterpret_cast<FreeIcon>(GetProcAddress(library, "ApplicationCatalog_FreeIcon"));
     assert(getIcon != nullptr && freeIcon != nullptr);
@@ -58,5 +73,4 @@ int wmain(int argc, wchar_t** argv)
     UnregisterClassW(windowClass.lpszClassName, windowClass.hInstance);
     FreeLibrary(library);
     puts("Window icon tests passed: title icon, class fallback, alpha, borrowed-handle lifetime, invalid input.");
-    return 0;
 }

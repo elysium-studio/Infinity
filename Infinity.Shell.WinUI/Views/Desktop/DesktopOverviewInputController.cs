@@ -213,7 +213,7 @@ public sealed class DesktopOverviewInputController(
 
             if (navigationHandle != 0 && windowCollection.TryGetTrackedWindow(navigationHandle, out _))
             {
-                selectedHandles = [navigationHandle];
+                selectedHandles = new[] { navigationHandle };
             }
         }
 

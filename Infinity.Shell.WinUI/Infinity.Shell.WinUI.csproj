@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net11.0-windows10.0.22000.0</TargetFramework>
+		<TargetFramework>net11.0-windows$(InfinityWindowsSdkTargetVersion)</TargetFramework>
 		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
 		<RootNamespace>Infinity.Shell.WinUI</RootNamespace>
 		<AssemblyName>Infinity</AssemblyName>
@@ -38,9 +38,9 @@
 		<PRIResource Include="Strings\**\*.resw" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="CommunityToolkit.WinUI.Behaviors" Version="8.3.260402-preview2" />
-		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.260402-preview2" />
-		<PackageReference Include="CommunityToolkit.WinUI.Triggers" Version="8.3.260402-preview2" />
+		<PackageReference Include="CommunityToolkit.WinUI.Behaviors" Version="8.3.261203" />
+		<PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261203" />
+		<PackageReference Include="CommunityToolkit.WinUI.Triggers" Version="8.3.261203" />
 		<PackageReference Include="Elysium.Application" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Application.Abstractions" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Application.DependencyInjection" Version="$(ElysiumVersion)" />
@@ -56,21 +56,21 @@
 		<PackageReference Include="Elysium.Updates" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Updates.Abstractions" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Updates.DependencyInjection" Version="$(ElysiumVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.10" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
 		<PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2270" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.2.0" />
-		<PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.2.0" GeneratePathProperty="true" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+		<PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" GeneratePathProperty="true" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.1" />
-		<PackageReference Include="Velopack" Version="1.2.0" />
-		<PackageReference Include="WinUIEx" Version="2.9.2" />
+		<PackageReference Include="Velopack" Version="1.2.161" />
+		<PackageReference Include="WinUIEx" Version="2.9.3" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Infinity.Application.DependencyInjection\Infinity.Application.DependencyInjection.csproj" />
 		<ProjectReference Include="..\Infinity.Platform.DependencyInjection.Windows\Infinity.Platform.Windows.DependencyInjection.csproj" />
 		<ProjectReference Include="..\Infinity.Platform.Windows\Infinity.Platform.Windows.csproj" />
 		<ProjectReference Include="..\Infinity.Shell\Infinity.Shell.csproj" />
-		<ProjectReference Include="..\Infinity.UI.WinUI\Infinity.UI.WinUI.csproj" />
+		<ProjectReference Include="..\Infinity.UI.WinUI\Infinity.UI.WinUI.csproj" GlobalPropertiesToRemove="WindowsAppSDKSelfContained" />
 		<Content Include="..\Infinity.Platform.Windows.Native\$(Platform)\$(Configuration)\Infinity.Platform.Windows.Native.dll">
 			<Link>Infinity.Platform.Windows.Native.dll</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

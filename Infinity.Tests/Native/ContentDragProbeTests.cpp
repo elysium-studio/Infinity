@@ -1,7 +1,8 @@
 #include "../../Infinity.Platform.Windows.Native/ContentDragProbe.cpp"
 #include <cassert>
+#include <cstdio>
 
-int main()
+void RunContentDragProbeTests()
 {
     ContentDragProbe* probe = new ContentDragProbe();
     void* queried = nullptr;
@@ -35,5 +36,5 @@ int main()
     assert(ContentDragProbe_Poll(nullptr) == 0);
     ContentDragProbe_Destroy(nullptr);
     assert(ProbeWindowProc(nullptr, WM_MOUSEACTIVATE, 0, 0) == MA_NOACTIVATE);
-    return 0;
+    puts("Content drag probe tests passed: COM identity, drag state, null input, window activation.");
 }

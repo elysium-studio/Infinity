@@ -16,7 +16,8 @@ public sealed class WindowCaptureAccess(
 
     private async Task<bool> RequestAsync()
     {
-        if (!ApiInformation.IsMethodPresent("Windows.Graphics.Capture.GraphicsCaptureAccess", "RequestAccessAsync"))
+        if (!OperatingSystem.IsWindowsVersionAtLeast(10, 0, 20348) ||
+            !ApiInformation.IsMethodPresent("Windows.Graphics.Capture.GraphicsCaptureAccess", "RequestAccessAsync"))
         {
             return false;
         }
