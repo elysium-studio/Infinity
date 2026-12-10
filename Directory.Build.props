@@ -1,6 +1,6 @@
 <Project>
     <PropertyGroup>
-        <ElysiumVersion>0.1.0-preview.115</ElysiumVersion>
+        <ElysiumVersion>0.1.0-preview.118</ElysiumVersion>
         <InfinityWindowsSdkTargetVersion>10.0.28000.0</InfinityWindowsSdkTargetVersion>
         <LangVersion>preview</LangVersion>
     </PropertyGroup>
