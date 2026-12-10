@@ -40,7 +40,7 @@ public sealed class DesktopDragBoundaryCalculatorTests
 
         public bool IsPageCentered(int page) => page == 0;
 
-        public void NavigateToPage(int page) => PageChanged?.Invoke(page);
+        public void NavigateToPage(int page, bool showOverview = false) => PageChanged?.Invoke(page);
 
         public void SetMaxPages(int? maxPages)
         {

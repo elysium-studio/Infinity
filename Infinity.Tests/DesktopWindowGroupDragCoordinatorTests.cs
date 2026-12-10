@@ -164,7 +164,7 @@ public sealed partial class DesktopWindowGroupDragCoordinatorTests
 
         public void SetMaxPages(int? maxPages) => MaxPages = maxPages;
 
-        public void NavigateToPage(int page) => PageChanged?.Invoke(page);
+        public void NavigateToPage(int page, bool showOverview = false) => PageChanged?.Invoke(page);
 
         public void Start()
         {
@@ -178,7 +178,7 @@ public sealed partial class DesktopWindowGroupDragCoordinatorTests
     private sealed partial class TestScroller :
         IScroller
     {
-        public event EventHandler? ScrollStarted
+        public event Action? OverviewRequested
         {
             add { }
             remove { }
@@ -212,7 +212,7 @@ public sealed partial class DesktopWindowGroupDragCoordinatorTests
         {
         }
 
-        public void ScrollTo(double offset, bool animate = true) => ScrollStopped?.Invoke(this, EventArgs.Empty);
+        public void ScrollTo(double offset, bool animate = true, bool showOverview = false) => ScrollStopped?.Invoke(this, EventArgs.Empty);
 
         public void Start()
         {

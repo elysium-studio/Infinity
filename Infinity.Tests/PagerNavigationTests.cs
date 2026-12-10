@@ -7,15 +7,18 @@ namespace Infinity.Tests;
 
 public sealed partial class PagerNavigationTests
 {
-    [Fact]
-    public void NavigateToPageSuppressesForegroundFollowBeforeScrolling()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NavigateToPageSuppressesForegroundFollowBeforeScrolling(bool showOverview)
     {
         List<string> operations = [];
         TestForegroundWindowCoordinator foregroundCoordinator = new(operations);
         TestNavigationScroller scroller = new(operations);
         Pager pager = new(new WindowStore(), new PanState(), scroller, new TestWorkspace(), foregroundCoordinator, NullLogger<Pager>.Instance);
-        pager.NavigateToPage(2);
+        pager.NavigateToPage(2, showOverview);
         Assert.Equal(["SuppressForegroundFollow", "ScrollTo:2000"], operations);
+        Assert.Equal(showOverview, scroller.RequestedOverview);
     }
 
     [Fact]
@@ -42,11 +45,17 @@ public sealed partial class PagerNavigationTests
     private sealed partial class TestNavigationScroller(List<string> operations) :
         IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event Action? OverviewRequested
+        {
+            add { }
+            remove { }
+        }
 
         public event EventHandler? ScrollStopped;
 
         public double VisualOffset { get; private set; }
+
+        public bool RequestedOverview { get; private set; }
 
         public void CancelNavigation()
         {
@@ -70,15 +79,18 @@ public sealed partial class PagerNavigationTests
         {
         }
 
-        public void ScrollTo(double offset, bool animate = true)
+        public void ScrollTo(double offset, bool animate = true, bool showOverview = false)
         {
             operations.Add($"ScrollTo:{offset}");
             VisualOffset = offset;
+            RequestedOverview = showOverview;
         }
 
         public void SetVisualOffset(double offset) => VisualOffset = offset;
 
-        public void Start() => ScrollStarted?.Invoke(this, EventArgs.Empty);
+        public void Start()
+        {
+        }
 
         public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
     }

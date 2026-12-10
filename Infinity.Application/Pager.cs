@@ -49,13 +49,13 @@ public sealed class Pager(IWindowStore repository,
         return Math.Abs(coordinator.VisualOffset - targetOffset) < 0.5;
     }
 
-    public void NavigateToPage(int page)
+    public void NavigateToPage(int page, bool showOverview = false)
     {
         int targetPage = NormalizePage(page);
         logger.LogInformation("Navigating to page {Page}", targetPage);
         double targetOffset = targetPage * workspace.Width;
         foregroundWindowCoordinator.SuppressForegroundFollow();
-        coordinator.ScrollTo(targetOffset);
+        coordinator.ScrollTo(targetOffset, showOverview: showOverview);
     }
 
     private int NormalizePage(int page)

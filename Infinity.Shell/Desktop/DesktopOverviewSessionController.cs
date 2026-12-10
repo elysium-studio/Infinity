@@ -31,8 +31,6 @@ public sealed class DesktopOverviewSessionController
 
     private bool isWindowSelectionNavigationPending;
 
-    private bool isSelectionNavigationStarting;
-
     private bool navigateToSettingsAfterClose;
 
     private bool isOpen;
@@ -68,7 +66,7 @@ public sealed class DesktopOverviewSessionController
         this.settingsNavigator = settingsNavigator;
         pointer.ScrollDeltaReceived += HandleScrollDeltaReceived;
         pointer.MiddleButtonClicked += HandleMiddleButtonClicked;
-        scroller.ScrollStarted += HandleScrollerScrollStarted;
+        scroller.OverviewRequested += HandleScrollerOverviewRequested;
         scroller.ScrollStopped += HandleScrollerScrollStopped;
         gestureSource.SessionStarted += HandleGestureSessionStarted;
         gestureSource.SessionEnded += HandleGestureSessionEnded;
@@ -175,17 +173,10 @@ public sealed class DesktopOverviewSessionController
         isWindowSelectionNavigationPending = false;
         isReadyToClose = false;
         isCompletionRequested = true;
-        isSelectionNavigationStarting = true;
         PublishState();
-        try
-        {
-            windowNavigationCoordinator.NavigateTo(handle);
-            isWindowSelectionNavigationPending = windowNavigationCoordinator.NavigationTargetPage >= 0;
-        }
-        finally
-        {
-            isSelectionNavigationStarting = false;
-        }
+
+        windowNavigationCoordinator.NavigateTo(handle);
+        isWindowSelectionNavigationPending = windowNavigationCoordinator.NavigationTargetPage >= 0;
     }
 
     public void SelectPage(int page)
@@ -207,16 +198,9 @@ public sealed class DesktopOverviewSessionController
         isWindowSelectionNavigationPending = false;
         isReadyToClose = false;
         isCompletionRequested = true;
-        isSelectionNavigationStarting = true;
         PublishState();
-        try
-        {
-            pager.NavigateToPage(page);
-        }
-        finally
-        {
-            isSelectionNavigationStarting = false;
-        }
+
+        pager.NavigateToPage(page);
     }
 
     public void NavigateToSettings()
@@ -296,9 +280,9 @@ public sealed class DesktopOverviewSessionController
         }
     }
 
-    private void HandleScrollerScrollStarted(object? sender, EventArgs args)
+    private void HandleScrollerOverviewRequested()
     {
-        if (!isSelectionNavigationStarting)
+        if (modifierKeyState.IsActive)
         {
             BeginPreview();
         }
@@ -397,7 +381,6 @@ public sealed class DesktopOverviewSessionController
         isDesktopPreviewExitAnimationCompleted = false;
         isPageSelectionNavigationPending = false;
         isWindowSelectionNavigationPending = false;
-        isSelectionNavigationStarting = false;
     }
 
     private void PublishState()

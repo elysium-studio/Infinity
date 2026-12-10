@@ -24,6 +24,7 @@ public sealed class WindowPageJumperTests
         Assert.True(store.TryGet(applicationWindow, out TrackedWindow movedWindow));
         Assert.Equal(1000, movedWindow.CanvasX);
         Assert.Equal(1, pager.CurrentPage);
+        Assert.True(pager.RequestedOverview);
     }
 
     private sealed class TestForegroundWindowSource(IntPtr handle) :
@@ -49,11 +50,14 @@ public sealed class WindowPageJumperTests
 
         public int? MaxPages => null;
 
+        public bool RequestedOverview { get; private set; }
+
         public bool IsPageCentered(int page) => CurrentPage == page;
 
-        public void NavigateToPage(int page)
+        public void NavigateToPage(int page, bool showOverview = false)
         {
             CurrentPage = page;
+            RequestedOverview = showOverview;
             PageChanged?.Invoke(page);
         }
 

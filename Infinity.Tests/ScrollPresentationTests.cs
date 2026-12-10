@@ -82,7 +82,7 @@ public sealed class ScrollPresentationTests
         QueuedDeltaScrollMotion easingMotion = new();
         QueuedDeltaScrollMotion navigationMotion = new();
         using Scroller scroller = CreateScroller(state, store, mover, presentationSession, source: source, easingMotion: easingMotion, navigationMotion: navigationMotion, pageCenterTargetResolver: new TestPageCenterTargetResolver(pageWidth: 1000));
-        scroller.ScrollStarted += (_, _) => presentationSession.Begin();
+        scroller.OverviewRequested += presentationSession.Begin;
         scroller.Start();
         source.RaiseScroll(-120);
         scroller.OnTick();
@@ -346,21 +346,57 @@ public sealed class ScrollPresentationTests
     }
 
     [Fact]
-    public void ProgrammaticNavigationDoesNotStartFollowUpCentering()
+    public void ProgrammaticNavigationMovesWindowsWithoutOpeningOverview()
     {
         WindowStore store = new();
+        store.Add(CreateWindow(600));
         PanState state = new();
         state.SetMaxOffset(2000);
         TestWindowMover mover = new();
         QueuedDeltaScrollMotion navigationMotion = new();
-        using Scroller scroller = CreateScroller(state, store, mover, navigationMotion: navigationMotion, pageCenterTargetResolver: new FixedPageCenterTargetResolver(1000));
+        ScrollPresentationSession presentationSession = new();
+        using Scroller scroller = CreateScroller(state, store, mover, presentationSession, navigationMotion: navigationMotion, pageCenterTargetResolver: new FixedPageCenterTargetResolver(1000));
+        scroller.OverviewRequested += presentationSession.Begin;
         int stoppedCount = 0;
         scroller.ScrollStopped += (_, _) => stoppedCount++;
         scroller.ScrollTo(600);
         scroller.OnTick();
         Assert.Equal(600, state.Offset);
+        Assert.False(presentationSession.IsActive);
+        Assert.Equal(((nint)1, 0), Assert.Single(mover.Moves));
         Assert.False(navigationMotion.IsActive);
         Assert.Equal(1, stoppedCount);
+    }
+
+    [Fact]
+    public void ShortcutNavigationOpensOverviewDuringProgrammaticNavigation()
+    {
+        PanState state = new();
+        state.SetMaxOffset(2000);
+        ScrollPresentationSession session = new();
+        using Scroller scroller = CreateScroller(state, new WindowStore(), new TestWindowMover(), session, navigationMotion: new QueuedDeltaScrollMotion());
+        scroller.OverviewRequested += session.Begin;
+        scroller.ScrollTo(1000);
+        Assert.False(session.IsActive);
+
+        scroller.ScrollTo(2000, showOverview: true);
+        scroller.OnTick();
+        Assert.True(session.IsActive);
+        Assert.Equal(2000, state.Offset);
+    }
+
+    [Fact]
+    public void DelayedWheelMomentumDoesNotOpenAnOverview()
+    {
+        ScrollPresentationSession session = new();
+        TestScrollInputSource source = new();
+        using Scroller scroller = CreateScroller(new PanState(), new WindowStore(), new TestWindowMover(), session, source: source);
+        scroller.OverviewRequested += session.Begin;
+        scroller.Start();
+
+        source.RaiseVelocity(5);
+
+        Assert.False(session.IsActive);
     }
 
     private static Scroller CreateScroller(PanState state,

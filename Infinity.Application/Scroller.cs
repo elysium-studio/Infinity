@@ -60,7 +60,7 @@ public sealed class Scroller(IPanState state,
 
     private Timer? moveGuardReleaseTimer;
 
-    public event EventHandler? ScrollStarted;
+    public event Action? OverviewRequested;
 
     public event EventHandler? ScrollStopped;
 
@@ -198,7 +198,7 @@ public sealed class Scroller(IPanState state,
         }
     }
 
-    public void ScrollTo(double offset, bool animate = true)
+    public void ScrollTo(double offset, bool animate = true, bool showOverview = false)
     {
         isInputCenteringPending = false;
         inputNavigationTarget = null;
@@ -210,9 +210,9 @@ public sealed class Scroller(IPanState state,
                 return;
             }
 
-            if (!IsMotionActive())
+            if (showOverview)
             {
-                ScrollStarted?.Invoke(this, EventArgs.Empty);
+                OverviewRequested?.Invoke();
             }
 
             easingMotion.Reset();
@@ -331,8 +331,6 @@ public sealed class Scroller(IPanState state,
         ScrollStopped?.Invoke(this, EventArgs.Empty);
     }
 
-    private bool IsMotionActive() => easingMotion.IsActive || navigationMotion.IsActive || momentumMotion.IsActive || isSpinging;
-
     private void ScheduleMoveGuardRelease()
     {
         if (moveGuardReleaseTimer is null)
@@ -361,15 +359,15 @@ public sealed class Scroller(IPanState state,
         }
 
         bool wasPresentationActive = presentationSession.IsActive;
-        if (!IsMotionActive())
+        if (!wasPresentationActive)
         {
-            ScrollStarted?.Invoke(this, EventArgs.Empty);
-        }
+            OverviewRequested?.Invoke();
 
-        if (!wasPresentationActive && presentationSession.IsActive)
-        {
-            DispatchInputCallback(startTimer, "scroll input");
-            return;
+            if (presentationSession.IsActive)
+            {
+                DispatchInputCallback(startTimer, "scroll input");
+                return;
+            }
         }
 
         if (nativeScrollDelta % StandardWheelDelta == 0)
@@ -392,11 +390,6 @@ public sealed class Scroller(IPanState state,
         if (dragGuard.IsAnyDragging && !presentationSession.IsActive)
         {
             return;
-        }
-
-        if (!IsMotionActive())
-        {
-            ScrollStarted?.Invoke(this, EventArgs.Empty);
         }
 
         isInputCenteringPending = true;

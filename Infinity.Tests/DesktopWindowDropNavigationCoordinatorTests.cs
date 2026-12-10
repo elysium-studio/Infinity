@@ -61,7 +61,7 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
 
         public bool IsPageCentered(int page) => page == CenteredPage;
 
-        public void NavigateToPage(int page)
+        public void NavigateToPage(int page, bool showOverview = false)
         {
             NavigatedPage = page;
             PageChanged?.Invoke(page);

@@ -90,7 +90,7 @@ public sealed partial class DesktopPageArrangementCoordinatorTests
     private sealed partial class TestScroller :
         IScroller
     {
-        public event EventHandler? ScrollStarted
+        public event Action? OverviewRequested
         {
             add { }
             remove { }
@@ -124,7 +124,7 @@ public sealed partial class DesktopPageArrangementCoordinatorTests
         {
         }
 
-        public void ScrollTo(double offset, bool animate = true) => ScrollStopped?.Invoke(this, EventArgs.Empty);
+        public void ScrollTo(double offset, bool animate = true, bool showOverview = false) => ScrollStopped?.Invoke(this, EventArgs.Empty);
 
         public void Start()
         {

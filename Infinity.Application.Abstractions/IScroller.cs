@@ -3,7 +3,7 @@ namespace Infinity.Application.Abstractions;
 public interface IScroller :
     IDisposable
 {
-    event EventHandler? ScrollStarted;
+    event Action? OverviewRequested;
 
     event EventHandler? ScrollStopped;
 
@@ -19,7 +19,7 @@ public interface IScroller :
 
     void Reset();
 
-    void ScrollTo(double offset, bool animate = true);
+    void ScrollTo(double offset, bool animate = true, bool showOverview = false);
 
     void Start();
 

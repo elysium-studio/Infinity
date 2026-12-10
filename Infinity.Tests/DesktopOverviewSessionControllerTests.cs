@@ -44,10 +44,21 @@ public sealed partial class DesktopOverviewSessionControllerTests
     }
 
     [Fact]
-    public void ScrollerStartBeginsAnOpenPresentationSession()
+    public void OverviewRequestWithoutModifiersDoesNotOpenPresentation()
     {
         SessionFixture fixture = new();
-        fixture.Scroller.RaiseStarted();
+        fixture.Scroller.RaiseOverviewRequested();
+        Assert.False(fixture.PresentationSession.IsActive);
+        Assert.False(fixture.Controller.State.IsOpen);
+        Assert.False(fixture.GlanceBridge.IsDesktopOverviewVisible);
+    }
+
+    [Fact]
+    public void OverviewRequestWithModifiersBeginsAnOpenPresentationSession()
+    {
+        SessionFixture fixture = new();
+        fixture.ModifierKeyState.IsActive = true;
+        fixture.Scroller.RaiseOverviewRequested();
         Assert.True(fixture.PresentationSession.IsActive);
         Assert.True(fixture.Controller.State.IsOpen);
         Assert.True(fixture.Controller.State.StaysOpen);
@@ -58,7 +69,7 @@ public sealed partial class DesktopOverviewSessionControllerTests
     public void DismissalBecomesReadyOnlyAfterTheExitAnimation()
     {
         SessionFixture fixture = new();
-        fixture.Scroller.RaiseStarted();
+        fixture.Controller.OpenForContentDrag();
         fixture.Controller.DismissPreview();
         Assert.True(fixture.Controller.State.IsCompletionRequested);
         Assert.False(fixture.Controller.State.IsReadyToClose);
@@ -70,7 +81,7 @@ public sealed partial class DesktopOverviewSessionControllerTests
     public void SettingsNavigationRunsAfterThePreviewCompletes()
     {
         SessionFixture fixture = new();
-        fixture.Scroller.RaiseStarted();
+        fixture.Controller.OpenForContentDrag();
         fixture.Controller.NavigateToSettings();
         Assert.Equal(0, fixture.SettingsNavigator.NavigationCount);
         fixture.Controller.NotifyExitAnimationCompleted();
@@ -244,7 +255,7 @@ public sealed partial class DesktopOverviewSessionControllerTests
         {
         }
 
-        public void NavigateToPage(int page) => PageChanged?.Invoke(page);
+        public void NavigateToPage(int page, bool showOverview = false) => PageChanged?.Invoke(page);
 
         public void Start()
         {
@@ -258,13 +269,13 @@ public sealed partial class DesktopOverviewSessionControllerTests
     private sealed partial class TestScroller :
         IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event Action? OverviewRequested;
 
         public event EventHandler? ScrollStopped;
 
         public double VisualOffset => 0;
 
-        public void RaiseStarted() => ScrollStarted?.Invoke(this, EventArgs.Empty);
+        public void RaiseOverviewRequested() => OverviewRequested?.Invoke();
 
         public void CancelNavigation()
         {
@@ -288,7 +299,7 @@ public sealed partial class DesktopOverviewSessionControllerTests
         {
         }
 
-        public void ScrollTo(double offset, bool animate = true)
+        public void ScrollTo(double offset, bool animate = true, bool showOverview = false)
         {
         }
 

@@ -50,6 +50,7 @@ public partial class WindowPageCoordinatorTests
         coordinator.HandleWindowMinimizeStarted(handle);
         coordinator.HandleWindowMinimizeEnded(handle);
         Assert.Equal(1000, scroller.LastTargetOffset);
+        Assert.False(scroller.RequestedOverview);
         Assert.Equal(1, coordinator.NavigationTargetPage);
         Assert.Equal(1000, coordinator.NavigationTargetOffset);
         Assert.Equal(0, activator.ActivationCount);
@@ -170,6 +171,7 @@ public partial class WindowPageCoordinatorTests
         coordinator.HandleForegroundWindowChanged(secondVisualStudioWindow);
         await WaitForAsync(() => scroller.LastTargetOffset.HasValue);
         Assert.Equal(2000, scroller.LastTargetOffset);
+        Assert.False(scroller.RequestedOverview);
         Assert.Equal(secondVisualStudioWindow, coordinator.PendingActivation);
     }
 
@@ -244,11 +246,17 @@ public partial class WindowPageCoordinatorTests
     private partial class TestScroller :
         IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event Action? OverviewRequested
+        {
+            add { }
+            remove { }
+        }
 
         public event EventHandler? ScrollStopped;
 
         public double? LastTargetOffset { get; private set; }
+
+        public bool RequestedOverview { get; private set; }
 
         public double VisualOffset { get; private set; }
 
@@ -276,9 +284,15 @@ public partial class WindowPageCoordinatorTests
         {
         }
 
-        public void ScrollTo(double offset, bool animate = true) => LastTargetOffset = offset;
+        public void ScrollTo(double offset, bool animate = true, bool showOverview = false)
+        {
+            RequestedOverview = showOverview;
+            LastTargetOffset = offset;
+        }
 
-        public void Start() => ScrollStarted?.Invoke(this, EventArgs.Empty);
+        public void Start()
+        {
+        }
 
         public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
     }

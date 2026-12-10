@@ -5,7 +5,11 @@ namespace Infinity.Tests;
 internal sealed partial class TestScroller :
     IScroller
 {
-    public event EventHandler? ScrollStarted;
+    public event Action? OverviewRequested
+    {
+        add { }
+        remove { }
+    }
 
     public event EventHandler? ScrollStopped;
 
@@ -33,9 +37,11 @@ internal sealed partial class TestScroller :
 
     public void Reset() => ResetCount++;
 
-    public void ScrollTo(double offset, bool animate = true) => VisualOffset = offset;
+    public void ScrollTo(double offset, bool animate = true, bool showOverview = false) => VisualOffset = offset;
 
-    public void Start() => ScrollStarted?.Invoke(this, EventArgs.Empty);
+    public void Start()
+    {
+    }
 
     public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
 }

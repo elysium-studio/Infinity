@@ -14,7 +14,7 @@ public interface IPager
 
     void SetMaxPages(int? maxPages);
 
-    void NavigateToPage(int page);
+    void NavigateToPage(int page, bool showOverview = false);
 
     void Start();
 

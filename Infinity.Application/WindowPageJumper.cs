@@ -91,7 +91,7 @@ public sealed class WindowPageJumper(WindowArrowSwitchGesture arrowSwitch,
             return;
         }
 
-        pager.NavigateToPage(targetPage);
+        pager.NavigateToPage(targetPage, showOverview: true);
     }
 
     private void SwitchToPage(int targetPage, bool moveWindow)
@@ -108,7 +108,7 @@ public sealed class WindowPageJumper(WindowArrowSwitchGesture arrowSwitch,
             return;
         }
 
-        pager.NavigateToPage(targetPage);
+        pager.NavigateToPage(targetPage, showOverview: true);
     }
 
     private void JumpForegroundWindow(JumpDirection direction)
@@ -153,7 +153,7 @@ public sealed class WindowPageJumper(WindowArrowSwitchGesture arrowSwitch,
         trackedWindow.CanvasX += delta;
         store.NotifyChanged(windowHandle);
         logger.LogInformation("Window {Handle} jumped to page {Page}", windowHandle, targetPage);
-        pager.NavigateToPage(targetPage);
+        pager.NavigateToPage(targetPage, showOverview: true);
     }
 
     private bool TryGetForegroundWindow(out nint windowHandle, out TrackedWindow trackedWindow)
