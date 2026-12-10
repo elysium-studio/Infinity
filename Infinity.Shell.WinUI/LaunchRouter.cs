@@ -61,7 +61,7 @@ internal sealed class LaunchRouter(INavigator navigator,
                 await overview.OpenApplicationPickerForDebugAsync();
                 break;
             case DebugLaunchLevel.Settings:
-                await settingsNavigation.NavigateAsync();
+                await settingsNavigation.OpenAsync();
                 break;
         }
     }

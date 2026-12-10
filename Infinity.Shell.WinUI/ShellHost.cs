@@ -43,7 +43,7 @@ internal static class ShellHost
                     new UpdateModule(),
                     new WindowsSettingsModule(),
                     new WindowingModule())
-                .AddHostedService<InfinityTray>()
+                .AddHostedService<TrayController>()
                 .AddHostedService<SettingsActivationService>())
             .Build();
     }

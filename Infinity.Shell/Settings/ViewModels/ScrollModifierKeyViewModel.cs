@@ -18,6 +18,9 @@ public sealed partial class ScrollModifierKeyViewModel(IServiceProvider provider
     ObservableReadWriteViewModel<Settings, List<List<int>>>(provider, factory, messenger, disposer, dispatcher, settings, writer, read, write),
     IScrollingViewModel
 {
+    private readonly Func<ScrollModifierKeyLabel, HotkeyKeyViewModel> createLabel =
+        label => new(provider, factory, messenger, disposer, label);
+
     private List<List<int>> previousValue = [];
 
     [ObservableProperty]
@@ -32,8 +35,7 @@ public sealed partial class ScrollModifierKeyViewModel(IServiceProvider provider
     [ObservableProperty]
     private string validationMessage = string.Empty;
 
-    [ObservableProperty]
-    private List<ModifierKeyLabel> labels = [];
+    public ObservableCollectionViewModel<HotkeyKeyViewModel> Labels { get; } = new(provider, factory, messenger, disposer);
 
     public override void Activated()
     {
@@ -70,6 +72,12 @@ public sealed partial class ScrollModifierKeyViewModel(IServiceProvider provider
         }
     }
 
+    public override void Dispose()
+    {
+        Labels.Dispose();
+        base.Dispose();
+    }
+
     private void HandleRecorderStateChanged(ScrollModifierKeyRecordingState state) => Dispatcher.Dispatch(() => ApplyState(state));
 
     private void ApplyState(ScrollModifierKeyRecordingState state)
@@ -78,6 +86,7 @@ public sealed partial class ScrollModifierKeyViewModel(IServiceProvider provider
         CanSave = state.CanSave;
         IsValidationOpen = state.IsValidationOpen;
         ValidationMessage = state.ValidationMessage;
-        Labels = [..state.Labels.Select(label => new ModifierKeyLabel(label.Text, ToolTip: label.ToolTip))];
+        Labels.Clear();
+        Labels.AddRange(state.Labels.Select(createLabel));
     }
 }

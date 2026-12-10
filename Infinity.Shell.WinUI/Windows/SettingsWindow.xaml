@@ -8,7 +8,7 @@
     <Window.SystemBackdrop>
         <MicaBackdrop />
     </Window.SystemBackdrop>
-    <Grid Loaded="HandleLoaded">
+    <Grid x:Name="SettingsRoot" Loaded="HandleLoaded">
         <Grid.Resources>
             <DataTemplate x:Key="DefaultSettingsContentTemplate" x:DataType="Shell:ISettingViewModel">
                 <ListView
@@ -90,7 +90,7 @@
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                     <NavigationViewItem
-                        x:Name="QuitInfinityNavigationItem"
+                        x:Name="QuitNavigationItem"
                         x:Uid="QuitInfinityNavigationItem"
                         Margin="8,0,0,0"
                         SelectsOnInvoked="False"
@@ -114,7 +114,7 @@
                 <Grid Grid.Row="0" Margin="36,0,36,24">
                     <BreadcrumbBar
                         ItemClicked="HandleBreadcrumbItemClicked"
-                        ItemsSource="{x:Bind BreadcrumbItems}">
+                        ItemsSource="{x:Bind ViewModel.BreadcrumbItems}">
                         <BreadcrumbBar.Resources>
                             <ResourceDictionary>
                                 <x:Double x:Key="BreadcrumbBarItemThemeFontSize">20</x:Double>
@@ -124,11 +124,11 @@
                             </ResourceDictionary>
                         </BreadcrumbBar.Resources>
                         <BreadcrumbBar.ItemTemplate>
-                            <DataTemplate>
+                            <DataTemplate x:DataType="Shell:SettingsBreadcrumbViewModel">
                                 <TextBlock
                                     VerticalAlignment="Center"
                                     FontFamily="Segoe UI Variable Display"
-                                    Text="{Binding}" />
+                                    Text="{x:Bind Title}" />
                             </DataTemplate>
                         </BreadcrumbBar.ItemTemplate>
                     </BreadcrumbBar>

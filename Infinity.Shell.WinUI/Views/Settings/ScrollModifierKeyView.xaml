@@ -16,7 +16,7 @@
                 Spacing="8">
                 <ItemsControl
                     VerticalAlignment="Center"
-                    ItemsSource="{x:Bind ViewModel.Labels, Mode=OneWay}"
+                    ItemsSource="{x:Bind ViewModel.Labels}"
                     Visibility="{x:Bind ToLabelsVisibility(ViewModel.Labels.Count), Mode=OneWay}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -24,7 +24,7 @@
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="Shell:ModifierKeyLabel">
+                        <DataTemplate x:DataType="Shell:HotkeyKeyViewModel">
                             <Button
                                 Content="{x:Bind Text}"
                                 IsHitTestVisible="False"
@@ -35,7 +35,7 @@
                                         <Setter Property="Height" Value="32" />
                                         <Setter Property="Width" Value="32" />
                                         <Setter Property="FontSize" Value="12" />
-                                        <Setter Property="FontFamily" Value="{x:Bind FontFamily}" />
+                                        <Setter Property="FontFamily" Value="XamlAutoFontFamily" />
                                     </Style>
                                 </Button.Style>
                             </Button>

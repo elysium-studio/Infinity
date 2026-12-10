@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
+using Elysium.Presentation;
 using Infinity.Shell;
 
 namespace Infinity.Tests;
@@ -52,7 +54,9 @@ public sealed partial class SettingsNavigationPathResolverTests
         List<object>,
         ISettingViewModel
     {
-        public IReadOnlyList<ISettingViewModel> Children { get; } = children ?? [];
+        public ObservableCollectionViewModel<ISettingViewModel>? Children { get; } = children is null
+            ? null
+            : new(null!, null!, WeakReferenceMessenger.Default, null!, children);
 
         public string Title => title;
 

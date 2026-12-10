@@ -44,9 +44,9 @@ public sealed class SettingsNavigationPathResolver
 
     private static IReadOnlyList<ISettingViewModel> AppendDefaultChild(List<ISettingViewModel> path)
     {
-        if (path.Count > 0 && path[^1].Children.Count > 0)
+        if (path.Count > 0 && path[^1].Children is { Count: > 0 } children)
         {
-            path.Add(path[^1].Children[0]);
+            path.Add(children[0]);
         }
 
         return path;
@@ -60,11 +60,14 @@ public sealed class SettingsNavigationPathResolver
             return true;
         }
 
-        foreach (ISettingViewModel child in current.Children)
+        if (current.Children is { } children)
         {
-            if (TryFindPath(child, target, path))
+            foreach (ISettingViewModel child in children)
             {
-                return true;
+                if (TryFindPath(child, target, path))
+                {
+                    return true;
+                }
             }
         }
 

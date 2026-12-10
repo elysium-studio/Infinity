@@ -21,7 +21,7 @@ internal sealed partial class SettingsActivationService(InstanceActivation activ
                 {
                     if (!stoppingToken.IsCancellationRequested)
                     {
-                        await settings.NavigateAsync();
+                        await settings.OpenAsync();
                     }
                 });
             }

@@ -13,7 +13,7 @@ using IApplicationLifetime = Elysium.Application.Abstractions.IApplicationLifeti
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed partial class InfinityTray(Settings settings,
+internal sealed partial class TrayController(Settings settings,
     IMessenger messenger,
     DispatcherQueue dispatcher,
     SettingsNavigation navigation,
@@ -73,7 +73,7 @@ internal sealed partial class InfinityTray(Settings settings,
 
         MenuFlyout menu = new();
         MenuFlyoutItem openSettings = new() { Text = text.GetText("SettingsTitleBar/Title") };
-        openSettings.Click += async (_, _) => await navigation.NavigateAsync();
+        openSettings.Click += async (_, _) => await navigation.OpenAsync();
         MenuFlyoutItem quit = new() { Text = text.GetText("QuitInfinityNavigationItem/Content") };
         quit.Click += async (_, _) => await lifetime.ExitAsync();
         menu.Items.Add(openSettings);
@@ -86,7 +86,7 @@ internal sealed partial class InfinityTray(Settings settings,
             RightClickMenuFlyout = menu,
             IsVisible = true
         };
-        icon.LeftClicked += async (_, _) => await navigation.NavigateAsync();
+        icon.LeftClicked += async (_, _) => await navigation.OpenAsync();
     }
 
     private void RemoveIcon()

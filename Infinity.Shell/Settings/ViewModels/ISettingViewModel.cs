@@ -1,5 +1,6 @@
 using System.Collections;
 using System.ComponentModel;
+using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
@@ -8,7 +9,7 @@ public interface ISettingViewModel :
     IDisposable,
     INotifyPropertyChanged
 {
-    IReadOnlyList<ISettingViewModel> Children => [];
+    ObservableCollectionViewModel<ISettingViewModel>? Children => null;
 
     string Glyph => string.Empty;
 

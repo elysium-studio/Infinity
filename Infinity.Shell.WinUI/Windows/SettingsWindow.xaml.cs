@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.IO;
 using Elysium.Application.Abstractions;
 using Elysium.Presentation.Abstractions;
@@ -60,8 +59,6 @@ public sealed partial class SettingsWindow :
         AppWindow.MoveAndResize(new RectInt32(centeredX, centeredY, WindowWidth, WindowHeight));
     }
 
-    public ObservableCollection<string> BreadcrumbItems { get; } = [];
-
     public SettingsViewModel ViewModel => field ??= (SettingsViewModel)((FrameworkElement)Content).DataContext;
 
     public static IconElement? CreateNavigationIcon(string glyph) => string.IsNullOrEmpty(glyph) ? null : new FontIcon { Glyph = glyph };
@@ -117,7 +114,7 @@ public sealed partial class SettingsWindow :
     private async void QuitAsync()
     {
         isClosing = true;
-        QuitInfinityNavigationItem.IsEnabled = false;
+        QuitNavigationItem.IsEnabled = false;
         Close();
         await applicationLifetime.ExitAsync();
     }
@@ -213,12 +210,7 @@ public sealed partial class SettingsWindow :
 
         navigationPath.Clear();
         navigationPath.AddRange(path);
-        BreadcrumbItems.Clear();
-        foreach (ISettingViewModel item in path)
-        {
-            BreadcrumbItems.Add(item.Title);
-        }
-
+        ViewModel.SetBreadcrumbs(path);
         ViewModel.NavigateTo(path[^1]);
         SettingsNavigation.SelectedItem = path[^1];
 

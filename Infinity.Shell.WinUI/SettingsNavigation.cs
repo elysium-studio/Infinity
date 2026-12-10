@@ -15,7 +15,9 @@ internal sealed class SettingsNavigation(INavigator navigator,
     ILogger<SettingsNavigation> logger) :
     IDesktopOverviewSettingsNavigator
 {
-    public async Task NavigateAsync()
+    Task IDesktopOverviewSettingsNavigator.NavigateAsync() => OpenAsync();
+
+    public async Task OpenAsync()
     {
         try
         {
