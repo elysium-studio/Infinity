@@ -7,7 +7,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.UI.WinUI;
 
-internal sealed class DesktopOverlayResponsivenessMonitor :
+internal sealed partial class DesktopOverlayResponsivenessMonitor :
     IDisposable
 {
     private const long TimeoutMilliseconds = 5000;

@@ -3,7 +3,7 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class SettingsNavigationPathResolverTests
+public sealed partial class SettingsNavigationPathResolverTests
 {
     private readonly SettingsNavigationPathResolver resolver = new();
 
@@ -11,19 +11,19 @@ public sealed class SettingsNavigationPathResolverTests
     public void InitialPathIncludesDefaultChild()
     {
         TestSetting child = new("Child");
-        TestSetting root = new("Root", [child]);
-        IReadOnlyList<ISettingViewModel> path = resolver.GetInitialPath([root]);
-        Assert.Equal([root, child], path);
+        TestSetting root = new("Root", (ISettingViewModel[])[child]);
+        IReadOnlyList<ISettingViewModel> path = resolver.GetInitialPath((ISettingViewModel[])[root]);
+        Assert.Equal((ISettingViewModel[])[root, child], path);
     }
 
     [Fact]
     public void SelectionPathFindsNestedItemAndOpensItsDefaultChild()
     {
         TestSetting leaf = new("Leaf");
-        TestSetting section = new("Section", [leaf]);
-        TestSetting root = new("Root", [section]);
-        IReadOnlyList<ISettingViewModel> path = resolver.GetSelectionPath([root], section);
-        Assert.Equal([root, section, leaf], path);
+        TestSetting section = new("Section", (ISettingViewModel[])[leaf]);
+        TestSetting root = new("Root", (ISettingViewModel[])[section]);
+        IReadOnlyList<ISettingViewModel> path = resolver.GetSelectionPath((ISettingViewModel[])[root], section);
+        Assert.Equal((ISettingViewModel[])[root, section, leaf], path);
     }
 
     [Fact]
@@ -31,10 +31,10 @@ public sealed class SettingsNavigationPathResolverTests
     {
         TestSetting firstLeaf = new("First");
         TestSetting secondLeaf = new("Second");
-        TestSetting section = new("Section", [firstLeaf, secondLeaf]);
-        TestSetting root = new("Root", [section]);
-        IReadOnlyList<ISettingViewModel> path = resolver.GetBreadcrumbPath([root, section, secondLeaf], 1);
-        Assert.Equal([root, section, firstLeaf], path);
+        TestSetting section = new("Section", (ISettingViewModel[])[firstLeaf, secondLeaf]);
+        TestSetting root = new("Root", (ISettingViewModel[])[section]);
+        IReadOnlyList<ISettingViewModel> path = resolver.GetBreadcrumbPath((ISettingViewModel[])[root, section, secondLeaf], 1);
+        Assert.Equal((ISettingViewModel[])[root, section, firstLeaf], path);
     }
 
     [Fact]
@@ -43,11 +43,11 @@ public sealed class SettingsNavigationPathResolverTests
         TestSetting leaf = new("Leaf");
         TestSetting section = new("Section");
         TestSetting root = new("Root");
-        IReadOnlyList<ISettingViewModel> path = resolver.GetBackPath([root, section, leaf]);
-        Assert.Equal([root, section], path);
+        IReadOnlyList<ISettingViewModel> path = resolver.GetBackPath((ISettingViewModel[])[root, section, leaf]);
+        Assert.Equal((ISettingViewModel[])[root, section], path);
     }
 
-    private sealed class TestSetting(string title,
+    private sealed partial class TestSetting(string title,
         IReadOnlyList<ISettingViewModel>? children = null) :
         List<object>,
         ISettingViewModel

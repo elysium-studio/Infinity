@@ -1,6 +1,6 @@
 namespace Infinity.Platform.Windows;
 
-internal sealed class ScrollInputSuppressionLease(ScrollInputSuppression owner,
+internal sealed partial class ScrollInputSuppressionLease(ScrollInputSuppression owner,
     bool keyboardOnly = false) :
     IDisposable
 {

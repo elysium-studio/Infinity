@@ -6,7 +6,7 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class DesktopOverviewSessionControllerTests
+public sealed partial class DesktopOverviewSessionControllerTests
 {
     [Fact]
     public void ContentDragOpensPresentationWithoutAScrollOrClick()
@@ -105,7 +105,7 @@ public sealed class DesktopOverviewSessionControllerTests
         public void Dispatch(Action action) => action();
     }
 
-    private sealed class TestPointerInputSource :
+    private sealed partial class TestPointerInputSource :
         IPointerInputSource
     {
         public event Action<int>? ScrollDeltaReceived;
@@ -170,7 +170,7 @@ public sealed class DesktopOverviewSessionControllerTests
         public void Dispose() => GC.SuppressFinalize(this);
     }
 
-    private sealed class TestModifierKeyState :
+    private sealed partial class TestModifierKeyState :
         IModifierKeyState
     {
         event Action<bool>? IModifierKeyState.StateChanged
@@ -255,7 +255,7 @@ public sealed class DesktopOverviewSessionControllerTests
         }
     }
 
-    private sealed class TestScroller :
+    private sealed partial class TestScroller :
         IScroller
     {
         public event EventHandler? ScrollStarted;

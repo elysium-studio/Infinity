@@ -6,7 +6,7 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class DesktopWindowPlacementCoordinatorTests
+public sealed partial class DesktopWindowPlacementCoordinatorTests
 {
     private readonly WindowStore store = new();
 
@@ -210,7 +210,7 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         List<string> events = [];
         coordinator.PlacementStarting += _ => events.Add("start");
         coordinator.PlacementCompleted += _ => events.Add("complete");
-        Assert.False(coordinator.ApplyPlacements([(window, new(1000, 0, 960, 1040))], animate: true));
+        Assert.False(coordinator.ApplyPlacements(((TrackedWindow Window, DesktopSnapPlacement Placement)[])[(window, new(1000, 0, 960, 1040))], animate: true));
         Assert.Equal(new[] { "start", "complete" }, events);
     }
 
@@ -361,7 +361,7 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         int completedBatches = 0;
         coordinator.PlacementStarting += handles => animationBatches.Add([.. handles]);
         coordinator.PlacementCompleted += _ => completedBatches++;
-        int moved = coordinator.MoveByPages([first.Handle, second.Handle], 1, maximumPageCount: null);
+        int moved = coordinator.MoveByPages((nint[])[first.Handle, second.Handle], 1, maximumPageCount: null);
         Assert.Equal(2, moved);
         Assert.Equal(2040, first.CanvasX);
         Assert.Equal(2820, second.CanvasX);
@@ -375,7 +375,7 @@ public sealed class DesktopWindowPlacementCoordinatorTests
     {
         DesktopWindowPlacementCoordinator coordinator = CreateCoordinator();
         TrackedWindow window = AddWindow(1, 120, 80, 700, 500);
-        int moved = coordinator.MoveByPages([window.Handle], -1, maximumPageCount: 2);
+        int moved = coordinator.MoveByPages((nint[])[window.Handle], -1, maximumPageCount: 2);
         Assert.Equal(0, moved);
         Assert.Equal(120, window.CanvasX);
     }
@@ -421,7 +421,7 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         }
     }
 
-    private sealed class TestScroller :
+    private sealed partial class TestScroller :
         IScroller
     {
         public event EventHandler? ScrollStarted

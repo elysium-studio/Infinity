@@ -8,7 +8,7 @@ using Windows.Win32.Graphics.Gdi;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DesktopWorkspace :
+public sealed partial class DesktopWorkspace :
     IWorkspace,
     IDisposable
 {

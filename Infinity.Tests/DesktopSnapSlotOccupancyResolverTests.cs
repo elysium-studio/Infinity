@@ -13,28 +13,28 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
     public void MatchingWindowOccupiesSlot()
     {
         TrackedWindow occupant = CreateWindow(1, 100, 50, 800, 600);
-        Assert.True(resolver.IsOccupied(placement, 2, [occupant]));
+        Assert.True(resolver.IsOccupied(placement, 2, (TrackedWindow[])[occupant]));
     }
 
     [Fact]
     public void DraggedWindowDoesNotOccupyItsOwnSlot()
     {
         TrackedWindow draggedWindow = CreateWindow(1, 100, 50, 800, 600);
-        Assert.False(resolver.IsOccupied(placement, draggedWindow.Handle, [draggedWindow]));
+        Assert.False(resolver.IsOccupied(placement, draggedWindow.Handle, (TrackedWindow[])[draggedWindow]));
     }
 
     [Fact]
     public void UnsnappedOverlappingWindowDoesNotReserveSlot()
     {
         TrackedWindow overlappingWindow = CreateWindow(1, 120, 70, 760, 560);
-        Assert.False(resolver.IsOccupied(placement, 2, [overlappingWindow]));
+        Assert.False(resolver.IsOccupied(placement, 2, (TrackedWindow[])[overlappingWindow]));
     }
 
     [Fact]
     public void RoundedSnapGeometryStillOccupiesSlot()
     {
         TrackedWindow occupant = CreateWindow(1, 101, 49, 799, 601);
-        Assert.True(resolver.IsOccupied(placement, 2, [occupant]));
+        Assert.True(resolver.IsOccupied(placement, 2, (TrackedWindow[])[occupant]));
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
     {
         TrackedWindow first = CreateWindow(3, 100, 50, 800, 600);
         TrackedWindow second = CreateWindow(2, 100, 50, 800, 600);
-        Assert.True(resolver.TryGetOccupant(placement, 1, [first, second], out TrackedWindow? result));
+        Assert.True(resolver.TryGetOccupant(placement, 1, (TrackedWindow[])[first, second], out TrackedWindow? result));
         Assert.Same(first, result);
     }
 
@@ -55,11 +55,11 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
         TrackedWindow first = CreateWindow(1, 100, 50, 800, 600);
         TrackedWindow second = CreateWindow(2, 100, 50, 800, 600);
         TrackedWindow third = CreateWindow(3, 100, 50, 800, 600);
-        Assert.True(resolver.TryGetOccupant(placement, selection.SelectedHandles, [first, second, third], out TrackedWindow? result));
+        Assert.True(resolver.TryGetOccupant(placement, selection.SelectedHandles, (TrackedWindow[])[first, second, third], out TrackedWindow? result));
         Assert.Same(third, result);
         Assert.Equal(2, selection.SelectedHandles.Count);
         selection.ToggleSelected(3);
-        Assert.False(resolver.TryGetOccupant(placement, selection.SelectedHandles, [first, second, third], out result));
+        Assert.False(resolver.TryGetOccupant(placement, selection.SelectedHandles, (TrackedWindow[])[first, second, third], out result));
         Assert.Null(result);
     }
 

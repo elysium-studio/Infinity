@@ -2,7 +2,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Tests;
 
-internal sealed class TestScroller :
+internal sealed partial class TestScroller :
     IScroller
 {
     public event EventHandler? ScrollStarted;

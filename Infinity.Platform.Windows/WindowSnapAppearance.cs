@@ -7,7 +7,7 @@ using Windows.Win32.Graphics.Dwm;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe class WindowSnapAppearance(ILogger<WindowSnapAppearance> logger) :
+public sealed unsafe partial class WindowSnapAppearance(ILogger<WindowSnapAppearance> logger) :
     IWindowSnapAppearance,
     IDisposable
 {

@@ -9,7 +9,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowCloser(ILogger<WindowCloser> logger) :
+public sealed partial class WindowCloser(ILogger<WindowCloser> logger) :
     IWindowCloser,
     IDisposable
 {

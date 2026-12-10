@@ -4,7 +4,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopDragCursorConfinement :
+public sealed partial class DesktopDragCursorConfinement :
     IDisposable
 {
     private readonly IPointerConfinement pointerConfinement;

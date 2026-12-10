@@ -80,12 +80,12 @@ public sealed class DesktopContentDragNavigationTests
     [InlineData("ApplicationLink", ContentDragKind.Link)]
     [InlineData("Bitmap", ContentDragKind.Image)]
     [InlineData("Application.CustomFormat", ContentDragKind.Other)]
-    public void ClassifiesFormatsWithoutReadingPayloads(string format, ContentDragKind expected) => Assert.Equal(expected, DesktopContentDragFormats.Classify([format]));
+    public void ClassifiesFormatsWithoutReadingPayloads(string format, ContentDragKind expected) => Assert.Equal(expected, DesktopContentDragFormats.Classify((string[])[format]));
 
     [Fact]
     public void KeepsAllAvailableContentKinds()
     {
-        ContentDragKind result = DesktopContentDragFormats.Classify(["StorageItems", "Text", "Application.CustomFormat"]);
+        ContentDragKind result = DesktopContentDragFormats.Classify((string[])["StorageItems", "Text", "Application.CustomFormat"]);
         Assert.Equal(ContentDragKind.Files | ContentDragKind.Text | ContentDragKind.Other, result);
     }
 

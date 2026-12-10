@@ -37,7 +37,7 @@ public sealed class DesktopApplicationPickerCatalogTests
         public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default)
         {
             ApplicationRequestCount++;
-            return Task.FromResult<IReadOnlyList<LaunchableApplication>>([new("calculator", "Calculator")]);
+            return Task.FromResult<IReadOnlyList<LaunchableApplication>>((LaunchableApplication[])[new("calculator", "Calculator")]);
         }
 
         public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,

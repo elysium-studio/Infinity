@@ -12,7 +12,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewWallpaperPresenter(DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider,
+public sealed partial class DesktopOverviewWallpaperPresenter(DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider,
     DesktopWallpaperBrushFactory wallpaperBrushFactory,
     ILogger<DesktopOverviewWallpaperPresenter> logger) :
     IDisposable

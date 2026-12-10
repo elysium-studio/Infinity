@@ -13,7 +13,7 @@ using Windows.Graphics.DirectX.Direct3D11;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class WindowCapturePreview :
+public sealed partial class WindowCapturePreview :
     IDisposable
 {
     private readonly Lock gate = new();

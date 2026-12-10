@@ -9,7 +9,7 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class WindowCapturePreviewSurface(WindowCaptureSupport support,
+public sealed partial class WindowCapturePreviewSurface(WindowCaptureSupport support,
     WindowCaptureAccess access,
     ILogger<WindowCapturePreviewSurface> logger) :
     IWindowPreviewSurface,

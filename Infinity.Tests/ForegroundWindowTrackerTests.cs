@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Infinity.Tests;
 
-public sealed class ForegroundWindowTrackerTests
+public sealed partial class ForegroundWindowTrackerTests
 {
     [Fact]
     public async Task NormalForegroundChangeIsPublished()
@@ -105,7 +105,7 @@ public sealed class ForegroundWindowTrackerTests
         public void Dispatch(Action action) => action();
     }
 
-    private sealed class TestWindowEventListener :
+    private sealed partial class TestWindowEventListener :
         IWindowEventListener
     {
         public event Action<IntPtr>? WindowDestroyed;

@@ -10,15 +10,15 @@ public sealed class TaskbarPinnedApplicationMatcherTests
     {
         LaunchableApplication edge = new("edge", "Microsoft Edge");
         LaunchableApplication explorer = new("explorer", "File Explorer");
-        IReadOnlyList<LaunchableApplication> result = TaskbarPinnedApplicationMatcher.Match([@"C:\Pins\Microsoft   Edge.lnk", @"C:\Pins\File Explorer.lnk"], [explorer, edge]);
-        Assert.Equal([edge, explorer], result);
+        IReadOnlyList<LaunchableApplication> result = TaskbarPinnedApplicationMatcher.Match((string[])[@"C:\Pins\Microsoft   Edge.lnk", @"C:\Pins\File Explorer.lnk"], (LaunchableApplication[])[explorer, edge]);
+        Assert.Equal((LaunchableApplication[])[edge, explorer], result);
     }
 
     [Fact]
     public void MatchIgnoresUnknownAndDuplicateShortcuts()
     {
         LaunchableApplication edge = new("edge", "Microsoft Edge");
-        IReadOnlyList<LaunchableApplication> result = TaskbarPinnedApplicationMatcher.Match(["Microsoft Edge.lnk", "Unknown.lnk", "Microsoft Edge.lnk"], [edge]);
-        Assert.Equal([edge], result);
+        IReadOnlyList<LaunchableApplication> result = TaskbarPinnedApplicationMatcher.Match((string[])["Microsoft Edge.lnk", "Unknown.lnk", "Microsoft Edge.lnk"], (LaunchableApplication[])[edge]);
+        Assert.Equal((LaunchableApplication[])[edge], result);
     }
 }

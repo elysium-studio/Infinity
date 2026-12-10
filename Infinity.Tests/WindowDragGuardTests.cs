@@ -3,7 +3,7 @@ using Infinity.Platform.Windows;
 
 namespace Infinity.Tests;
 
-public sealed class WindowDragGuardTests
+public sealed partial class WindowDragGuardTests
 {
     [Fact]
     public void TracksNativeDragWithoutChangingWindowArranging()
@@ -37,7 +37,7 @@ public sealed class WindowDragGuardTests
         Assert.Equal(0, guard.DraggingWindow);
     }
 
-    private sealed class TestWindowEventListener :
+    private sealed partial class TestWindowEventListener :
         IWindowEventListener
     {
         public event Action<nint>? DragStarted;

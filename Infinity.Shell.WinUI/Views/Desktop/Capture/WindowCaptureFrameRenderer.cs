@@ -11,7 +11,7 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class WindowCaptureFrameRenderer :
+internal sealed partial class WindowCaptureFrameRenderer :
     IDisposable
 {
     private static readonly Lock GraphicsGate = new();

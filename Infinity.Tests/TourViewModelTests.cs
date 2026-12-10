@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Infinity.Tests;
 
-public sealed class TourViewModelTests
+public sealed partial class TourViewModelTests
 {
     [Theory]
     [InlineData(typeof(ScrollTriggerViewModel), true)]
@@ -118,7 +118,7 @@ public sealed class TourViewModelTests
         public void Fail(Exception exception) => completion.TrySetException(exception);
     }
 
-    private sealed class TestServiceProvider :
+    private sealed partial class TestServiceProvider :
         IServiceProvider
     {
         public object? GetService(Type serviceType) => null;

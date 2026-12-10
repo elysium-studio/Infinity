@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class InfinityGlanceBridge(ILogger<InfinityGlanceBridge> logger) :
+public sealed partial class InfinityGlanceBridge(ILogger<InfinityGlanceBridge> logger) :
     BackgroundService,
     IInfinityGlanceBridge
 {

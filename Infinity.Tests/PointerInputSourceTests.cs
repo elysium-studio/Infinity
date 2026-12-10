@@ -4,7 +4,7 @@ using Infinity.Platform.Windows;
 
 namespace Infinity.Tests;
 
-public sealed class PointerInputSourceTests
+public sealed partial class PointerInputSourceTests
 {
     [Fact]
     public void MovementIsReportedWhenModifiersWereAlreadyHeld()
@@ -125,7 +125,7 @@ public sealed class PointerInputSourceTests
         Assert.Equal(0, triggers);
     }
 
-    private sealed class TestMouseInputSource :
+    private sealed partial class TestMouseInputSource :
         IMouseInputSource
     {
         public event Action? MiddleButtonDown;
@@ -182,7 +182,7 @@ public sealed class PointerInputSourceTests
         public void Dispose() => GC.SuppressFinalize(this);
     }
 
-    private sealed class TestModifierKeyState :
+    private sealed partial class TestModifierKeyState :
         IModifierKeyState
     {
         event Action<bool>? IModifierKeyState.StateChanged

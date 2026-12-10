@@ -7,7 +7,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class CompositionScrollTimer(DispatcherQueue dispatcherQueue,
+public sealed partial class CompositionScrollTimer(DispatcherQueue dispatcherQueue,
     ILogger<CompositionScrollTimer> logger) :
     IScrollTimer,
     IDisposable

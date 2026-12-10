@@ -55,7 +55,7 @@ public sealed class DesktopApplicationPickerViewModelTests
     {
         public int IconRequestCount { get; private set; }
 
-        public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<LaunchableApplication>>([new("edge", "Microsoft Edge"), new("calculator", "Calculator"), new("paint", "Paint")]);
+        public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<LaunchableApplication>>((LaunchableApplication[])[new("edge", "Microsoft Edge"), new("calculator", "Calculator"), new("paint", "Paint")]);
 
         public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,
             CancellationToken cancellationToken = default)

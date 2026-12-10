@@ -9,7 +9,7 @@ using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowPreviewCollection(DesktopWindowPreviewFactory factory,
+public sealed partial class DesktopWindowPreviewCollection(DesktopWindowPreviewFactory factory,
     IWindowGeometryReader geometryReader,
     IWindowStack windowStack,
     ITrackedForegroundWindowTarget trackedForegroundWindowTarget,

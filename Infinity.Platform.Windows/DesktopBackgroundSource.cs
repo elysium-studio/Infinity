@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DesktopBackgroundSource :
+public sealed partial class DesktopBackgroundSource :
     IDesktopBackgroundSource,
     IDisposable
 {

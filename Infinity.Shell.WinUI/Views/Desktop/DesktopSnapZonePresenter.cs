@@ -8,7 +8,7 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopSnapZonePresenter :
+internal sealed partial class DesktopSnapZonePresenter :
     IDisposable
 {
     private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(167);

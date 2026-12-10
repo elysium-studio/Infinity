@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewDragScroller(IPanState panState,
+public sealed partial class DesktopOverviewDragScroller(IPanState panState,
     IScroller scroller,
     Func<DesktopOverviewDragScrollerConfiguration> configurationFactory,
     DesktopOverviewConfiguration overviewConfiguration) :

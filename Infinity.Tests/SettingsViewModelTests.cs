@@ -4,14 +4,14 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class SettingsViewModelTests
+public sealed partial class SettingsViewModelTests
 {
     [Fact]
     public void CurrentViewFollowsSettingsNavigation()
     {
         TestSettingViewModel overview = new();
         TestSettingViewModel detail = new();
-        SettingsViewModel viewModel = new(null !, null !, null !, null !, [overview]);
+        SettingsViewModel viewModel = new(null !, null !, null !, null !, (ISettingViewModel[])[overview]);
         Assert.Same(overview, viewModel.CurrentView);
         viewModel.NavigateTo(detail);
         Assert.Same(detail, viewModel.CurrentView);
@@ -22,12 +22,12 @@ public sealed class SettingsViewModelTests
     {
         TestDesktopItem first = new();
         TestDesktopItem second = new();
-        using TestDesktopSection viewModel = new([first, second]);
+        using TestDesktopSection viewModel = new((TestDesktopItem[])[first, second]);
         Assert.Equal("Pages", viewModel.Title);
         Assert.Collection(viewModel, item => Assert.Same(first, item), item => Assert.Same(second, item));
     }
 
-    private sealed class TestSettingViewModel :
+    private sealed partial class TestSettingViewModel :
         List<object>,
         ISettingViewModel
     {
@@ -47,10 +47,10 @@ public sealed class SettingsViewModelTests
         }
     }
 
-    public sealed class TestDesktopSection(IEnumerable<TestDesktopItem> items) :
+    public sealed partial class TestDesktopSection(IEnumerable<TestDesktopItem> items) :
         DesktopSettingsSectionViewModel<TestDesktopItem>(null !, null !, WeakReferenceMessenger.Default, null !, "Pages", items);
 
-    public sealed class TestDesktopItem :
+    public sealed partial class TestDesktopItem :
         IDisposable
     {
         public void Dispose()

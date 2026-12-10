@@ -14,7 +14,7 @@ using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopPageStrip(IDesktopBackgroundSource backgroundSource,
+public sealed partial class DesktopPageStrip(IDesktopBackgroundSource backgroundSource,
     IPager pager,
     IScroller scroller,
     IWorkspace workspace,

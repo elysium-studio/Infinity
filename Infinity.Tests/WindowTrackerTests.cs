@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Infinity.Tests;
 
-public sealed class WindowTrackerTests
+public sealed partial class WindowTrackerTests
 {
     [Fact]
     public void ExistingWindowKeepsItsPositionDuringStartupRegistration()
@@ -246,7 +246,7 @@ public sealed class WindowTrackerTests
         }
     }
 
-    private sealed class TestWindowEventListener :
+    private sealed partial class TestWindowEventListener :
         IWindowEventListener
     {
         public event Action<IntPtr>? WindowCreated;

@@ -6,7 +6,7 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class DesktopPageArrangementCoordinatorTests
+public sealed partial class DesktopPageArrangementCoordinatorTests
 {
     [Fact]
     public void ArrangePreservesOccupiedSlotsAndFillsEmptySlots()
@@ -87,7 +87,7 @@ public sealed class DesktopPageArrangementCoordinatorTests
         }
     }
 
-    private sealed class TestScroller :
+    private sealed partial class TestScroller :
         IScroller
     {
         public event EventHandler? ScrollStarted

@@ -13,10 +13,10 @@ public sealed class DesktopApplicationDockCatalogTests
         LaunchableApplication paint = new("paint", "Paint");
         LaunchableApplication terminal = new("terminal", "Terminal");
         LaunchableApplication edge = new("edge", "Microsoft Edge");
-        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog([calculator, paint, terminal, edge]), new TestTaskbarPins([edge]), new TestPinStore([terminal]), new TestOrderStore([]), NullLogger<DesktopApplicationDockCatalog>.Instance);
+        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog((LaunchableApplication[])[calculator, paint, terminal, edge]), new TestTaskbarPins((LaunchableApplication[])[edge]), new TestPinStore((LaunchableApplication[])[terminal]), new TestOrderStore([]), NullLogger<DesktopApplicationDockCatalog>.Instance);
         IReadOnlyList<DesktopApplicationDockEntry> applications = await catalog.GetApplicationsAsync(4);
-        Assert.Equal([edge, terminal], applications.Select(entry => entry.Application));
-        Assert.Equal([DesktopApplicationDockSource.Taskbar, DesktopApplicationDockSource.Infinity], applications.Select(entry => entry.Source));
+        Assert.Equal((LaunchableApplication[])[edge, terminal], applications.Select(entry => entry.Application));
+        Assert.Equal((DesktopApplicationDockSource[])[DesktopApplicationDockSource.Taskbar, DesktopApplicationDockSource.Infinity], applications.Select(entry => entry.Source));
     }
 
     [Fact]
@@ -26,9 +26,9 @@ public sealed class DesktopApplicationDockCatalogTests
         LaunchableApplication explorer = new("explorer", "File Explorer");
         LaunchableApplication terminal = new("terminal", "Terminal");
         LaunchableApplication calculator = new("calculator", "Calculator");
-        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog([edge, explorer, terminal, calculator]), new TestTaskbarPins([edge, explorer]), new TestPinStore([terminal, calculator]), new TestOrderStore([]), NullLogger<DesktopApplicationDockCatalog>.Instance);
+        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog((LaunchableApplication[])[edge, explorer, terminal, calculator]), new TestTaskbarPins((LaunchableApplication[])[edge, explorer]), new TestPinStore((LaunchableApplication[])[terminal, calculator]), new TestOrderStore([]), NullLogger<DesktopApplicationDockCatalog>.Instance);
         IReadOnlyList<DesktopApplicationDockEntry> applications = await catalog.GetApplicationsAsync(3);
-        Assert.Equal([edge, terminal, calculator], applications.Select(entry => entry.Application));
+        Assert.Equal((LaunchableApplication[])[edge, terminal, calculator], applications.Select(entry => entry.Application));
     }
 
     [Fact]
@@ -37,9 +37,9 @@ public sealed class DesktopApplicationDockCatalogTests
         LaunchableApplication edge = new("edge", "Edge");
         LaunchableApplication explorer = new("explorer", "File Explorer");
         LaunchableApplication terminal = new("terminal", "Terminal");
-        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog([edge, explorer, terminal]), new TestTaskbarPins([edge, explorer]), new TestPinStore([terminal]), new TestOrderStore(["terminal", "explorer", "edge"]), NullLogger<DesktopApplicationDockCatalog>.Instance);
+        DesktopApplicationDockCatalog catalog = new(new TestPickerCatalog((LaunchableApplication[])[edge, explorer, terminal]), new TestTaskbarPins((LaunchableApplication[])[edge, explorer]), new TestPinStore((LaunchableApplication[])[terminal]), new TestOrderStore((string[])["terminal", "explorer", "edge"]), NullLogger<DesktopApplicationDockCatalog>.Instance);
         IReadOnlyList<DesktopApplicationDockEntry> applications = await catalog.GetApplicationsAsync(3);
-        Assert.Equal([terminal, explorer, edge], applications.Select(entry => entry.Application));
+        Assert.Equal((LaunchableApplication[])[terminal, explorer, edge], applications.Select(entry => entry.Application));
     }
 
     private sealed class TestPickerCatalog(IReadOnlyList<LaunchableApplication> applications) :

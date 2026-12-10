@@ -6,7 +6,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Tests;
 
-public class WindowPageCoordinatorTests
+public partial class WindowPageCoordinatorTests
 {
     [Fact]
     public void OverlayDragUpdatesTheTrackedForegroundWindowWithoutActivatingIt()
@@ -241,7 +241,7 @@ public class WindowPageCoordinatorTests
         Height = 1000
     };
 
-    private class TestScroller :
+    private partial class TestScroller :
         IScroller
     {
         public event EventHandler? ScrollStarted;

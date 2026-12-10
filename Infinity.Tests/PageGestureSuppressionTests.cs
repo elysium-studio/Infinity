@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Infinity.Tests;
 
-public sealed class PageGestureSuppressionTests
+public sealed partial class PageGestureSuppressionTests
 {
     [Theory]
     [InlineData(false)]
@@ -16,7 +16,7 @@ public sealed class PageGestureSuppressionTests
         Keyboard keyboard = new();
         Gesture gesture = new();
         ScrollInputSuppression suppression = new();
-        PageGestureSource source = new(keyboard, new Modifiers(), [gesture], NullLogger<PageGestureSource>.Instance, suppression);
+        PageGestureSource source = new(keyboard, new Modifiers(), (IPageGesture[])[gesture], NullLogger<PageGestureSource>.Instance, suppression);
         source.Start();
         using (keyboardOnly ? suppression.SuppressKeyboard() : suppression.Suppress())
         {
@@ -33,7 +33,7 @@ public sealed class PageGestureSuppressionTests
     private sealed class Gesture :
         IPageGesture
     {
-        public IReadOnlyCollection<int> TriggerKeys => [0x27];
+        public IReadOnlyCollection<int> TriggerKeys => (int[])[0x27];
 
         public IReadOnlyCollection<int> RequiredKeys => [];
 
@@ -42,7 +42,7 @@ public sealed class PageGestureSuppressionTests
         public void Invoke(int virtualKeyCode) => Count++;
     }
 
-    private sealed class Keyboard :
+    private sealed partial class Keyboard :
         IKeyboardInputSource
     {
         public event EventHandler<KeyEventArgs>? KeyDown;
@@ -68,7 +68,7 @@ public sealed class PageGestureSuppressionTests
         }
     }
 
-    private sealed class Modifiers :
+    private sealed partial class Modifiers :
         IModifierKeyState
     {
         public event Action<bool>? StateChanged { add { } remove { } }

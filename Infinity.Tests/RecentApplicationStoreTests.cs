@@ -18,7 +18,7 @@ public sealed class RecentApplicationStoreTests
         await store.RecordAsync(calculator);
         await store.RecordAsync(paint);
         await store.RecordAsync(calculator);
-        Assert.Equal([calculator, paint], store.Applications);
+        Assert.Equal((LaunchableApplication[])[calculator, paint], store.Applications);
         Assert.Equal([calculator, paint], settings.RecentApplications);
     }
 
@@ -43,7 +43,7 @@ public sealed class RecentApplicationStoreTests
             RecentApplications = [calculator]
         };
         RecentApplicationStore store = CreateStore(settings);
-        Assert.Equal([calculator], store.Applications);
+        Assert.Equal((LaunchableApplication[])[calculator], store.Applications);
     }
 
     private static RecentApplicationStore CreateStore(Settings settings) => new(new TestOptionsMonitor(settings), new TestWritableOptions(settings), NullLogger<RecentApplicationStore>.Instance);

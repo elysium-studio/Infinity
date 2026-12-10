@@ -4,7 +4,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class PointerInputSource :
+public sealed partial class PointerInputSource :
     IPointerInputSource
 {
     private const int IdleTimeoutMs = 120;

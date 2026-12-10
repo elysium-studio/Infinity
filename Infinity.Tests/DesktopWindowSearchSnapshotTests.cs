@@ -5,7 +5,7 @@ namespace Infinity.Tests;
 
 public sealed class DesktopWindowSearchSnapshotTests
 {
-    private static readonly WindowTextRecognition Recognition = new("Invoice 74219 invoice", [new("Invoice", 10, 20, 80, 12), new("74219", 100, 20, 40, 12), new("invoice", 10, 40, 80, 12)]);
+    private static readonly WindowTextRecognition Recognition = new("Invoice 74219 invoice", (WindowTextWord[])[new("Invoice", 10, 20, 80, 12), new("74219", 100, 20, 40, 12), new("invoice", 10, 40, 80, 12)]);
 
     [Fact]
     public void FindsAllWordOccurrencesAndPreservesTheirCoordinates()
@@ -32,7 +32,7 @@ public sealed class DesktopWindowSearchSnapshotTests
         WindowContentSnapshot first = new(200, 100, new byte[80000]);
         WindowContentSnapshot second = new(100, 200, new byte[80000]);
         index.Update(42, "first", first, Recognition);
-        WindowTextRecognition replacement = new("receipt", [new("receipt", 50, 100, 30, 15)]);
+        WindowTextRecognition replacement = new("receipt", (WindowTextWord[])[new("receipt", 50, 100, 30, 15)]);
         index.Update(42, "second", second, replacement);
         DesktopWindowSearchSnapshot snapshot = Assert.IsType<DesktopWindowSearchSnapshot>(index.GetSnapshot(42));
         Assert.Same(second, snapshot.Image);

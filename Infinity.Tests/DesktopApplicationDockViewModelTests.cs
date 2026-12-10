@@ -15,12 +15,12 @@ public sealed class DesktopApplicationDockViewModelTests
         LaunchableApplication third = new("third", "Third");
         LaunchableApplication fourth = new("fourth", "Fourth");
         TestOrderStore orderStore = new();
-        DesktopApplicationDockViewModel viewModel = new(null!, null!, new WeakReferenceMessenger(), null!, new TestPinStore([first, second, third, fourth]), orderStore, new PendingDockCatalog(), new TestApplicationCatalog(), new TestDispatcher());
+        DesktopApplicationDockViewModel viewModel = new(null!, null!, new WeakReferenceMessenger(), null!, new TestPinStore((LaunchableApplication[])[first, second, third, fourth]), orderStore, new PendingDockCatalog(), new TestApplicationCatalog(), new TestDispatcher());
         viewModel.Move(0, 2);
         viewModel.Move(3, 1);
         await viewModel.SaveOrderAsync();
-        Assert.Equal([second.Id, fourth.Id, third.Id, first.Id], viewModel.Select(item => item.Application.Id));
-        Assert.Equal([second.Id, fourth.Id, third.Id, first.Id], orderStore.ApplicationIdentifiers);
+        Assert.Equal((string[])[second.Id, fourth.Id, third.Id, first.Id], viewModel.Select(item => item.Application.Id));
+        Assert.Equal((string[])[second.Id, fourth.Id, third.Id, first.Id], orderStore.ApplicationIdentifiers);
     }
 
     private sealed class TestPinStore(IReadOnlyList<LaunchableApplication> applications) :
@@ -50,7 +50,7 @@ public sealed class DesktopApplicationDockViewModelTests
 
         public Task SaveAsync(IEnumerable<string> applicationIdentifiers, CancellationToken cancellationToken = default)
         {
-            ApplicationIdentifiers = [..applicationIdentifiers];
+            ApplicationIdentifiers = (string[])[..applicationIdentifiers];
             return Task.CompletedTask;
         }
     }

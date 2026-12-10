@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPeekContent :
+internal sealed partial class DesktopWindowPeekContent :
     IDisposable
 {
     private readonly Border source;

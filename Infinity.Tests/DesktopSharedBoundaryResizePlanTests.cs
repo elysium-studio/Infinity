@@ -39,7 +39,7 @@ public sealed class DesktopSharedBoundaryResizePlanTests
     [Fact]
     public void SmallestAllowedWindowLimitsTheSharedPreview()
     {
-        DesktopSharedBoundaryResizePlan plan = new([
+        DesktopSharedBoundaryResizePlan plan = new(((DesktopSharedBoundaryMember Member, WindowResizeLimits Limits)[])[
             (new(1, new(0, 0, 500, 800), DesktopResizeEdge.Right), new(100, 100, 2000, 2000)),
             (new(2, new(500, 0, 500, 800), DesktopResizeEdge.Left), new(350, 100, 2000, 2000))]);
         plan.Update(380, 0.38);
@@ -50,7 +50,7 @@ public sealed class DesktopSharedBoundaryResizePlanTests
     [Fact]
     public void HorizontalBoundaryPreservesPagePositionAndOutsideEdges()
     {
-        DesktopSharedBoundaryResizePlan plan = new([
+        DesktopSharedBoundaryResizePlan plan = new(((DesktopSharedBoundaryMember Member, WindowResizeLimits Limits)[])[
             (new(1, new(2000, 40, 1000, 400), DesktopResizeEdge.Bottom), new(100, 100, 2000, 2000)),
             (new(2, new(2000, 440, 1000, 400), DesktopResizeEdge.Top), new(100, 100, 2000, 2000))]);
         plan.Update(38, 0.38);
@@ -73,7 +73,7 @@ public sealed class DesktopSharedBoundaryResizePlanTests
     private static DesktopSharedBoundaryResizePlan Create()
     {
         WindowResizeLimits limits = new(100, 100, 2000, 2000);
-        return new([
+        return new(((DesktopSharedBoundaryMember Member, WindowResizeLimits Limits)[])[
             (new(1, new(1000, 0, 500, 800), DesktopResizeEdge.Right), limits),
             (new(2, new(1500, 0, 500, 800), DesktopResizeEdge.Left), limits)]);
     }

@@ -12,7 +12,7 @@ using Windows.System;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPreview :
+internal sealed partial class DesktopWindowPreview :
     IDisposable
 {
     private const float ShadowDepth = 40;

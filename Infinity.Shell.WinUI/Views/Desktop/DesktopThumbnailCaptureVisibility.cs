@@ -3,7 +3,7 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopThumbnailCaptureVisibility :
+internal sealed partial class DesktopThumbnailCaptureVisibility :
     IDisposable
 {
     private readonly ThumbnailCompositionPreview? preview;

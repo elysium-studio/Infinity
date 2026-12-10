@@ -18,7 +18,7 @@ public sealed class DesktopApplicationPinStoreTests
         store.PinsChanged += () => changes++;
         await store.PinAsync(calculator);
         await store.PinAsync(calculator);
-        Assert.Equal([calculator], store.Applications);
+        Assert.Equal((LaunchableApplication[])[calculator], store.Applications);
         Assert.Equal([calculator], settings.PinnedApplications);
         Assert.Equal(1, changes);
         await store.UnpinAsync(calculator);
@@ -36,7 +36,7 @@ public sealed class DesktopApplicationPinStoreTests
             PinnedApplications = [calculator, calculator]
         };
         DesktopApplicationPinStore store = CreateStore(settings);
-        Assert.Equal([calculator], store.Applications);
+        Assert.Equal((LaunchableApplication[])[calculator], store.Applications);
     }
 
     private static DesktopApplicationPinStore CreateStore(Settings settings) => new(new TestOptionsMonitor(settings), new TestWritableOptions(settings), NullLogger<DesktopApplicationPinStore>.Instance);

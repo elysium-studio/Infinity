@@ -12,7 +12,7 @@ public sealed class DesktopWindowSelectionModelTests
         bool selected = selection.ToggleSelected(1);
         Assert.Equal((nint)2, selection.FocusedHandle);
         Assert.True(selected);
-        Assert.Equal([(nint)1], selection.SelectedHandles);
+        Assert.Equal((nint[])[(nint)1], selection.SelectedHandles);
         selected = selection.ToggleSelected(1);
         Assert.Equal((nint)2, selection.FocusedHandle);
         Assert.False(selected);
@@ -39,6 +39,6 @@ public sealed class DesktopWindowSelectionModelTests
         selection.ToggleSelected(1);
         selection.ToggleSelected(2);
         selection.RemoveSelected(1);
-        Assert.Equal([(nint)2], selection.SelectedHandles);
+        Assert.Equal((nint[])[(nint)2], selection.SelectedHandles);
     }
 }

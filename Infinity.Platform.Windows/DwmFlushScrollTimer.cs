@@ -5,7 +5,7 @@ using Windows.Win32;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DwmFlushScrollTimer :
+public sealed partial class DwmFlushScrollTimer :
     IScrollTimer,
     IDisposable
 {

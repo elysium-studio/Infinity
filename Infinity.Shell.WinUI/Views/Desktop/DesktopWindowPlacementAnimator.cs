@@ -8,7 +8,7 @@ using Windows.UI.ViewManagement;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPlacementAnimator(params UIElement[] elements) :
+internal sealed partial class DesktopWindowPlacementAnimator(params UIElement[] elements) :
     IDisposable
 {
     internal static readonly TimeSpan Duration = TimeSpan.FromMilliseconds(220);

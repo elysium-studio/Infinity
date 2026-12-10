@@ -8,7 +8,7 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class ThumbnailCompositionPreview :
+public sealed partial class ThumbnailCompositionPreview :
     IDisposable
 {
     private const float CornerRadius = 8.0f;

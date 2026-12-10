@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace Infinity.Platform.Windows;
 
-internal sealed unsafe class DesktopWallpaperClient :
+internal sealed unsafe partial class DesktopWallpaperClient :
     IDisposable
 {
     private const uint ClassContextInProcessOrLocalServer = 5;

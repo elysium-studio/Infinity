@@ -6,7 +6,7 @@ using Infinity.Shell;
 
 namespace Infinity.Tests;
 
-public sealed class DesktopWindowGroupDragCoordinatorTests
+public sealed partial class DesktopWindowGroupDragCoordinatorTests
 {
     private readonly WindowStore store = new();
 
@@ -22,7 +22,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         DesktopWindowGroupDragCoordinator coordinator = CreateCoordinator();
         TrackedWindow leader = AddWindow(1, 100, 100, 400, 300);
         TrackedWindow follower = AddWindow(2, 1200, 200, 400, 300);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 1064, 50, snapPlacement: null);
         Assert.True(moved);
         Assert.Equal((1100, 150), (leader.CanvasX, leader.CanvasY));
@@ -38,7 +38,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         TrackedWindow leader = AddWindow(1, 100, 100, 400, 300);
         TrackedWindow follower = AddWindow(2, 1200, 200, 300, 250);
         DesktopSnapPlacement target = new(1006, 6, 488, 788);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 0, 0, target);
         Assert.True(moved);
         Assert.Equal((1006, 6, 488, 788), (leader.CanvasX, leader.CanvasY, leader.Width, leader.Height));
@@ -52,7 +52,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         TrackedWindow leader = AddWindow(1, 100, 100, 400, 300);
         TrackedWindow follower = AddWindow(2, 1200, 200, 300, 250);
         DesktopSnapPlacement source = new(leader.CanvasX, leader.CanvasY, leader.Width, leader.Height);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 0, 0, source);
         Assert.False(moved);
         Assert.Equal((100, 100), (leader.CanvasX, leader.CanvasY));
@@ -67,7 +67,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         TrackedWindow follower = AddWindow(2, 1200, 200, 300, 250);
         _ = AddWindow(3, 2200, 200, 300, 250);
         DesktopSnapPlacement target = new(1100, 100, 400, 300);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 0, 0, target);
         Assert.False(moved);
         Assert.Equal((100, 100), (leader.CanvasX, leader.CanvasY));
@@ -83,7 +83,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         TrackedWindow follower = AddWindow(2, 500, 200, 300, 250);
         TrackedWindow occupant = AddWindow(3, 1100, 100, 400, 300);
         DesktopSnapPlacement target = new(occupant.CanvasX, occupant.CanvasY, occupant.Width, occupant.Height);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 0, 0, target);
         Assert.True(moved);
         Assert.Equal((1100, 100), (leader.CanvasX, leader.CanvasY));
@@ -98,7 +98,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         TrackedWindow leader = AddWindow(1, 2100, 100, 400, 300);
         TrackedWindow follower = AddWindow(2, 100, 200, 300, 250);
         DesktopSnapPlacement target = new(100, 100, 400, 300);
-        Assert.True(coordinator.Begin(leader.Handle, [leader.Handle, follower.Handle]));
+        Assert.True(coordinator.Begin(leader.Handle, (nint[])[leader.Handle, follower.Handle]));
         bool moved = coordinator.Complete(leader.Handle, 0, 0, target);
         Assert.False(moved);
         Assert.Equal((2100, 100), (leader.CanvasX, leader.CanvasY));
@@ -175,7 +175,7 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         }
     }
 
-    private sealed class TestScroller :
+    private sealed partial class TestScroller :
         IScroller
     {
         public event EventHandler? ScrollStarted

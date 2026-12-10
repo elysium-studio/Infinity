@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWallpaperSurfaceProvider :
+public sealed partial class DesktopWallpaperSurfaceProvider :
     IDisposable
 {
     private readonly Dictionary<LoadedImageSurface, Task<LoadedImageSourceLoadStatus>> loadTasks = [];

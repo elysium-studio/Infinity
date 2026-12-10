@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowDragAnchorVisual :
+internal sealed partial class DesktopWindowDragAnchorVisual :
     IDisposable
 {
     private readonly UIElement[] elements;

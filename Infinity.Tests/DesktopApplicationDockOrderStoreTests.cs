@@ -12,8 +12,8 @@ public sealed class DesktopApplicationDockOrderStoreTests
     {
         Settings settings = new();
         DesktopApplicationDockOrderStore store = new(new TestOptionsMonitor(settings), new TestWritableOptions(settings), NullLogger<DesktopApplicationDockOrderStore>.Instance);
-        await store.SaveAsync(["edge", "terminal", "EDGE", ""]);
-        Assert.Equal(["edge", "terminal"], store.ApplicationIdentifiers);
+        await store.SaveAsync((string[])["edge", "terminal", "EDGE", ""]);
+        Assert.Equal((string[])["edge", "terminal"], store.ApplicationIdentifiers);
         Assert.Equal(["edge", "terminal"], settings.DockApplicationOrder);
     }
 
@@ -25,7 +25,7 @@ public sealed class DesktopApplicationDockOrderStoreTests
             DockApplicationOrder = ["terminal", "edge"]
         };
         DesktopApplicationDockOrderStore store = new(new TestOptionsMonitor(settings), new TestWritableOptions(settings), NullLogger<DesktopApplicationDockOrderStore>.Instance);
-        Assert.Equal(["terminal", "edge"], store.ApplicationIdentifiers);
+        Assert.Equal((string[])["terminal", "edge"], store.ApplicationIdentifiers);
     }
 
     private sealed class TestWritableOptions(Settings settings) :

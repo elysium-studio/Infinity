@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Infinity.Tests;
 
-public sealed class PagerNavigationTests
+public sealed partial class PagerNavigationTests
 {
     [Fact]
     public void NavigateToPageSuppressesForegroundFollowBeforeScrolling()
@@ -39,7 +39,7 @@ public sealed class PagerNavigationTests
         Assert.True(pager.IsPageCentered(1));
     }
 
-    private sealed class TestNavigationScroller(List<string> operations) :
+    private sealed partial class TestNavigationScroller(List<string> operations) :
         IScroller
     {
         public event EventHandler? ScrollStarted;
