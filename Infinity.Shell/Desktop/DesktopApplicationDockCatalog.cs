@@ -3,14 +3,15 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationDockCatalog(
-    IDesktopApplicationPickerCatalog applicationCatalog,
+public sealed class DesktopApplicationDockCatalog(IDesktopApplicationPickerCatalog applicationCatalog,
     ITaskbarPinnedApplicationSource taskbarPins,
     IDesktopApplicationPinStore infinityPins,
     IDesktopApplicationDockOrderStore orderStore,
-    ILogger<DesktopApplicationDockCatalog> logger) : IDesktopApplicationDockCatalog
+    ILogger<DesktopApplicationDockCatalog> logger) :
+    IDesktopApplicationDockCatalog
 {
-    public async Task<IReadOnlyList<DesktopApplicationDockEntry>> GetApplicationsAsync(int maximumCount, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<DesktopApplicationDockEntry>> GetApplicationsAsync(int maximumCount,
+        CancellationToken cancellationToken = default)
     {
         if (maximumCount <= 0)
         {
@@ -28,8 +29,8 @@ public sealed class DesktopApplicationDockCatalog(
         return DesktopApplicationDockOrderer.Apply(result, orderStore.ApplicationIdentifiers);
     }
 
-
-    private async Task<IReadOnlyList<LaunchableApplication>> GetTaskbarPinsAsync(IReadOnlyList<LaunchableApplication> availableApplications, CancellationToken cancellationToken)
+    private async Task<IReadOnlyList<LaunchableApplication>> GetTaskbarPinsAsync(IReadOnlyList<LaunchableApplication> availableApplications,
+        CancellationToken cancellationToken)
     {
         try
         {
@@ -46,8 +47,11 @@ public sealed class DesktopApplicationDockCatalog(
         }
     }
 
-
-    private static void AddDistinct(IEnumerable<LaunchableApplication> applications, DesktopApplicationDockSource source, ICollection<DesktopApplicationDockEntry> result, ISet<string> identifiers, int maximumCount)
+    private static void AddDistinct(IEnumerable<LaunchableApplication> applications,
+        DesktopApplicationDockSource source,
+        ICollection<DesktopApplicationDockEntry> result,
+        ISet<string> identifiers,
+        int maximumCount)
     {
         foreach (LaunchableApplication application in applications)
         {

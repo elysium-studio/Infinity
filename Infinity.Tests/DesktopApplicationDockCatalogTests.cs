@@ -19,7 +19,6 @@ public sealed class DesktopApplicationDockCatalogTests
         Assert.Equal([DesktopApplicationDockSource.Taskbar, DesktopApplicationDockSource.Infinity], applications.Select(entry => entry.Source));
     }
 
-
     [Fact]
     public async Task InfinityPinsReserveDockSpaceWhenTaskbarIsFull()
     {
@@ -32,7 +31,6 @@ public sealed class DesktopApplicationDockCatalogTests
         Assert.Equal([edge, terminal, calculator], applications.Select(entry => entry.Application));
     }
 
-
     [Fact]
     public async Task SavedOrderCanInterleaveTaskbarAndInfinityPins()
     {
@@ -44,25 +42,24 @@ public sealed class DesktopApplicationDockCatalogTests
         Assert.Equal([terminal, explorer, edge], applications.Select(entry => entry.Application));
     }
 
-
-    private sealed class TestPickerCatalog(
-        IReadOnlyList<LaunchableApplication> applications) : IDesktopApplicationPickerCatalog
+    private sealed class TestPickerCatalog(IReadOnlyList<LaunchableApplication> applications) :
+        IDesktopApplicationPickerCatalog
     {
         public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default) => Task.FromResult(applications);
 
-        public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application, CancellationToken cancellationToken = default) => Task.FromResult<ApplicationIcon?>(null);
+        public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,
+            CancellationToken cancellationToken = default) => Task.FromResult<ApplicationIcon?>(null);
     }
 
-
-    private sealed class TestTaskbarPins(
-        IReadOnlyList<LaunchableApplication> applications) : ITaskbarPinnedApplicationSource
+    private sealed class TestTaskbarPins(IReadOnlyList<LaunchableApplication> applications) :
+        ITaskbarPinnedApplicationSource
     {
-        public Task<IReadOnlyList<LaunchableApplication>> GetPinnedApplicationsAsync(IReadOnlyList<LaunchableApplication> availableApplications, CancellationToken cancellationToken = default) => Task.FromResult(applications);
+        public Task<IReadOnlyList<LaunchableApplication>> GetPinnedApplicationsAsync(IReadOnlyList<LaunchableApplication> availableApplications,
+            CancellationToken cancellationToken = default) => Task.FromResult(applications);
     }
 
-
-    private sealed class TestPinStore(
-        IReadOnlyList<LaunchableApplication> applications) : IDesktopApplicationPinStore
+    private sealed class TestPinStore(IReadOnlyList<LaunchableApplication> applications) :
+        IDesktopApplicationPinStore
     {
         public event Action? PinsChanged;
 
@@ -74,7 +71,6 @@ public sealed class DesktopApplicationDockCatalogTests
             return Task.CompletedTask;
         }
 
-
         public Task UnpinAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
         {
             PinsChanged?.Invoke();
@@ -82,9 +78,8 @@ public sealed class DesktopApplicationDockCatalogTests
         }
     }
 
-
-    private sealed class TestOrderStore(
-        IReadOnlyList<string> identifiers) : IDesktopApplicationDockOrderStore
+    private sealed class TestOrderStore(IReadOnlyList<string> identifiers) :
+        IDesktopApplicationDockOrderStore
     {
         public IReadOnlyList<string> ApplicationIdentifiers => identifiers;
 

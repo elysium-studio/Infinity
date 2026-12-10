@@ -10,7 +10,9 @@ namespace Infinity.Shell.WinUI;
 public sealed partial class DesktopScrollPreviewView
 {
     private nint peekWindowHandle;
+
     private DesktopWindowPreview? peekPreview;
+
     private IDisposable? peekScrollSuppression;
 
     private void HandleWindowPeekRequested(nint handle)

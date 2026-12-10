@@ -34,7 +34,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal(1, changedCount);
     }
 
-
     [Fact]
     public void EndClearsOnlyMatchingDrag()
     {
@@ -55,7 +54,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal(IntPtr.Zero, controller.DraggingWindow);
     }
 
-
     [Fact]
     public void MoveToUsesExactCanvasPositionRegardlessOfScrollOffset()
     {
@@ -74,7 +72,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal(1, scroller.RepositionCount);
     }
 
-
     [Fact]
     public void RemovedWindowEndsActiveDrag()
     {
@@ -87,7 +84,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.False(controller.MoveTo(window.Handle, 300, 100));
         Assert.Equal(IntPtr.Zero, controller.DraggingWindow);
     }
-
 
     [Fact]
     public void InvalidMovementDoesNotChangeTrackedWindow()
@@ -103,7 +99,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal(100, window.CanvasY);
         Assert.Equal(0, scroller.RepositionCount);
     }
-
 
     [Fact]
     public void MoveAndResizeCommitsNewTrackedGeometry()
@@ -123,7 +118,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal((window.Handle, 960, 1080), resizeSynchronizer.LastRequest);
     }
 
-
     [Fact]
     public void MoveAndResizeRepairsTheSourceSurfaceWhenSizeIsUnchanged()
     {
@@ -137,7 +131,6 @@ public sealed class TrackedWindowDragControllerTests
         Assert.Equal((window.Handle, window.Width, window.Height), resizeSynchronizer.LastRequest);
     }
 
-
     private static TrackedWindow CreateWindow(int canvasX, int canvasY) => new()
     {
         Handle = new(1),
@@ -147,10 +140,10 @@ public sealed class TrackedWindowDragControllerTests
         Height = 600
     };
 
-    private sealed class TestWindowResizeSynchronizer : IWindowResizeSynchronizer
+    private sealed class TestWindowResizeSynchronizer :
+        IWindowResizeSynchronizer
     {
         public (nint Handle, int Width, int Height)? LastRequest { get; private set; }
-
 
         public bool TrySynchronize(nint windowHandle, int width, int height)
         {

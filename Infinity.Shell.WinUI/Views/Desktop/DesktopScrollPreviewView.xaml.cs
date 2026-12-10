@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Numerics;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,58 +21,104 @@ using Windows.Graphics;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopScrollPreviewView : UserControl
+public sealed partial class DesktopScrollPreviewView :
+    UserControl
 {
     private const string ApplicationPickerDragProperty = "Infinity.ApplicationPin.Identifier";
+
     private const double TopCommandMargin = 32;
+
     private const double ClockTopMargin = 32;
+
     private const double SearchWithClockTopMargin = 144;
+
     private const double SettingsTopMargin = 24;
+
     private readonly IWindowPreviewSurface windowPreviewSurface;
+
     private readonly IWindowCollection windowCollection;
+
     private readonly IPanState panState;
+
     private readonly IPager pager;
+
     private readonly IScroller scroller;
+
     private readonly IWorkspace workspace;
+
     private readonly IScrollInputSuppression scrollInputSuppression;
+
     private readonly IDesktopBackgroundSource backgroundSource;
+
     private readonly DesktopOverviewConfiguration overviewConfiguration;
+
     private readonly DesktopOverviewForegroundThemeResolver foregroundThemeResolver;
+
     private readonly DesktopScrollPreviewAnimator animator;
+
     private readonly DesktopOverviewChromeAnimator chromeAnimator;
+
     private readonly DesktopOverviewClockController clockController;
+
     private readonly DesktopOverviewLayoutPresenter layoutPresenter;
+
     private readonly DesktopPageStrip pageStrip;
+
     private readonly DesktopWindowPreviewCollection previews;
+
     private readonly DesktopWindowContentSearchController contentSearch;
+
     private readonly DesktopDragCursorConfinement cursorConfinement;
+
     private readonly DesktopApplicationDockContextMenuBuilder applicationDockContextMenuBuilder;
+
     private readonly DesktopApplicationDockPressAnimator applicationDockPressAnimator;
+
     private readonly DesktopApplicationLaunchCoordinator applicationLaunchCoordinator;
+
     private readonly DesktopOverviewInputController inputController;
+
     private readonly DesktopWindowSnapInteractionCoordinator snapInteractionCoordinator;
+
     private readonly DesktopOverlayBoundaryResizeController boundaryResize;
+
     private readonly ILogger<DesktopScrollPreviewView> logger;
+
     private readonly DesktopOverviewRefreshQueue refreshQueue;
+
     private CancellationTokenSource? applicationLaunchCancellation;
+
     private IDisposable? applicationPickerScrollSuppression;
+
     private bool eventsSubscribed;
+
     private bool isRunning;
+
     private double spacingProgress = 1;
+
     private int monitorOriginX;
+
     private int scrollRefreshQueued;
+
     private int monitorOriginY;
+
     private int overlayScreenOriginX;
+
     private int overlayScreenOriginY;
+
     private int workAreaOffsetX;
+
     private int workAreaOffsetY;
+
     private int monitorWidth;
+
     private int monitorHeight;
+
     private int foregroundGeneration;
+
     private (int X, int Y, int OffsetX, int OffsetY, int ScreenWidth, int ScreenHeight, double Width, double Height)? appliedViewport;
 
-    public DesktopScrollPreviewView(
-        IWindowPreviewSurface windowPreviewSurface,
+    public DesktopScrollPreviewView(IWindowPreviewSurface windowPreviewSurface,
         IWindowCollection windowCollection,
         IPanState panState,
         IPager pager,
@@ -157,7 +202,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         ApplicationDockSurface.Translation = new(0, 0, 64);
     }
 
-
     public event EventHandler? BackgroundInvoked;
 
     public event EventHandler? InputFocusRequested;
@@ -170,33 +214,19 @@ public sealed partial class DesktopScrollPreviewView : UserControl
 
     public bool IsRunning => isRunning;
 
-    public DesktopShortcutHintsViewModel ShortcutHints
-    {
-        get;
-    }
+    public DesktopShortcutHintsViewModel ShortcutHints { get; }
 
-    public DesktopOverviewClockViewModel Clock
-    {
-        get;
-    }
+    public DesktopOverviewClockViewModel Clock { get; }
 
-    public DesktopApplicationPickerViewModel ApplicationPicker
-    {
-        get;
-    }
+    public DesktopApplicationPickerViewModel ApplicationPicker { get; }
 
-    public DesktopApplicationDockViewModel ApplicationDock
-    {
-        get;
-    }
-
+    public DesktopApplicationDockViewModel ApplicationDock { get; }
 
     public Visibility ToVisibility(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
     public static Visibility ToStaticVisibility(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
     public static Visibility ToApplicationIconVisibility(ApplicationIcon? icon) => icon is null ? Visibility.Collapsed : Visibility.Visible;
-
 
     public static ImageSource? CreateApplicationIconSource(ApplicationIcon? icon)
     {
@@ -270,7 +300,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     public void AnimateInward()
     {
         if (!DispatcherQueue.HasThreadAccess)
@@ -325,7 +354,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         });
     }
 
-
     public void AnimateOutward(Action completed)
     {
         if (!DispatcherQueue.HasThreadAccess)
@@ -347,7 +375,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         pageStrip.SetHeadersVisible(false);
         chromeAnimator.AnimateTopChromeOutward(TopChromeSurface, () => BeginAnimateOutward(completed));
     }
-
 
     public void Deactivate()
     {
@@ -389,7 +416,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         StopThumbnailSurface();
     }
 
-
     private void Synchronise()
     {
         if (!isRunning)
@@ -404,7 +430,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         boundaryResize.Refresh();
     }
 
-
     private void RefreshLayout(TimeSpan? transitionDuration = null)
     {
         if (!isRunning)
@@ -418,13 +443,11 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         boundaryResize.Refresh();
     }
 
-
     private void ClearLayoutTransitions()
     {
         pageStrip.ClearTranslationTransitions();
         previews.ClearTranslationTransitions();
     }
-
 
     private void SetInteractionEnabled(bool value)
     {
@@ -473,7 +496,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private void BeginAnimateOutward(Action completed)
     {
         if (!isRunning)
@@ -500,7 +522,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
             CompleteAnimation();
         });
     }
-
 
     private double GetAnimationWidth() => workspace.Width > 0 ? workspace.Width : ActualWidth > 0 ? ActualWidth : XamlRoot?.Size.Width ?? 0;
 
@@ -537,7 +558,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         return changed;
     }
 
-
     private void ApplyChromeSettings()
     {
         if (!overviewConfiguration.SearchWindowContents || !overviewConfiguration.ShowSearchBox)
@@ -562,7 +582,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         UpdateTopCommandSurfaceLayout();
     }
 
-
     private void UpdateTopCommandSurfaceLayout()
     {
         ClockSurface.Margin = new(0, workAreaOffsetY + ClockTopMargin, 0, 0);
@@ -570,7 +589,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         TopCommandSurface.Margin = new(0, workAreaOffsetY + searchTopMargin, 0, 0);
         SettingsButton.Margin = new(0, workAreaOffsetY + SettingsTopMargin, 24, 0);
     }
-
 
     private void SubscribeEvents()
     {
@@ -590,7 +608,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         backgroundSource.BackgroundChanged += HandleDesktopBackgroundChanged;
     }
 
-
     private void UnsubscribeEvents()
     {
         if (!eventsSubscribed)
@@ -608,7 +625,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         windowCollection.RefreshRequested -= HandleLayoutRefreshRequested;
         backgroundSource.BackgroundChanged -= HandleDesktopBackgroundChanged;
     }
-
 
     private void HandleCollectionChanged(object? sender, TrackedWindow trackedWindow) => QueueSynchronise();
 
@@ -640,7 +656,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         int generation = ++foregroundGeneration;
         _ = ResolveAdaptiveForegroundsAsync(generation);
     }
-
 
     private async Task ResolveAdaptiveForegroundsAsync(int generation)
     {
@@ -693,15 +708,16 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         ApplyAdaptiveForegrounds(generation, settingsTheme, clockTheme, shortcutTheme);
     }
 
-
     private Point GetMonitorPoint(FrameworkElement element, double rasterizationScale)
     {
         Point center = element.TransformToVisual(this).TransformPoint(new Point(element.ActualWidth / 2, element.ActualHeight / 2));
         return new(center.X * rasterizationScale, center.Y * rasterizationScale);
     }
 
-
-    private void ApplyAdaptiveForegrounds(int generation, ElementTheme settingsTheme, ElementTheme clockTheme, ElementTheme shortcutTheme)
+    private void ApplyAdaptiveForegrounds(int generation,
+        ElementTheme settingsTheme,
+        ElementTheme clockTheme,
+        ElementTheme shortcutTheme)
     {
         if (isRunning && generation == foregroundGeneration)
         {
@@ -710,7 +726,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
             ShortcutHintSurface.RequestedTheme = shortcutTheme;
         }
     }
-
 
     private void HandleOffsetChanged()
     {
@@ -735,7 +750,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private void RefreshScrollLayout()
     {
         if (!isRunning)
@@ -747,13 +761,11 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         RefreshLayout();
     }
 
-
     private void HandleDismissSurfaceTapped(object sender, TappedRoutedEventArgs args)
     {
         args.Handled = true;
         Dismiss();
     }
-
 
     private void HandleSettingsButtonClicked(object sender, RoutedEventArgs args)
     {
@@ -762,14 +774,12 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         SettingsInvoked?.Invoke(this, EventArgs.Empty);
     }
 
-
     private void HandlePageInvoked(int page)
     {
         ResetFilter();
         SetInteractionEnabled(false);
         PageInvoked?.Invoke(page);
     }
-
 
     private void HandlePageReorderPreviewChanged(DesktopPageReorderPreviewState? state, TimeSpan? transitionDuration) => layoutPresenter.SetPageReorderState(state, monitorOriginX, monitorOriginY, spacingProgress, transitionDuration);
 
@@ -781,7 +791,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         WindowInvoked?.Invoke(handle);
     }
 
-
     private void HandleWindowPositionChanged(nint handle)
     {
         if (isRunning)
@@ -790,7 +799,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
             boundaryResize.Refresh();
         }
     }
-
 
     private async void HandleAllApplicationsClicked(object sender, RoutedEventArgs args) => await OpenApplicationPickerAsync(ApplicationDockSurface, new DesktopApplicationTarget(pager.CurrentPage));
 
@@ -820,7 +828,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private async void HandleDockApplicationClicked(object sender, ItemClickEventArgs args)
     {
         if (args.ClickedItem is DesktopApplicationDockItemViewModel item)
@@ -828,7 +835,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
             await LaunchApplicationAsync(item.Application, new DesktopApplicationTarget(pager.CurrentPage), hidePicker: false);
         }
     }
-
 
     private void HandleApplicationDragItemsStarting(object sender, DragItemsStartingEventArgs args)
     {
@@ -842,7 +848,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         args.Data.Properties[ApplicationPickerDragProperty] = item.Application.Id;
     }
 
-
     private void HandleApplicationDockDragOver(object sender, DragEventArgs args)
     {
         if (!args.DataView.Properties.ContainsKey(ApplicationPickerDragProperty))
@@ -853,7 +858,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         args.AcceptedOperation = DataPackageOperation.Copy;
         args.Handled = true;
     }
-
 
     private void HandleApplicationDockDrop(object sender, DragEventArgs args)
     {
@@ -866,7 +870,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         args.Handled = true;
         _ = PinDroppedApplicationAsync(applicationIdentifier);
     }
-
 
     private async Task PinDroppedApplicationAsync(string applicationIdentifier)
     {
@@ -883,7 +886,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private async void HandleApplicationDockDragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args) => await ApplicationDock.SaveOrderAsync();
 
     private void HandleApplicationDockButtonPointerPressed(object sender, PointerRoutedEventArgs args)
@@ -894,7 +896,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private void HandleApplicationDockButtonPointerReleased(object sender, PointerRoutedEventArgs args)
     {
         if (GetApplicationDockIcon(sender) is FrameworkElement icon)
@@ -903,8 +904,8 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
-    private void HandleApplicationDockContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    private void HandleApplicationDockContainerContentChanging(ListViewBase sender,
+        ContainerContentChangingEventArgs args)
     {
         if (args.InRecycleQueue)
         {
@@ -921,7 +922,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private void AttachApplicationDockPressHandlers(Control control)
     {
         control.AddHandler(PointerPressedEvent, new PointerEventHandler(HandleApplicationDockButtonPointerPressed), true);
@@ -930,7 +930,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         control.AddHandler(PointerCaptureLostEvent, new PointerEventHandler(HandleApplicationDockButtonPointerReleased), true);
     }
 
-
     private void DetachApplicationDockPressHandlers(Control control)
     {
         control.RemoveHandler(PointerPressedEvent, new PointerEventHandler(HandleApplicationDockButtonPointerPressed));
@@ -938,7 +937,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         control.RemoveHandler(PointerCanceledEvent, new PointerEventHandler(HandleApplicationDockButtonPointerReleased));
         control.RemoveHandler(PointerCaptureLostEvent, new PointerEventHandler(HandleApplicationDockButtonPointerReleased));
     }
-
 
     private static FrameworkElement? GetApplicationDockIcon(object sender) => sender switch
     {
@@ -966,7 +964,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         return [.. elements];
     }
 
-
     private void HandleApplicationPickerOpened(object? sender, object args) => applicationPickerScrollSuppression ??= scrollInputSuppression.Suppress();
 
     private void HandleApplicationPickerClosed(object? sender, object args) => ReleaseApplicationPickerScrollSuppression();
@@ -979,7 +976,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         applicationPickerScrollSuppression = null;
     }
 
-
     private async void HandleApplicationClicked(object sender, ItemClickEventArgs args)
     {
         if (args.ClickedItem is not DesktopApplicationPickerItemViewModel item || !isRunning)
@@ -990,8 +986,9 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         await LaunchApplicationAsync(item.Application, ApplicationPicker.Target, hidePicker: true);
     }
 
-
-    private async Task LaunchApplicationAsync(LaunchableApplication application, DesktopApplicationTarget target, bool hidePicker)
+    private async Task LaunchApplicationAsync(LaunchableApplication application,
+        DesktopApplicationTarget target,
+        bool hidePicker)
     {
         if (!isRunning)
         {
@@ -1030,8 +1027,8 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
-    private async void HandleApplicationContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    private async void HandleApplicationContainerContentChanging(ListViewBase sender,
+        ContainerContentChangingEventArgs args)
     {
         if (args.InRecycleQueue)
         {
@@ -1045,7 +1042,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
             await ApplicationPicker.LoadIconAsync(item);
         }
     }
-
 
     private void HandleWindowSearchBoxTextChanged(object sender, TextChangedEventArgs args)
     {
@@ -1082,8 +1078,11 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         args.Handled = true;
     }
 
-
-    internal bool TryHandleGlobalKeyDown(int virtualKeyCode, bool controlDown, bool shiftDown, bool menuDown, bool windowsDown)
+    internal bool TryHandleGlobalKeyDown(int virtualKeyCode,
+        bool controlDown,
+        bool shiftDown,
+        bool menuDown,
+        bool windowsDown)
     {
         if (DesktopOverviewKeySuppression.IsModifier(virtualKeyCode))
         {
@@ -1113,7 +1112,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         return inputController.TryHandleGlobalKeyDown(virtualKeyCode, controlDown, shiftDown, menuDown, windowsDown, RemoveLastFilterCharacter, AppendFilterText, FocusWindowSearchBox);
     }
 
-
     private void FocusWindowSearchBox()
     {
         if (!overviewConfiguration.ShowSearchBox)
@@ -1124,7 +1122,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         InputFocusRequested?.Invoke(this, EventArgs.Empty);
         _ = WindowSearchBox.Focus(FocusState.Programmatic);
     }
-
 
     private void RemoveLastFilterCharacter()
     {
@@ -1138,7 +1135,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         WindowSearchBox.SelectionStart = WindowSearchBox.Text.Length;
     }
 
-
     private void AppendFilterText(string text)
     {
         if (!overviewConfiguration.ShowSearchBox)
@@ -1150,14 +1146,12 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         WindowSearchBox.SelectionStart = WindowSearchBox.Text.Length;
     }
 
-
     public void Dismiss()
     {
         ResetFilter();
         SetInteractionEnabled(false);
         BackgroundInvoked?.Invoke(this, EventArgs.Empty);
     }
-
 
     private void HandleShortcutHintsInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
@@ -1169,7 +1163,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         ShortcutHintsFlyout.ShowAt(ShortcutHintSurface);
         args.Handled = true;
     }
-
 
     public bool TryCancelEditor() => pageStrip.TryCancelEditor();
 
@@ -1195,7 +1188,6 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         }
     }
 
-
     private void QueueSynchronise() => refreshQueue.RequestSynchronise();
 
     private void HandleBoundaryResizeCompleted()
@@ -1204,9 +1196,7 @@ public sealed partial class DesktopScrollPreviewView : UserControl
         RefreshLayout();
     }
 
-
     private void QueueLayoutRefresh() => refreshQueue.RequestLayout();
-
 
     private void QueueWindowRefresh(TrackedWindow trackedWindow) => refreshQueue.RequestWindow(trackedWindow.Handle);
 

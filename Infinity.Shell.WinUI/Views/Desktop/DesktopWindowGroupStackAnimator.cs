@@ -6,15 +6,20 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopWindowGroupStackAnimator
 {
     private static readonly TimeSpan TransitionDuration = TimeSpan.FromMilliseconds(160);
+
     private readonly HashSet<nint> handles = [];
+
     private readonly List<KeyValuePair<nint, DesktopWindowPreview>> followers = [];
+
     private nint leaderHandle;
 
     public nint LeaderHandle => leaderHandle;
 
     public bool IsActive => leaderHandle != 0;
 
-    internal void Begin(nint leader, IEnumerable<nint> selectedHandles, IReadOnlyDictionary<nint, DesktopWindowPreview> previews)
+    internal void Begin(nint leader,
+        IEnumerable<nint> selectedHandles,
+        IReadOnlyDictionary<nint, DesktopWindowPreview> previews)
     {
         leaderHandle = leader;
         handles.Clear();
@@ -25,7 +30,6 @@ public sealed class DesktopWindowGroupStackAnimator
             Update(previews, TransitionDuration);
         }
     }
-
 
     internal void Update(IReadOnlyDictionary<nint, DesktopWindowPreview> previews, TimeSpan? transitionDuration = null)
     {
@@ -57,7 +61,6 @@ public sealed class DesktopWindowGroupStackAnimator
         }
     }
 
-
     internal void End(IReadOnlyDictionary<nint, DesktopWindowPreview> previews)
     {
         foreach (nint handle in handles)
@@ -71,7 +74,6 @@ public sealed class DesktopWindowGroupStackAnimator
         Reset();
     }
 
-
     public void Remove(nint handle)
     {
         handles.Remove(handle);
@@ -80,7 +82,6 @@ public sealed class DesktopWindowGroupStackAnimator
             Reset();
         }
     }
-
 
     public void Reset()
     {

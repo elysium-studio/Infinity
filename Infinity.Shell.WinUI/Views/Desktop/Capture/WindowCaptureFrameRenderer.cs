@@ -11,11 +11,15 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class WindowCaptureFrameRenderer : IDisposable
+internal sealed class WindowCaptureFrameRenderer :
+    IDisposable
 {
     private static readonly Lock GraphicsGate = new();
+
     private readonly CanvasSwapChain swapChain;
+
     private int width = 1;
+
     private int height = 1;
 
     public WindowCaptureFrameRenderer()
@@ -32,9 +36,7 @@ internal sealed class WindowCaptureFrameRenderer : IDisposable
         }
     }
 
-
     public CanvasDevice Device { get; }
-
 
     public ICompositionSurface CreateSurface(Compositor compositor)
     {
@@ -43,7 +45,6 @@ internal sealed class WindowCaptureFrameRenderer : IDisposable
             return WindowCaptureSwapChainInterop.CreateSurface(compositor, swapChain);
         }
     }
-
 
     public void Present(Direct3D11CaptureFrame frame, WindowCaptureFrameGeometry geometry)
     {
@@ -68,7 +69,6 @@ internal sealed class WindowCaptureFrameRenderer : IDisposable
             swapChain.Present(0);
         }
     }
-
 
     public void Dispose()
     {

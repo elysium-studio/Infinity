@@ -14,8 +14,7 @@ using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopPageStrip(
-    IDesktopBackgroundSource backgroundSource,
+public sealed class DesktopPageStrip(IDesktopBackgroundSource backgroundSource,
     IPager pager,
     IScroller scroller,
     IWorkspace workspace,
@@ -26,41 +25,67 @@ public sealed class DesktopPageStrip(
     DesktopOverviewDragScroller overviewDragScroller,
     DesktopDragBoundaryCalculator dragBoundaryCalculator,
     DesktopDragCursorConfinement cursorConfinement,
-    ITextLocalizer localizer,
+    Func<DesktopPageTitleViewModel> createTitleViewModel,
     DesktopPageLayoutCalculator layoutCalculator,
     DesktopSnapLayoutCatalog snapLayoutCatalog,
     DesktopPageBackgroundFactory backgroundFactory,
     DesktopWallpaperPlacementCalculator wallpaperPlacementCalculator,
     DesktopWallpaperBrushFactory wallpaperBrushFactory,
-    ILogger<DesktopPageStrip> logger) : IDisposable
+    ILogger<DesktopPageStrip> logger) :
+    IDisposable
 {
     private static readonly TimeSpan ReorderAnimationDuration = TimeSpan.FromMilliseconds(180);
+
     private readonly Dictionary<int, DesktopPagePreview> visiblePages = [];
+
     private readonly List<DesktopPagePreview> pagePool = [];
+
     private readonly Stack<DesktopPagePreview> availablePages = [];
+
     private readonly List<int> retiredPages = [];
+
     private (double ViewportWidth, double ViewportHeight, double WorkWidth, double WorkHeight, double Scale)? hostLayout;
-    private readonly DesktopPageEditorLabels editorLabels = new(localizer.GetText("PageTitleEditButton"), localizer.GetText("PageTitleSaveButton"), localizer.GetText("PageTitleCancelButton"), localizer.GetText("PageLayoutEditButton"), localizer.GetText("PageLayoutArrangeButton"), localizer.GetText("PageLayoutClearButton"));
+
     private Canvas? host;
+
     private Canvas? shadowHost;
+
     private Canvas? titleHost;
+
     private FrameworkElement? scaleHost;
+
     private DesktopPageBackground? background;
+
     private DesktopBackground? backgroundSnapshot;
+
     private DesktopPageDisplayState? displayState;
+
     private DesktopWallpaperPlacement wallpaperPlacement;
+
     private double currentOffset;
+
     private double currentSpacingProgress = 1;
+
     private double overviewScale;
+
     private double leadingSpace;
+
     private double reorderPointerDelta;
+
     private double reorderStartContentOffset;
+
     private double workAreaOffsetX;
+
     private double workAreaOffsetY;
+
     private DesktopPageReorderPreviewState? reorderState;
+
     private bool interactionEnabled;
+
     private int activeSnapPage = -1;
+
     private bool started;
+
     private bool disposed;
 
     public event Action<int>? PageInvoked;
@@ -71,7 +96,11 @@ public sealed class DesktopPageStrip(
 
     internal int LastVisiblePage => visiblePages.Count == 0 ? pager.CurrentPage : visiblePages.Keys.Max();
 
-    public void Start(Canvas canvas, Canvas shadowCanvas, Canvas titleCanvas, FrameworkElement scaleElement, double scale)
+    public void Start(Canvas canvas,
+        Canvas shadowCanvas,
+        Canvas titleCanvas,
+        FrameworkElement scaleElement,
+        double scale)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         if (started)
@@ -97,7 +126,6 @@ public sealed class DesktopPageStrip(
         RefreshBackground();
         Synchronise(scroller.VisualOffset);
     }
-
 
     public void Stop()
     {
@@ -154,7 +182,6 @@ public sealed class DesktopPageStrip(
         displayState = null;
     }
 
-
     public void Synchronise(double offset)
     {
         if (!started)
@@ -167,7 +194,6 @@ public sealed class DesktopPageStrip(
         ConfigureHost();
         RefreshVisiblePages(null);
     }
-
 
     public void RefreshLayout(double offset, double spacingProgress = 1, TimeSpan? transitionDuration = null)
     {
@@ -202,7 +228,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     public void ClearTranslationTransitions()
     {
         foreach (DesktopPagePreview page in visiblePages.Values)
@@ -210,7 +235,6 @@ public sealed class DesktopPageStrip(
             page.ClearTranslationTransition();
         }
     }
-
 
     public void SetHeadersVisible(bool visible)
     {
@@ -223,7 +247,6 @@ public sealed class DesktopPageStrip(
         titleHost.IsHitTestVisible = visible;
     }
 
-
     public void SetMonitorBounds(int x, int y, int width, int height) => wallpaperPlacement = wallpaperPlacementCalculator.Calculate(x, y, width, height, workspace.WorkAreaX, workspace.WorkAreaY);
 
     public void SetWorkAreaOffset(double x, double y)
@@ -231,7 +254,6 @@ public sealed class DesktopPageStrip(
         workAreaOffsetX = double.IsFinite(x) ? x : 0;
         workAreaOffsetY = double.IsFinite(y) ? y : 0;
     }
-
 
     public void SetInteractionEnabled(bool value)
     {
@@ -262,7 +284,6 @@ public sealed class DesktopPageStrip(
             ReorderPreviewChanged?.Invoke(null, null);
         }
     }
-
 
     internal bool TryHitTestContentDrag(Point point, out int page, out Rect bounds)
     {
@@ -342,7 +363,6 @@ public sealed class DesktopPageStrip(
         return true;
     }
 
-
     internal void ClearWindowSnapTarget()
     {
         if (activeSnapPage >= 0 && visiblePages.TryGetValue(activeSnapPage, out DesktopPagePreview? page))
@@ -352,7 +372,6 @@ public sealed class DesktopPageStrip(
 
         activeSnapPage = -1;
     }
-
 
     internal bool TryCancelEditor()
     {
@@ -366,7 +385,6 @@ public sealed class DesktopPageStrip(
         return true;
     }
 
-
     public void Dispose()
     {
         if (disposed)
@@ -378,7 +396,6 @@ public sealed class DesktopPageStrip(
         Stop();
         GC.SuppressFinalize(this);
     }
-
 
     private void RefreshVisiblePages(TimeSpan? transitionDuration, bool preserveExistingBindings = false)
     {
@@ -441,7 +458,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private DesktopPagePreview? Acquire() => availablePages.Count > 0 ? availablePages.Pop() : null;
 
     private void UpdatePage(int page, DesktopPagePreview preview, TimeSpan? transitionDuration)
@@ -472,7 +488,6 @@ public sealed class DesktopPageStrip(
         preview.Update(translationX, translationX * overviewScale, effectiveTransition);
     }
 
-
     private void ConfigureHost()
     {
         if (host is null || shadowHost is null || titleHost is null || overviewScale <= 0)
@@ -500,7 +515,6 @@ public sealed class DesktopPageStrip(
         titleHost.Height = viewportHeight;
     }
 
-
     private void EnsurePagePoolCapacity()
     {
         if (host is null || shadowHost is null || titleHost is null || scaleHost is null)
@@ -512,7 +526,7 @@ public sealed class DesktopPageStrip(
         Visual scaleVisual = ElementCompositionPreview.GetElementVisual(scaleHost);
         for (int index = pagePool.Count; index < capacity; index++)
         {
-            DesktopPagePreview page = new(scaleVisual, overviewScale, snapLayoutCatalog, wallpaperBrushFactory, editorLabels);
+            DesktopPagePreview page = new(scaleVisual, overviewScale, snapLayoutCatalog, wallpaperBrushFactory, createTitleViewModel());
             page.Click += HandlePageClicked;
             page.DragStarted += HandlePageDragStarted;
             page.DragMoved += HandlePageDragMoved;
@@ -529,7 +543,6 @@ public sealed class DesktopPageStrip(
             titleHost.Children.Add(page.TitleEditor);
         }
     }
-
 
     private double GetViewportWidth() => scaleHost?.ActualWidth > 0 ? scaleHost.ActualWidth : workspace.Width;
 
@@ -551,7 +564,6 @@ public sealed class DesktopPageStrip(
         RefreshVisiblePages(null);
     }
 
-
     private void HandlePageClicked(object sender, RoutedEventArgs args)
     {
         if (started && reorderState is null && sender is DesktopPagePreview { IsDragging: false } page)
@@ -559,7 +571,6 @@ public sealed class DesktopPageStrip(
             PageInvoked?.Invoke(page.Page);
         }
     }
-
 
     private void HandlePageDragStarted(DesktopPagePreview page)
     {
@@ -574,7 +585,6 @@ public sealed class DesktopPageStrip(
         cursorConfinement.Begin(GetViewportWidth(), GetViewportHeight(), overviewScale, scaleHost?.XamlRoot?.RasterizationScale ?? 1, constrainVertical: false);
         ReorderPreviewChanged?.Invoke(reorderState, null);
     }
-
 
     private void HandlePageDragMoved(DesktopPagePreview page, double horizontalDelta, double pointerX)
     {
@@ -603,7 +613,6 @@ public sealed class DesktopPageStrip(
 
         ReorderPreviewChanged?.Invoke(reorderState, transitionDuration);
     }
-
 
     private async void HandlePageDragCompleted(DesktopPagePreview page)
     {
@@ -643,8 +652,9 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
-    private void CompletePageDrag(DesktopPageReorderPreviewState completedState, IReadOnlyDictionary<int, string>? reorderedTitles, Exception? failure)
+    private void CompletePageDrag(DesktopPageReorderPreviewState completedState,
+        IReadOnlyDictionary<int, string>? reorderedTitles,
+        Exception? failure)
     {
         bool reordered = false;
         if (failure is not null)
@@ -667,7 +677,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private void HandlePageDragCanceled(DesktopPagePreview page)
     {
         if (reorderState?.SourcePage != page.Page)
@@ -684,7 +693,6 @@ public sealed class DesktopPageStrip(
         ReorderPreviewChanged?.Invoke(null, ReorderAnimationDuration);
     }
 
-
     private void HandleScrollLimitReached()
     {
         if (reorderState is null)
@@ -698,7 +706,6 @@ public sealed class DesktopPageStrip(
         RefreshVisiblePages(transitionDuration);
         ReorderPreviewChanged?.Invoke(reorderState, transitionDuration);
     }
-
 
     private void UpdateReorderState(bool createGap)
     {
@@ -717,8 +724,8 @@ public sealed class DesktopPageStrip(
         reorderState = new(reorderState.SourcePage, clampedTargetPage, logicalDelta, createGap);
     }
 
-
-    private static bool HasReorderLayoutChanged(DesktopPageReorderPreviewState previousState, DesktopPageReorderPreviewState currentState)
+    private static bool HasReorderLayoutChanged(DesktopPageReorderPreviewState previousState,
+        DesktopPageReorderPreviewState currentState)
     {
         if (previousState.IsGapOpen != currentState.IsGapOpen)
         {
@@ -733,7 +740,6 @@ public sealed class DesktopPageStrip(
         return Math.Sign(previousState.TargetPage - previousState.SourcePage) != Math.Sign(currentState.TargetPage - currentState.SourcePage);
     }
 
-
     private void RemapVisiblePages(int sourcePage, int targetPage, IReadOnlyDictionary<int, string> reorderedTitles)
     {
         KeyValuePair<int, DesktopPagePreview>[] pages = [..visiblePages];
@@ -747,7 +753,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private async void HandleTitleSubmitted(DesktopPageTitleViewModel viewModel, string title)
     {
         try
@@ -760,7 +765,6 @@ public sealed class DesktopPageStrip(
             viewModel.Bind(viewModel.Page, pageTitleStore.GetTitle(viewModel.Page), pageLayoutStore.GetLayout(viewModel.Page));
         }
     }
-
 
     private async void HandleLayoutSubmitted(DesktopPageTitleViewModel viewModel, DesktopSnapLayoutKind layout)
     {
@@ -797,7 +801,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private void HandleArrangeRequested(DesktopPageTitleViewModel viewModel)
     {
         if (!started || reorderState is not null || !viewModel.HasLayout)
@@ -808,7 +811,6 @@ public sealed class DesktopPageStrip(
         arrangementCoordinator.Arrange(viewModel.Page, viewModel.Layout, workspace.WorkAreaX, workspace.WorkAreaY);
         visiblePages.GetValueOrDefault(viewModel.Page)?.TitleEditor.CloseLayoutFlyout();
     }
-
 
     private void HandlePageTitleChanged(int page, string title)
     {
@@ -830,7 +832,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private void HandlePageLayoutChanged(int page, DesktopSnapLayoutKind layout)
     {
         void RefreshLayout()
@@ -851,7 +852,6 @@ public sealed class DesktopPageStrip(
         }
     }
 
-
     private void HandleBackgroundChanged(object? sender, EventArgs args) => QueueBackgroundRefresh();
 
     private void QueueBackgroundRefresh()
@@ -871,7 +871,6 @@ public sealed class DesktopPageStrip(
             currentHost.DispatcherQueue.TryEnqueue(RefreshBackground);
         }
     }
-
 
     private void RefreshBackground()
     {

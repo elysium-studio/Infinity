@@ -7,14 +7,21 @@ using Microsoft.UI.Xaml.Hosting;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class TourKeyChord : UserControl
+public sealed partial class TourKeyChord :
+    UserControl
 {
     private const float CycleDuration = 4400;
+
     public static readonly DependencyProperty FirstModifierProperty = DependencyProperty.Register(nameof(FirstModifier), typeof(string), typeof(TourKeyChord), new PropertyMetadata(string.Empty));
+
     public static readonly DependencyProperty SecondModifierProperty = DependencyProperty.Register(nameof(SecondModifier), typeof(string), typeof(TourKeyChord), new PropertyMetadata(string.Empty));
+
     public static readonly DependencyProperty ActionLabelProperty = DependencyProperty.Register(nameof(ActionLabel), typeof(string), typeof(TourKeyChord), new PropertyMetadata(string.Empty));
+
     public static readonly DependencyProperty CaptionProperty = DependencyProperty.Register(nameof(Caption), typeof(string), typeof(TourKeyChord), new PropertyMetadata(string.Empty));
+
     public static readonly DependencyProperty ShowShiftProperty = DependencyProperty.Register(nameof(ShowShift), typeof(bool), typeof(TourKeyChord), new PropertyMetadata(false));
+
     public static readonly DependencyProperty UseMouseWheelProperty = DependencyProperty.Register(nameof(UseMouseWheel), typeof(bool), typeof(TourKeyChord), new PropertyMetadata(false));
 
     public TourKeyChord()
@@ -23,7 +30,6 @@ public sealed partial class TourKeyChord : UserControl
         Loaded += HandleLoaded;
         Unloaded += HandleUnloaded;
     }
-
 
     public string FirstModifier { get => (string)GetValue(FirstModifierProperty); set => SetValue(FirstModifierProperty, value); }
 
@@ -37,11 +43,9 @@ public sealed partial class TourKeyChord : UserControl
 
     public bool UseMouseWheel { get => (bool)GetValue(UseMouseWheelProperty); set => SetValue(UseMouseWheelProperty, value); }
 
-
     public Visibility ToVisibility(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility ToInverseVisibility(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
-
 
     private void HandleLoaded(object sender, RoutedEventArgs args)
     {
@@ -63,7 +67,6 @@ public sealed partial class TourKeyChord : UserControl
         }
     }
 
-
     private void HandleUnloaded(object sender, RoutedEventArgs args)
     {
         StopAnimations(FirstKey, FirstAccent, SecondKey, SecondAccent, ShiftKey, ShiftAccent, ActionKey, ActionAccent, MouseKey, MouseAccent, MouseWheel);
@@ -72,7 +75,6 @@ public sealed partial class TourKeyChord : UserControl
             ElementCompositionPreview.GetElementVisual(MouseWheel).Properties.StopAnimation("Translation");
         }
     }
-
 
     private static void StartKeyAnimation(UIElement key, UIElement accent, float pressAt, float releaseAt)
     {
@@ -103,7 +105,6 @@ public sealed partial class TourKeyChord : UserControl
         accentVisual.StartAnimation(nameof(Visual.Opacity), opacity);
     }
 
-
     private void StartWheelAnimation()
     {
         ElementCompositionPreview.SetIsTranslationEnabled(MouseWheel, true);
@@ -122,7 +123,6 @@ public sealed partial class TourKeyChord : UserControl
         movement.IterationBehavior = AnimationIterationBehavior.Forever;
         visual.Properties.StartAnimation("Translation", movement);
     }
-
 
     private static void StopAnimations(params UIElement[] elements)
     {

@@ -1,24 +1,37 @@
-using System;
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
+using Elysium.Application.Abstractions;
+using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public sealed partial class DesktopPageTitleViewModel(
+public sealed partial class DesktopPageTitleViewModel(IServiceProvider provider,
+    IServiceFactory factory,
+    IMessenger messenger,
+    IDisposer disposer,
     DesktopPageEditorLabels labels,
-    DesktopSnapLayoutCatalog layoutCatalog) : ObservableObject
+    DesktopSnapLayoutCatalog layoutCatalog) :
+    ObservableCollectionViewModel<DesktopSnapLayoutOptionViewModel>(provider, factory, messenger, disposer)
 {
     private const double MaximumPreviewWidth = 96;
+
     private const double MaximumPreviewHeight = 96;
+
     private double configuredWidth;
+
     private double configuredHeight;
+
     private double configuredRasterizationScale;
+
     [ObservableProperty]
     private string title = string.Empty;
+
     [ObservableProperty]
     private string editingTitle = string.Empty;
+
     [ObservableProperty]
     private bool isEditing;
+
     [ObservableProperty]
     private DesktopSnapLayoutKind layout;
 
@@ -27,8 +40,6 @@ public sealed partial class DesktopPageTitleViewModel(
     public event Action<DesktopPageTitleViewModel, DesktopSnapLayoutKind>? LayoutSubmitted;
 
     public event Action<DesktopPageTitleViewModel>? ArrangeRequested;
-
-    public ObservableCollection<DesktopSnapLayoutOptionViewModel> AvailableLayouts { get; } = [];
 
     public string EditLabel => labels.EditTitle;
 
@@ -64,17 +75,16 @@ public sealed partial class DesktopPageTitleViewModel(
         double previewWidth = aspectRatio >= 1 ? MaximumPreviewWidth : MaximumPreviewHeight * aspectRatio;
         double previewHeight = aspectRatio >= 1 ? MaximumPreviewWidth / aspectRatio : MaximumPreviewHeight;
         IReadOnlyList<DesktopSnapLayoutDefinition> definitions = layoutCatalog.GetAvailable(width, height, rasterizationScale);
-        AvailableLayouts.Clear();
+        Clear();
         foreach (DesktopSnapLayoutDefinition definition in definitions)
         {
-            AvailableLayouts.Add(new DesktopSnapLayoutOptionViewModel(definition, previewWidth, previewHeight));
+            Add(new DesktopSnapLayoutOptionViewModel(Provider!, Factory!, Messenger, Disposer!, definition, previewWidth, previewHeight));
         }
 
-        LayoutColumnCount = AvailableLayouts.Count <= 4 ? 2 : 3;
+        LayoutColumnCount = Count <= 4 ? 2 : 3;
         OnPropertyChanged(nameof(LayoutColumnCount));
         RefreshLayoutSelectionProperties();
     }
-
 
     public void Bind(int page, string value, DesktopSnapLayoutKind configuredLayout)
     {
@@ -87,13 +97,11 @@ public sealed partial class DesktopPageTitleViewModel(
         }
     }
 
-
     public void BeginEditing()
     {
         EditingTitle = Title;
         IsEditing = true;
     }
-
 
     public void Submit()
     {
@@ -102,13 +110,11 @@ public sealed partial class DesktopPageTitleViewModel(
         TitleSubmitted?.Invoke(this, value);
     }
 
-
     public void Cancel()
     {
         IsEditing = false;
         EditingTitle = Title;
     }
-
 
     public void SelectLayout(DesktopSnapLayoutKind selectedLayout)
     {
@@ -128,7 +134,6 @@ public sealed partial class DesktopPageTitleViewModel(
         LayoutSubmitted?.Invoke(this, selectedLayout);
     }
 
-
     public void ClearLayout()
     {
         if (!HasLayout)
@@ -140,7 +145,6 @@ public sealed partial class DesktopPageTitleViewModel(
         LayoutSubmitted?.Invoke(this, DesktopSnapLayoutKind.None);
     }
 
-
     public void Arrange()
     {
         if (HasLayout)
@@ -149,7 +153,6 @@ public sealed partial class DesktopPageTitleViewModel(
         }
     }
 
-
     public void Reset()
     {
         Cancel();
@@ -157,12 +160,11 @@ public sealed partial class DesktopPageTitleViewModel(
         Title = string.Empty;
         EditingTitle = string.Empty;
         Layout = DesktopSnapLayoutKind.None;
-        AvailableLayouts.Clear();
+        Clear();
         configuredWidth = 0;
         configuredHeight = 0;
         configuredRasterizationScale = 0;
     }
-
 
     partial void OnIsEditingChanged(bool value) => OnPropertyChanged(nameof(IsDisplayMode));
 
@@ -172,10 +174,9 @@ public sealed partial class DesktopPageTitleViewModel(
         RefreshLayoutSelectionProperties();
     }
 
-
     private void RefreshLayoutSelectionProperties()
     {
-        foreach (DesktopSnapLayoutOptionViewModel option in AvailableLayouts)
+        foreach (DesktopSnapLayoutOptionViewModel option in this)
         {
             option.IsSelected = option.Kind == Layout;
             option.SetInteractionState(option.IsSelected ? DesktopSnapLayoutOptionInteractionState.Selected : DesktopSnapLayoutOptionInteractionState.Normal);

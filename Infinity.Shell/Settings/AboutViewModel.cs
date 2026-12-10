@@ -1,8 +1,15 @@
 using System.Reflection;
+using CommunityToolkit.Mvvm.Messaging;
+using Elysium.Application.Abstractions;
+using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public sealed class AboutViewModel
+public sealed class AboutViewModel(IServiceProvider provider,
+    IServiceFactory factory,
+    IMessenger messenger,
+    IDisposer disposer) :
+    ObservableViewModel(provider, factory, messenger, disposer)
 {
     private static readonly Assembly EntryAssembly = Assembly.GetEntryAssembly() ?? Assembly.GetExecutingAssembly();
 

@@ -129,7 +129,8 @@ public sealed class PresentationScrollTimerTests
         Assert.Throws<ObjectDisposedException>(timer.Start);
     }
 
-    private sealed class TestTimer : IScrollTimer
+    private sealed class TestTimer :
+        IScrollTimer
     {
         public event EventHandler? Tick;
 

@@ -26,7 +26,6 @@ public class WindowPageCoordinatorTests
         Assert.Null(scroller.LastTargetOffset);
     }
 
-
     [Fact]
     public void UntrackedOverlayDragCannotReplaceTheTrackedForegroundWindow()
     {
@@ -38,7 +37,6 @@ public class WindowPageCoordinatorTests
         coordinator.SetTrackedForegroundWindow(new IntPtr(44));
         Assert.Equal(previousHandle, coordinator.GetTrackedForegroundWindow());
     }
-
 
     [Fact]
     public void RestoredWindowNavigatesToItsStoredPage()
@@ -57,7 +55,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(0, activator.ActivationCount);
     }
 
-
     [Fact]
     public void RestoredWindowOnCurrentPageDoesNotScroll()
     {
@@ -73,7 +70,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(0, activator.ActivationCount);
     }
 
-
     [Fact]
     public void UntrackedRestoredWindowDoesNotScroll()
     {
@@ -85,7 +81,6 @@ public class WindowPageCoordinatorTests
         Assert.Null(scroller.LastTargetOffset);
         Assert.Equal(0, activator.ActivationCount);
     }
-
 
     [Fact]
     public void CompletingNavigationActivatesThePendingWindowOnce()
@@ -109,7 +104,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(IntPtr.Zero, coordinator.PendingActivation);
     }
 
-
     [Fact]
     public void CancelingNavigationPreventsPendingWindowActivation()
     {
@@ -129,7 +123,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(IntPtr.Zero, coordinator.PendingActivation);
     }
 
-
     [Fact]
     public void OverviewSelectionAlignsTheContainingPageInsteadOfTheWindowCentre()
     {
@@ -146,7 +139,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(0, activator.ActivationCount);
     }
 
-
     [Fact]
     public void OverviewSelectionAlignsThePageWhenTheWindowIsVisibleBetweenPages()
     {
@@ -161,7 +153,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(2000, scroller.LastTargetOffset);
         Assert.Equal(0, activator.ActivationCount);
     }
-
 
     [Fact]
     public async Task TaskbarSelectionOfAnotherWindowIsNotLostDuringPageSuppression()
@@ -182,7 +173,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(secondVisualStudioWindow, coordinator.PendingActivation);
     }
 
-
     [Fact]
     public async Task PageSuppressionStillIgnoresTheExistingForegroundWindow()
     {
@@ -201,7 +191,6 @@ public class WindowPageCoordinatorTests
         Assert.Null(scroller.LastTargetOffset);
     }
 
-
     [Fact]
     public void DirectActivationPromotesWindowWithoutRequestingNavigation()
     {
@@ -216,7 +205,6 @@ public class WindowPageCoordinatorTests
         Assert.Null(scroller.LastTargetOffset);
     }
 
-
     [Fact]
     public void UntrackedOverlayDoesNotReplaceTheTrackedForegroundWindow()
     {
@@ -229,7 +217,6 @@ public class WindowPageCoordinatorTests
         Assert.Equal(applicationWindow, coordinator.GetTrackedForegroundWindow());
     }
 
-
     private static async Task WaitForAsync(Func<bool> condition)
     {
         DateTime timeout = DateTime.UtcNow.AddSeconds(2);
@@ -241,8 +228,9 @@ public class WindowPageCoordinatorTests
         Assert.True(condition());
     }
 
-
-    private static WindowPageCoordinator CreateCoordinator(IWindowStore store, IScroller scroller, IWindowActivator activator) => new(store, scroller, new TestWorkspace(), activator, new TestDispatcher(), new WindowPageGeometry());
+    private static WindowPageCoordinator CreateCoordinator(IWindowStore store,
+        IScroller scroller,
+        IWindowActivator activator) => new(store, scroller, new TestWorkspace(), activator, new TestDispatcher(), new WindowPageGeometry());
 
     private static TrackedWindow CreateWindow(IntPtr handle, int canvasX) => new()
     {
@@ -253,7 +241,8 @@ public class WindowPageCoordinatorTests
         Height = 1000
     };
 
-    private class TestScroller : IScroller
+    private class TestScroller :
+        IScroller
     {
         public event EventHandler? ScrollStarted;
 
@@ -263,16 +252,13 @@ public class WindowPageCoordinatorTests
 
         public double VisualOffset { get; private set; }
 
-
         public void CancelNavigation()
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void SetVisualOffset(double value) => VisualOffset = value;
 
@@ -282,16 +268,13 @@ public class WindowPageCoordinatorTests
         {
         }
 
-
         public void Reposition()
         {
         }
 
-
         public void Reset()
         {
         }
-
 
         public void ScrollTo(double offset, bool animate = true) => LastTargetOffset = offset;
 
@@ -300,8 +283,8 @@ public class WindowPageCoordinatorTests
         public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
     }
 
-
-    private class TestWorkspace : IWorkspace
+    private class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 
@@ -320,17 +303,16 @@ public class WindowPageCoordinatorTests
         }
     }
 
-
-    private class TestWindowActivator : IWindowActivator
+    private class TestWindowActivator :
+        IWindowActivator
     {
         public int ActivationCount { get; private set; }
-
 
         public void Activate(IntPtr handle) => ActivationCount++;
     }
 
-
-    private class TestDispatcher : IDispatcher
+    private class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }

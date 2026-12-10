@@ -17,7 +17,6 @@ public sealed class ShellLayoutCalculatorTests
         Assert.Equal(300, layout.Height);
     }
 
-
     [Fact]
     public void CalculateKeepsVerySmallWindowsVisible()
     {
@@ -27,7 +26,6 @@ public sealed class ShellLayoutCalculatorTests
         Assert.Equal(2, layout.Width);
         Assert.Equal(2, layout.Height);
     }
-
 
     private static TrackedWindow CreateWindow(int canvasX, int canvasY, int width, int height) => new()
     {

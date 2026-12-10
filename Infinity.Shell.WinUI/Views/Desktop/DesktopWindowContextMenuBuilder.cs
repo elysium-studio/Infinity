@@ -7,8 +7,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowContextMenuBuilder(
-    IWindowCollection windowCollection,
+public sealed class DesktopWindowContextMenuBuilder(IWindowCollection windowCollection,
     IPager pager,
     IWorkspace workspace,
     PageTitleStore pageTitleStore,
@@ -24,7 +23,6 @@ public sealed class DesktopWindowContextMenuBuilder(
         flyout.Opening += (_, _) => Populate(flyout, windowHandle);
         return flyout;
     }
-
 
     private void Populate(MenuFlyout flyout, nint windowHandle)
     {
@@ -96,7 +94,6 @@ public sealed class DesktopWindowContextMenuBuilder(
         flyout.Items.Add(new MenuFlyoutSeparator());
         flyout.Items.Add(CreateItem(localizer.GetText("DesktopWindowClose"), () => placementCoordinator.TryClose(windowHandle)));
     }
-
 
     private static MenuFlyoutItem CreateItem(string text, Func<bool> execute, bool isEnabled = true)
     {

@@ -4,7 +4,8 @@ using Windows.Win32.Foundation;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowTitleReader : IWindowTitleReader
+public sealed class WindowTitleReader :
+    IWindowTitleReader
 {
     public unsafe string GetTitle(nint windowHandle)
     {

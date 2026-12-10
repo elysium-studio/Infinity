@@ -4,8 +4,7 @@ using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public sealed partial class DragScrollSpeedViewModel(
-    IServiceProvider provider,
+public sealed partial class DragScrollSpeedViewModel(IServiceProvider provider,
     IServiceFactory factory,
     IMessenger messenger,
     IDisposer disposer,
@@ -13,4 +12,6 @@ public sealed partial class DragScrollSpeedViewModel(
     Settings settings,
     IWritableOptions<Settings> writer,
     Func<Settings, int> read,
-    Action<Settings, int> write) : ObservableReadWriteViewModel<Settings, int>(provider, factory, messenger, disposer, dispatcher, settings, writer, read, write), IScrollingViewModel;
+    Action<Settings, int> write) :
+    ObservableReadWriteViewModel<Settings, int>(provider, factory, messenger, disposer, dispatcher, settings, writer, read, write),
+    IScrollingViewModel;

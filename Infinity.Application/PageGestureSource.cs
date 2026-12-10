@@ -5,17 +5,21 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class PageGestureSource(
-    IKeyboardInputSource keyboardInputSource,
+public sealed class PageGestureSource(IKeyboardInputSource keyboardInputSource,
     IModifierKeyState modifierKeyState,
     IEnumerable<IPageGesture> gestures,
     ILogger<PageGestureSource> logger,
-    IScrollInputSuppression scrollInputSuppression) : IPageGestureSource
+    IScrollInputSuppression scrollInputSuppression) :
+    IPageGestureSource
 {
     private readonly List<IPageGesture> registeredGestures = [..gestures];
+
     private readonly HashSet<int> triggerKeys = [..gestures.SelectMany(gesture => gesture.TriggerKeys)];
+
     private readonly HashSet<int> activeTriggerKeys = [];
+
     private bool sessionActive;
+
     private bool isStarted;
 
     public event Action? SessionStarted;
@@ -35,7 +39,6 @@ public sealed class PageGestureSource(
         modifierKeyState.StateChanged += HandleModifierStateChanged;
     }
 
-
     public void Stop()
     {
         if (!isStarted)
@@ -50,7 +53,6 @@ public sealed class PageGestureSource(
         activeTriggerKeys.Clear();
         sessionActive = false;
     }
-
 
     private void HandleKeyDown(object? sender, KeyEventArgs args)
     {
@@ -87,7 +89,6 @@ public sealed class PageGestureSource(
         gesture.Invoke(args.VirtualKeyCode);
     }
 
-
     private void HandleKeyUp(object? sender, KeyEventArgs args)
     {
         if (!triggerKeys.Contains(args.VirtualKeyCode))
@@ -100,7 +101,6 @@ public sealed class PageGestureSource(
             args.Handled = true;
         }
     }
-
 
     private void HandleModifierStateChanged(bool isActive)
     {

@@ -4,8 +4,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopWindowPlacementCoordinator(
-    IWindowStore windowStore,
+public sealed class DesktopWindowPlacementCoordinator(IWindowStore windowStore,
     IScroller scroller,
     IWorkspace workspace,
     IWindowResizeSynchronizer resizeSynchronizer,
@@ -31,7 +30,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         return ApplyPlacements([(occupant, sourcePlacement), (movingWindow, targetPlacement)], animate: true, visibleFrame: true);
     }
 
-
     public bool TrySwap(nint firstHandle, nint secondHandle)
     {
         if (!windowStore.TryGet(firstHandle, out TrackedWindow? first) || !windowStore.TryGet(secondHandle, out TrackedWindow? second) || firstHandle == secondHandle)
@@ -44,8 +42,12 @@ public sealed class DesktopWindowPlacementCoordinator(
         return ApplyPlacements([(first, secondPlacement), (second, firstPlacement)], animate: true, visibleFrame: true);
     }
 
-
-    public bool TryMoveToSlot(nint windowHandle, int page, DesktopSnapLayoutKind layout, int slot, int screenOriginX, int screenOriginY)
+    public bool TryMoveToSlot(nint windowHandle,
+        int page,
+        DesktopSnapLayoutKind layout,
+        int slot,
+        int screenOriginX,
+        int screenOriginY)
     {
         if (!windowStore.TryGet(windowHandle, out TrackedWindow? window) || !snapPlacementResolver.TryResolve(page, layout, slot, screenOriginX, screenOriginY, out DesktopSnapPlacement placement))
         {
@@ -59,7 +61,6 @@ public sealed class DesktopWindowPlacementCoordinator(
 
         return TryPlaceInSlot(windowHandle, placement);
     }
-
 
     public bool TryPlaceInSlot(nint windowHandle, DesktopSnapPlacement placement) => windowStore.TryGet(windowHandle, out TrackedWindow? window) && ApplyPlacements([(window, placement)], animate: true, visibleFrame: true);
 
@@ -98,7 +99,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         return ApplyPlacements([(window, new DesktopSnapPlacement(x, y, window.Width, window.Height))], animate: true);
     }
 
-
     public int MoveByPages(IEnumerable<nint> windowHandles, int pageDelta, int? maximumPageCount)
     {
         if (pageDelta == 0 || workspace.Width <= 0)
@@ -131,7 +131,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         return ApplyPlacements(placements, animate: true) ? placements.Count : 0;
     }
 
-
     public bool TryClose(nint windowHandle) => windowCloser.TryClose(windowHandle);
 
     public WindowCommandState GetWindowCommandState(nint windowHandle) => windowStateController.GetState(windowHandle);
@@ -144,7 +143,9 @@ public sealed class DesktopWindowPlacementCoordinator(
 
     public bool TryPrepareForMove(nint windowHandle, out DesktopSnapPlacement placement) => TryPrepareForMove(windowHandle, out placement, out _);
 
-    public bool TryPrepareForMove(nint windowHandle, out DesktopSnapPlacement placement, out DesktopSnapPlacement originalPlacement)
+    public bool TryPrepareForMove(nint windowHandle,
+        out DesktopSnapPlacement placement,
+        out DesktopSnapPlacement originalPlacement)
     {
         placement = default;
         originalPlacement = default;
@@ -185,7 +186,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         return true;
     }
 
-
     public void CompleteMove(nint windowHandle) => pageTransitionGuard.Clear(windowHandle);
 
     public int? GetPage(nint handle) => windowStore.TryGet(handle, out TrackedWindow? window) ? GetPage(window) : null;
@@ -201,8 +201,9 @@ public sealed class DesktopWindowPlacementCoordinator(
         return Math.Max(0, (int)Math.Clamp(Math.Floor(center / workspace.Width), 0, int.MaxValue));
     }
 
-
-    public bool ApplyPlacements(IEnumerable<(TrackedWindow Window, DesktopSnapPlacement Placement)> placements, bool animate = false, bool visibleFrame = false)
+    public bool ApplyPlacements(IEnumerable<(TrackedWindow Window, DesktopSnapPlacement Placement)> placements,
+        bool animate = false,
+        bool visibleFrame = false)
     {
         (TrackedWindow Window, DesktopSnapPlacement Placement)[] materialized = [..placements];
         if (!animate || materialized.Length == 0)
@@ -222,8 +223,8 @@ public sealed class DesktopWindowPlacementCoordinator(
         }
     }
 
-
-    private bool ApplyPlacementsCore((TrackedWindow Window, DesktopSnapPlacement Placement)[] materialized, bool visibleFrame)
+    private bool ApplyPlacementsCore((TrackedWindow Window, DesktopSnapPlacement Placement)[] materialized,
+        bool visibleFrame)
     {
         foreach ((TrackedWindow window, _)in materialized)
         {
@@ -269,7 +270,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         return true;
     }
 
-
     private static DesktopSnapPlacement GetPlacement(TrackedWindow window) => new(window.CanvasX, window.CanvasY, window.Width, window.Height);
 
     private bool TryChangeWindowState(nint windowHandle, Func<nint, bool> changeState)
@@ -288,7 +288,6 @@ public sealed class DesktopWindowPlacementCoordinator(
         pageTransitionGuard.Clear(windowHandle);
         return false;
     }
-
 
     private static int Round(double value) => (int)Math.Clamp(Math.Round(value), int.MinValue, int.MaxValue);
 

@@ -5,17 +5,28 @@ using Windows.Graphics;
 
 namespace Infinity.UI.WinUI;
 
-public partial class DesktopOverlay : ContentControl, IDisposable
+public partial class DesktopOverlay :
+    ContentControl,
+    IDisposable
 {
     public static readonly DependencyProperty HeaderProperty = DependencyProperty.Register(nameof(Header), typeof(object), typeof(DesktopOverlay), new PropertyMetadata(null, OnHeaderPropertyChanged));
+
     public static readonly DependencyProperty HeaderPlacementProperty = DependencyProperty.Register(nameof(HeaderPlacement), typeof(DesktopOverlayHeaderPlacement), typeof(DesktopOverlay), new PropertyMetadata(DesktopOverlayHeaderPlacement.Top, OnHeaderPlacementPropertyChanged));
+
     public static readonly DependencyProperty IsBlurEnabledProperty = DependencyProperty.Register(nameof(IsBlurEnabled), typeof(bool), typeof(DesktopOverlay), new PropertyMetadata(true, OnIsBlurEnabledPropertyChanged));
+
     public static readonly DependencyProperty IsOpenProperty = DependencyProperty.Register(nameof(IsOpen), typeof(bool), typeof(DesktopOverlay), new PropertyMetadata(false, OnIsOpenPropertyChanged));
+
     public static readonly DependencyProperty IsInputEnabledProperty = DependencyProperty.Register(nameof(IsInputEnabled), typeof(bool), typeof(DesktopOverlay), new PropertyMetadata(false, OnIsInputEnabledPropertyChanged));
+
     public static readonly DependencyProperty IsMonitorSpanningEnabledProperty = DependencyProperty.Register(nameof(IsMonitorSpanningEnabled), typeof(bool), typeof(DesktopOverlay), new PropertyMetadata(false, OnIsMonitorSpanningEnabledPropertyChanged));
+
     public static readonly DependencyProperty StaysOpenProperty = DependencyProperty.Register(nameof(StaysOpen), typeof(bool), typeof(DesktopOverlay), new PropertyMetadata(false, OnStaysOpenPropertyChanged));
+
     private readonly DesktopOverlayHeader header;
+
     private readonly DesktopOverlayHost host;
+
     private bool disposed;
 
     protected bool IsEmergencyHidden => host.IsEmergencyHidden;
@@ -27,7 +38,6 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         host.Dismissed += HandleDismissed;
         header = new();
     }
-
 
     public object? Header { get => GetValue(HeaderProperty); set => SetValue(HeaderProperty, value); }
 
@@ -63,16 +73,13 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     protected virtual void OnOpened()
     {
     }
 
-
     protected virtual void OnClosed()
     {
     }
-
 
     protected void PromoteTopMost()
     {
@@ -80,10 +87,10 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         header.PromoteTopMost();
     }
 
-
     protected void SetTopMost(bool enabled) => host.SetTopMost(enabled);
 
-    private static void OnHeaderPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnHeaderPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -91,8 +98,8 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnHeaderPlacementPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnHeaderPlacementPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -100,8 +107,8 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnIsBlurEnabledPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnIsBlurEnabledPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -109,8 +116,8 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnIsOpenPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnIsOpenPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -118,8 +125,8 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnIsInputEnabledPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnIsInputEnabledPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -127,8 +134,8 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnIsMonitorSpanningEnabledPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnIsMonitorSpanningEnabledPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
@@ -136,15 +143,14 @@ public partial class DesktopOverlay : ContentControl, IDisposable
         }
     }
 
-
-    private static void OnStaysOpenPropertyChanged(DependencyObject dependencyObject, DependencyPropertyChangedEventArgs args)
+    private static void OnStaysOpenPropertyChanged(DependencyObject dependencyObject,
+        DependencyPropertyChangedEventArgs args)
     {
         if (dependencyObject is DesktopOverlay overlay)
         {
             overlay.host.SetStaysOpen((bool)args.NewValue);
         }
     }
-
 
     private void HandleDismissed(object? sender, EventArgs args)
     {
@@ -153,7 +159,6 @@ public partial class DesktopOverlay : ContentControl, IDisposable
             IsOpen = false;
         }
     }
-
 
     private void OnHeaderPropertyChanged(object? content) => header.SetContent(content);
 

@@ -9,17 +9,26 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowCloser(
-    ILogger<WindowCloser> logger) : IWindowCloser, IDisposable
+public sealed class WindowCloser(ILogger<WindowCloser> logger) :
+    IWindowCloser,
+    IDisposable
 {
     private const uint WmClose = 0x0010;
+
     private const uint WmSysCommand = 0x0112;
+
     private const uint ScClose = 0xF060;
+
     private const string CloseMarker = "Elysium.Infinity.PendingFrameClose";
+
     private const SET_WINDOW_POS_FLAGS VisibilityFlags = SET_WINDOW_POS_FLAGS.SWP_NOMOVE | SET_WINDOW_POS_FLAGS.SWP_NOSIZE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOOWNERZORDER | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_ASYNCWINDOWPOS;
+
     private readonly ConcurrentDictionary<nint, int> pending = new();
+
     private readonly Lock gate = new();
+
     private int nextToken;
+
     private bool disposed;
 
     public bool TryClose(nint windowHandle)
@@ -64,7 +73,6 @@ public sealed class WindowCloser(
             return true;
         }
     }
-
 
     private async Task CloseFrameAsync(HWND hwnd, int token)
     {
@@ -137,7 +145,6 @@ public sealed class WindowCloser(
         }
     }
 
-
     private static bool SetVisibility(HWND hwnd, bool visible) => PInvoke.SetWindowPos(hwnd, default, 0, 0, 0, 0, VisibilityFlags | (visible ? SET_WINDOW_POS_FLAGS.SWP_SHOWWINDOW : SET_WINDOW_POS_FLAGS.SWP_HIDEWINDOW));
 
     private static unsafe bool IsApplicationFrame(HWND hwnd)
@@ -150,20 +157,21 @@ public sealed class WindowCloser(
         }
     }
 
-
     private static unsafe bool SetMarker(HWND hwnd, int token)
     {
         fixed (char* name = CloseMarker)
+        {
             return PInvoke.SetProp(hwnd, name, new HANDLE(token));
+        }
     }
-
 
     private static unsafe bool OwnsMarker(HWND hwnd, int token)
     {
         fixed (char* name = CloseMarker)
+        {
             return PInvoke.GetProp(hwnd, name) == new HANDLE(token);
+        }
     }
-
 
     private unsafe void RestoreFrame(HWND hwnd, int token)
     {
@@ -179,9 +187,10 @@ public sealed class WindowCloser(
         }
 
         fixed (char* name = CloseMarker)
+        {
             PInvoke.RemoveProp(hwnd, name);
+        }
     }
-
 
     public void Dispose()
     {
@@ -189,7 +198,9 @@ public sealed class WindowCloser(
         {
             disposed = true;
             foreach ((nint hwnd, int token)in pending)
+            {
                 RestoreFrame(new HWND(hwnd), token);
+            }
             pending.Clear();
         }
     }

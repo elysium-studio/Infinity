@@ -19,7 +19,6 @@ public sealed class WindowTrackerTests
         Assert.Equal(100, window.CanvasX);
     }
 
-
     [Fact]
     public async Task MinimizedWindowReturnsToItsStoredPage()
     {
@@ -58,7 +57,6 @@ public sealed class WindowTrackerTests
         }
     }
 
-
     [Fact]
     public void ManagedDragRemainsAtItsViewportPositionDuringPageScroll()
     {
@@ -83,7 +81,6 @@ public sealed class WindowTrackerTests
             tracker.Stop();
         }
     }
-
 
     [Fact]
     public void ResizeAtSamePositionRefreshesTrackedWindowGeometry()
@@ -114,23 +111,23 @@ public sealed class WindowTrackerTests
         }
     }
 
-
-    private static WindowTracker CreateTracker(IWindowStore store, IWindowEventListener listener, IWindowGeometryReader geometry, IPanState? state = null, ITrackedWindowDragController? trackedWindowDragController = null)
+    private static WindowTracker CreateTracker(IWindowStore store,
+        IWindowEventListener listener,
+        IWindowGeometryReader geometry,
+        IPanState? state = null,
+        ITrackedWindowDragController? trackedWindowDragController = null)
     {
         TestWindowFilter filter = new();
         TestWindowEnumerator enumerator = new();
         return new(store, geometry, filter, new TestAncestorResolver(), new TestRestoreGuard(), new TestPageTransitionGuard(), new TestMoveGuard(), new TestDragGuard(), trackedWindowDragController ?? new TestTrackedWindowDragController(), new WindowTrackingReconciler(store, filter, enumerator, new IntPtr(99)), listener, state ?? new TestPanState(), new TestDispatcher(), NullLogger<WindowTracker>.Instance, new IntPtr(99));
     }
 
-
-    private sealed class TestGeometryReader : IWindowGeometryReader
+    private sealed class TestGeometryReader :
+        IWindowGeometryReader
     {
         public bool IsWindowVisible { get; set; } = true;
 
-        public bool IsWindowMinimised
-        {
-            get; set;
-        }
+        public bool IsWindowMinimised { get; set; }
 
         public int X { get; set; } = 100;
 
@@ -153,24 +150,23 @@ public sealed class WindowTrackerTests
             return true;
         }
 
-
         public bool TryReadVisibleGeometry(IntPtr windowHandle, out int x, out int y, out int width, out int height) => TryReadGeometry(windowHandle, out x, out y, out width, out height);
     }
 
-
-    private sealed class TestWindowFilter : IWindowFilter
+    private sealed class TestWindowFilter :
+        IWindowFilter
     {
         public bool ShouldTrack(IntPtr windowHandle, IntPtr ownerHandle) => true;
     }
 
-
-    private sealed class TestAncestorResolver : IWindowAncestorResolver
+    private sealed class TestAncestorResolver :
+        IWindowAncestorResolver
     {
         public IntPtr GetRootAncestor(IntPtr windowHandle) => windowHandle;
     }
 
-
-    private sealed class TestRestoreGuard : IWindowRestoreGuard
+    private sealed class TestRestoreGuard :
+        IWindowRestoreGuard
     {
         public bool IsRestoring(IntPtr windowHandle) => false;
 
@@ -179,36 +175,37 @@ public sealed class WindowTrackerTests
         }
     }
 
-
-    private sealed class TestPageTransitionGuard : IWindowPageTransitionGuard
+    private sealed class TestPageTransitionGuard :
+        IWindowPageTransitionGuard
     {
         public void PreservePage(nint windowHandle, int page, int workspaceWidth, int workAreaX)
         {
         }
 
-
-        public bool TryMapToPreservedPage(nint windowHandle, int candidateCanvasX, int windowWidth, out int mappedCanvasX)
+        public bool TryMapToPreservedPage(nint windowHandle,
+            int candidateCanvasX,
+            int windowWidth,
+            out int mappedCanvasX)
         {
             mappedCanvasX = candidateCanvasX;
             return false;
         }
-
 
         public void Clear(nint windowHandle)
         {
         }
     }
 
-
-    private sealed class TestMoveGuard : IWindowMoveGuard
+    private sealed class TestMoveGuard :
+        IWindowMoveGuard
     {
         public bool IsSystemMove => false;
 
         public WindowMoveScope Begin() => new(() => { });
     }
 
-
-    private sealed class TestDragGuard : IWindowDragGuard
+    private sealed class TestDragGuard :
+        IWindowDragGuard
     {
         public event Action? HoldStarted;
 
@@ -225,14 +222,10 @@ public sealed class WindowTrackerTests
         }
     }
 
-
-    private sealed class TestTrackedWindowDragController : ITrackedWindowDragController
+    private sealed class TestTrackedWindowDragController :
+        ITrackedWindowDragController
     {
-        public IntPtr DraggingWindow
-        {
-            get; set;
-        }
-
+        public IntPtr DraggingWindow { get; set; }
 
         public bool Begin(IntPtr windowHandle) => true;
 
@@ -245,16 +238,16 @@ public sealed class WindowTrackerTests
         }
     }
 
-
-    private sealed class TestWindowEnumerator : IWindowEnumerator
+    private sealed class TestWindowEnumerator :
+        IWindowEnumerator
     {
         public void EnumerateVisible(Action<IntPtr> onWindowFound)
         {
         }
     }
 
-
-    private sealed class TestWindowEventListener : IWindowEventListener
+    private sealed class TestWindowEventListener :
+        IWindowEventListener
     {
         public event Action<IntPtr>? WindowCreated;
 
@@ -275,7 +268,6 @@ public sealed class WindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.WindowTitleChanged
         {
             add
@@ -286,7 +278,6 @@ public sealed class WindowTrackerTests
             {
             }
         }
-
 
         public event Action<IntPtr>? WindowLocationChanged;
 
@@ -301,7 +292,6 @@ public sealed class WindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.DragEnded
         {
             add
@@ -312,7 +302,6 @@ public sealed class WindowTrackerTests
             {
             }
         }
-
 
         event Action<IntPtr>? IWindowEventListener.ForegroundChanged
         {
@@ -325,7 +314,6 @@ public sealed class WindowTrackerTests
             }
         }
 
-
         event Action? IWindowEventListener.WindowStackChanged
         {
             add
@@ -336,7 +324,6 @@ public sealed class WindowTrackerTests
             {
             }
         }
-
 
         public void Dispose() => GC.SuppressFinalize(this);
 
@@ -354,14 +341,13 @@ public sealed class WindowTrackerTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestPanState : IPanState
+    private sealed class TestPanState :
+        IPanState
     {
         public event Action? OffsetChanged;
 
@@ -369,11 +355,7 @@ public sealed class WindowTrackerTests
 
         public double MinOffset => 0;
 
-        public double Offset
-        {
-            get; private set;
-        }
-
+        public double Offset { get; private set; }
 
         public void ApplyDelta(double delta)
         {
@@ -381,11 +363,9 @@ public sealed class WindowTrackerTests
             OffsetChanged?.Invoke();
         }
 
-
         public void SetMaxOffset(double value)
         {
         }
-
 
         public void SetOffset(double value)
         {
@@ -394,8 +374,8 @@ public sealed class WindowTrackerTests
         }
     }
 
-
-    private sealed class TestDispatcher : IDispatcher
+    private sealed class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }

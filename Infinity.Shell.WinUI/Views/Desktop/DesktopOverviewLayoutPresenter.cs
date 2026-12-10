@@ -6,8 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewLayoutPresenter(
-    IWindowCollection windowCollection,
+public sealed class DesktopOverviewLayoutPresenter(IWindowCollection windowCollection,
     IShellLayoutCalculator layoutCalculator,
     IScroller scroller,
     IWorkspace workspace,
@@ -17,7 +16,13 @@ public sealed class DesktopOverviewLayoutPresenter(
 {
     private DesktopPageReorderPreviewState? pageReorderState;
 
-    public void Synchronise(Canvas previewBackgroundCanvas, Canvas previewCanvas, Canvas focusCanvas, double scale, int monitorOriginX, int monitorOriginY, double spacingProgress)
+    public void Synchronise(Canvas previewBackgroundCanvas,
+        Canvas previewCanvas,
+        Canvas focusCanvas,
+        double scale,
+        int monitorOriginX,
+        int monitorOriginY,
+        double spacingProgress)
     {
         IReadOnlyList<TrackedWindow> windows = previews.Synchronise(previewBackgroundCanvas, previewCanvas, focusCanvas, windowCollection.AllTrackedWindows, scale);
         pageStrip.Synchronise(scroller.VisualOffset);
@@ -29,8 +34,10 @@ public sealed class DesktopOverviewLayoutPresenter(
         previews.RefreshGroupStack();
     }
 
-
-    public void Refresh(int monitorOriginX, int monitorOriginY, double spacingProgress, TimeSpan? transitionDuration = null)
+    public void Refresh(int monitorOriginX,
+        int monitorOriginY,
+        double spacingProgress,
+        TimeSpan? transitionDuration = null)
     {
         pageStrip.RefreshLayout(scroller.VisualOffset, spacingProgress, transitionDuration);
         foreach (TrackedWindow trackedWindow in windowCollection.AllTrackedWindows)
@@ -41,7 +48,6 @@ public sealed class DesktopOverviewLayoutPresenter(
         previews.RefreshGroupStack();
     }
 
-
     public void RefreshWindow(nint handle, int monitorOriginX, int monitorOriginY, double spacingProgress)
     {
         if (windowCollection.TryGetTrackedWindow(handle, out TrackedWindow? trackedWindow) && trackedWindow is not null)
@@ -51,7 +57,11 @@ public sealed class DesktopOverviewLayoutPresenter(
         }
     }
 
-    public void RefreshWindows(IReadOnlyList<nint> handles, int monitorOriginX, int monitorOriginY, double spacingProgress, bool refreshLayout)
+    public void RefreshWindows(IReadOnlyList<nint> handles,
+        int monitorOriginX,
+        int monitorOriginY,
+        double spacingProgress,
+        bool refreshLayout)
     {
         foreach (nint handle in handles)
         {
@@ -81,8 +91,11 @@ public sealed class DesktopOverviewLayoutPresenter(
         }
     }
 
-
-    public void SetPageReorderState(DesktopPageReorderPreviewState? state, int monitorOriginX, int monitorOriginY, double spacingProgress, TimeSpan? transitionDuration)
+    public void SetPageReorderState(DesktopPageReorderPreviewState? state,
+        int monitorOriginX,
+        int monitorOriginY,
+        double spacingProgress,
+        TimeSpan? transitionDuration)
     {
         pageReorderState = state;
         TrackedWindow[] windows = [.. windowCollection.AllTrackedWindows];
@@ -98,8 +111,11 @@ public sealed class DesktopOverviewLayoutPresenter(
         }
     }
 
-
-    private void UpdateWindow(TrackedWindow trackedWindow, int monitorOriginX, int monitorOriginY, double spacingProgress, TimeSpan? transitionDuration)
+    private void UpdateWindow(TrackedWindow trackedWindow,
+        int monitorOriginX,
+        int monitorOriginY,
+        double spacingProgress,
+        TimeSpan? transitionDuration)
     {
         if (!previews.TryGet(trackedWindow.Handle, out DesktopWindowPreview? preview) || preview is null)
         {

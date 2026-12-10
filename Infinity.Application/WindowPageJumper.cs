@@ -4,8 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class WindowPageJumper(
-    WindowArrowSwitchGesture arrowSwitch,
+public sealed class WindowPageJumper(WindowArrowSwitchGesture arrowSwitch,
     WindowArrowMoveGesture arrowMove,
     WindowNumberSwitchGesture numberSwitch,
     WindowNumberMoveGesture numberMove,
@@ -14,10 +13,13 @@ public sealed class WindowPageJumper(
     IWindowStore store,
     IPager pager,
     IWorkspace workspace,
-    ILogger<WindowPageJumper> logger) : IWindowPageJumper
+    ILogger<WindowPageJumper> logger) :
+    IWindowPageJumper
 {
     private const int VirtualKeyRight = 0x27;
+
     private const int VirtualKey0 = 0x30;
+
     private bool isStarted;
 
     public void Start()
@@ -34,7 +36,6 @@ public sealed class WindowPageJumper(
         numberMove.Invoked += HandleNumberMoveGesture;
     }
 
-
     public void Stop()
     {
         if (!isStarted)
@@ -48,7 +49,6 @@ public sealed class WindowPageJumper(
         numberSwitch.Invoked -= HandleNumberSwitchGesture;
         numberMove.Invoked -= HandleNumberMoveGesture;
     }
-
 
     private void HandleArrowSwitchGesture(WindowArrowSwitchEventArgs args) => HandleArrow(args.VirtualKeyCode, moveWindow: false);
 
@@ -64,7 +64,6 @@ public sealed class WindowPageJumper(
         SwitchPage(direction, moveWindow);
     }
 
-
     private void HandleNumber(int virtualKeyCode, bool moveWindow)
     {
         if (virtualKeyCode == VirtualKey0)
@@ -74,7 +73,6 @@ public sealed class WindowPageJumper(
 
         SwitchToPage(virtualKeyCode - VirtualKey0 - 1, moveWindow);
     }
-
 
     private bool IsWithinBounds(int targetPage) => targetPage >= 0 && (pager.MaxPages is null || targetPage < pager.MaxPages.Value);
 
@@ -96,7 +94,6 @@ public sealed class WindowPageJumper(
         pager.NavigateToPage(targetPage);
     }
 
-
     private void SwitchToPage(int targetPage, bool moveWindow)
     {
         if (!IsWithinBounds(targetPage))
@@ -113,7 +110,6 @@ public sealed class WindowPageJumper(
 
         pager.NavigateToPage(targetPage);
     }
-
 
     private void JumpForegroundWindow(JumpDirection direction)
     {
@@ -134,7 +130,6 @@ public sealed class WindowPageJumper(
         ApplyPageJump(windowHandle, trackedWindow, currentPage, targetPage);
     }
 
-
     private void JumpForegroundWindowToPage(int targetPage)
     {
         if (!TryGetForegroundWindow(out nint windowHandle, out TrackedWindow trackedWindow))
@@ -146,7 +141,6 @@ public sealed class WindowPageJumper(
         int currentPage = (int)Math.Floor(trackedWindow.CanvasX / (double)workspace.Width);
         ApplyPageJump(windowHandle, trackedWindow, currentPage, targetPage);
     }
-
 
     private void ApplyPageJump(nint windowHandle, TrackedWindow trackedWindow, int currentPage, int targetPage)
     {
@@ -161,7 +155,6 @@ public sealed class WindowPageJumper(
         logger.LogInformation("Window {Handle} jumped to page {Page}", windowHandle, targetPage);
         pager.NavigateToPage(targetPage);
     }
-
 
     private bool TryGetForegroundWindow(out nint windowHandle, out TrackedWindow trackedWindow)
     {

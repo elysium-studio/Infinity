@@ -27,7 +27,6 @@ public sealed class DesktopSnapLayoutCatalogTests
         Assert.Equal(expectedSlots, definition.Slots.Count);
     }
 
-
     [Theory]
     [InlineData(DesktopSnapLayoutKind.Halves, 0.25, 0.5, 0)]
     [InlineData(DesktopSnapLayoutKind.Halves, 0.75, 0.5, 1)]
@@ -44,7 +43,6 @@ public sealed class DesktopSnapLayoutCatalogTests
         Assert.Equal(-1, catalog.HitTest(DesktopSnapLayoutKind.None, 0.5, 0.5));
     }
 
-
     [Theory]
     [InlineData(1024, 768, 1, 2)]
     [InlineData(1366, 768, 1, 4)]
@@ -52,7 +50,10 @@ public sealed class DesktopSnapLayoutCatalogTests
     [InlineData(3440, 1440, 1, 9)]
     [InlineData(3840, 1600, 2, 6)]
     [InlineData(1080, 1920, 1, 4)]
-    public void AvailableLayoutsFollowEffectiveDisplayGeometry(double width, double height, double scale, int expectedLayouts) => Assert.Equal(expectedLayouts, catalog.GetAvailable(width, height, scale).Count);
+    public void AvailableLayoutsFollowEffectiveDisplayGeometry(double width,
+        double height,
+        double scale,
+        int expectedLayouts) => Assert.Equal(expectedLayouts, catalog.GetAvailable(width, height, scale).Count);
 
     [Fact]
     public void ThreeColumnLayoutsRequire1920EffectivePixels()

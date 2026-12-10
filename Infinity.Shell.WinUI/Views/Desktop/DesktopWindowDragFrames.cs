@@ -2,7 +2,6 @@ using System;
 using Infinity.Platform.Windows;
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml.Media;
-using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
@@ -62,9 +61,3 @@ public sealed class DesktopWindowDragFrames
         }
     }
 }
-
-internal readonly record struct DesktopWindowDragFrame(
-    int ScreenX,
-    int ScreenY,
-    Point Position,
-    bool IsButtonDown);

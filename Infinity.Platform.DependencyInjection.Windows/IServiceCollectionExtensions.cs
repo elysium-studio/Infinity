@@ -4,7 +4,6 @@ using Elysium.Platform.Windows;
 using Infinity.Application.Abstractions;
 using Infinity.Platform.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows.DependencyInjection;
@@ -27,7 +26,7 @@ public static class IServiceCollectionExtensions
             services.AddSingleton<IScrollInputSuppression, ScrollInputSuppression>();
             services.AddSingleton<InfinityGlanceBridge>();
             services.AddSingleton<IInfinityGlanceBridge>(provider => provider.GetRequiredService<InfinityGlanceBridge>());
-            services.AddSingleton<IHostedService>(provider => provider.GetRequiredService<InfinityGlanceBridge>());
+            services.AddHostedService(provider => provider.GetRequiredService<InfinityGlanceBridge>());
             services.AddSingleton(new HotKeysBuilderOptions { KeyCount = 2 });
             services.AddTransient<IHotKeysBuilder, HotKeysBuilder>();
             services.AddSingleton<IKeyLabelProvider, KeyLabelProvider>();

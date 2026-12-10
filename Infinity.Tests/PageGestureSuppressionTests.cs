@@ -30,19 +30,27 @@ public sealed class PageGestureSuppressionTests
         source.Stop();
     }
 
-    private sealed class Gesture : IPageGesture
+    private sealed class Gesture :
+        IPageGesture
     {
         public IReadOnlyCollection<int> TriggerKeys => [0x27];
+
         public IReadOnlyCollection<int> RequiredKeys => [];
+
         public int Count { get; private set; }
+
         public void Invoke(int virtualKeyCode) => Count++;
     }
 
-    private sealed class Keyboard : IKeyboardInputSource
+    private sealed class Keyboard :
+        IKeyboardInputSource
     {
         public event EventHandler<KeyEventArgs>? KeyDown;
+
         public event EventHandler<KeyEventArgs>? KeyUp;
+
         public bool IsKeyDown(int virtualKeyCode) => false;
+
         public void Dispose() { }
 
         public KeyEventArgs Press()
@@ -60,11 +68,15 @@ public sealed class PageGestureSuppressionTests
         }
     }
 
-    private sealed class Modifiers : IModifierKeyState
+    private sealed class Modifiers :
+        IModifierKeyState
     {
         public event Action<bool>? StateChanged { add { } remove { } }
+
         public bool IsActive => true;
+
         public void SetKeys(List<List<int>> combinations) { }
+
         public void Dispose() { }
     }
 }

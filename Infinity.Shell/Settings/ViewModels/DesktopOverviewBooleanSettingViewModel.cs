@@ -4,8 +4,7 @@ using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public abstract class DesktopOverviewBooleanSettingViewModel(
-    IServiceProvider provider,
+public abstract class DesktopOverviewBooleanSettingViewModel(IServiceProvider provider,
     IServiceFactory factory,
     IMessenger messenger,
     IDisposer disposer,
@@ -13,4 +12,5 @@ public abstract class DesktopOverviewBooleanSettingViewModel(
     Settings settings,
     IWritableOptions<Settings> writer,
     Func<Settings, bool> read,
-    Action<Settings, bool> write) : ObservableReadWriteViewModel<Settings, bool>(provider, factory, messenger, disposer, dispatcher, settings, writer, read, write);
+    Action<Settings, bool> write) :
+    ObservableReadWriteViewModel<Settings, bool>(provider, factory, messenger, disposer, dispatcher, settings, writer, read, write);

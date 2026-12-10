@@ -4,8 +4,7 @@ using Microsoft.Extensions.Options;
 
 namespace Infinity.Shell;
 
-public sealed class PageTitleStore(
-    IOptionsMonitor<Settings> settings,
+public sealed class PageTitleStore(IOptionsMonitor<Settings> settings,
     IWritableOptions<Settings> writer,
     ITextLocalizer localizer)
 {
@@ -37,7 +36,6 @@ public sealed class PageTitleStore(
         TitleChanged?.Invoke(page, updatedTitle);
         return updatedTitle;
     }
-
 
     public async Task<IReadOnlyDictionary<int, string>> ReorderAsync(int sourcePage, int targetPage)
     {

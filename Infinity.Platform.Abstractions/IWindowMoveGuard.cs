@@ -4,6 +4,5 @@ public interface IWindowMoveGuard
 {
     bool IsSystemMove { get; }
 
-
     WindowMoveScope Begin();
 }

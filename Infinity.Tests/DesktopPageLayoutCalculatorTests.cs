@@ -23,7 +23,6 @@ public sealed class DesktopPageLayoutCalculatorTests
         Assert.Equal(5, lastPage - firstPage + 1);
     }
 
-
     [Fact]
     public void VisiblePageRangeRemainsBoundedAtLargeOffsets()
     {
@@ -31,7 +30,6 @@ public sealed class DesktopPageLayoutCalculatorTests
         Assert.True(firstPage > 9000);
         Assert.InRange(lastPage - firstPage + 1, 5, 6);
     }
-
 
     [Fact]
     public void VisiblePageRangeUsesSpanningViewportWidth()
@@ -41,7 +39,6 @@ public sealed class DesktopPageLayoutCalculatorTests
         Assert.True(lastPage >= 4);
     }
 
-
     [Fact]
     public void PageSpacingCanCollapseForNativeWindowHandoff()
     {
@@ -50,7 +47,6 @@ public sealed class DesktopPageLayoutCalculatorTests
         Assert.Equal(0, calculator.CalculatePageX(1, width, width, 0));
     }
 
-
     [Fact]
     public void WindowSpacingCanCollapseForNativeWindowHandoff()
     {
@@ -58,7 +54,6 @@ public sealed class DesktopPageLayoutCalculatorTests
         double x = calculator.CalculateWindowX(2000, 2000, 800, 0, width, 0, 0);
         Assert.Equal(2000, x);
     }
-
 
     [Fact]
     public void WindowReceivesSameGapOffsetAsItsPage()

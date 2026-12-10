@@ -5,10 +5,11 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed partial class WindowsViewModel : ObservableCollectionViewModel<IWindowsViewModel>, ISettingViewModel
+public sealed partial class WindowsViewModel :
+    ObservableCollectionViewModel<IWindowsViewModel>,
+    ISettingViewModel
 {
-    public WindowsViewModel(
-        IServiceProvider provider,
+    public WindowsViewModel(IServiceProvider provider,
         IServiceFactory factory,
         IMessenger messenger,
         IDisposer disposer,

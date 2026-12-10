@@ -26,22 +26,20 @@ public sealed class WindowPageJumperTests
         Assert.Equal(1, pager.CurrentPage);
     }
 
-
-    private sealed class TestForegroundWindowSource(
-        IntPtr handle) : IForegroundWindowSource
+    private sealed class TestForegroundWindowSource(IntPtr handle) :
+        IForegroundWindowSource
     {
         public IntPtr GetForegroundWindow() => handle;
     }
 
-
-    private sealed class TestTrackedForegroundWindowSource(
-        IntPtr handle) : ITrackedForegroundWindowSource
+    private sealed class TestTrackedForegroundWindowSource(IntPtr handle) :
+        ITrackedForegroundWindowSource
     {
         public IntPtr GetTrackedForegroundWindow() => handle;
     }
 
-
-    private sealed class TestPager : IPager
+    private sealed class TestPager :
+        IPager
     {
         public event Action<int>? PageChanged;
 
@@ -59,24 +57,21 @@ public sealed class WindowPageJumperTests
             PageChanged?.Invoke(page);
         }
 
-
         public void SetMaxPages(int? maxPages)
         {
         }
 
-
         public void Start()
         {
         }
-
 
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

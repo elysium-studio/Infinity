@@ -1,12 +1,18 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
+using Elysium.Application.Abstractions;
+using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public sealed partial class DesktopSnapLayoutSlotViewModel(
+public sealed partial class DesktopSnapLayoutSlotViewModel(IServiceProvider provider,
+    IServiceFactory factory,
+    IMessenger messenger,
+    IDisposer disposer,
     double x,
     double y,
     double width,
-    double height) : ObservableObject
+    double height) :
+    ObservableViewModel(provider, factory, messenger, disposer)
 {
     private DesktopSnapLayoutOptionInteractionState interactionState;
 

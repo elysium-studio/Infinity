@@ -24,7 +24,6 @@ public sealed class WindowDragGuardTests
         Assert.Equal(0, guard.DraggingWindow);
     }
 
-
     [Fact]
     public void StopClearsTrackedDragsAndUnsubscribes()
     {
@@ -38,8 +37,8 @@ public sealed class WindowDragGuardTests
         Assert.Equal(0, guard.DraggingWindow);
     }
 
-
-    private sealed class TestWindowEventListener : IWindowEventListener
+    private sealed class TestWindowEventListener :
+        IWindowEventListener
     {
         public event Action<nint>? DragStarted;
 
@@ -56,7 +55,6 @@ public sealed class WindowDragGuardTests
             }
         }
 
-
         event Action<nint>? IWindowEventListener.WindowShown
         {
             add
@@ -67,7 +65,6 @@ public sealed class WindowDragGuardTests
             {
             }
         }
-
 
         event Action<nint>? IWindowEventListener.WindowDestroyed
         {
@@ -80,7 +77,6 @@ public sealed class WindowDragGuardTests
             }
         }
 
-
         event Action<nint>? IWindowEventListener.WindowTitleChanged
         {
             add
@@ -91,7 +87,6 @@ public sealed class WindowDragGuardTests
             {
             }
         }
-
 
         event Action<nint>? IWindowEventListener.WindowLocationChanged
         {
@@ -104,7 +99,6 @@ public sealed class WindowDragGuardTests
             }
         }
 
-
         event Action<nint>? IWindowEventListener.MinimizeStarted
         {
             add
@@ -115,7 +109,6 @@ public sealed class WindowDragGuardTests
             {
             }
         }
-
 
         event Action<nint>? IWindowEventListener.MinimizeEnded
         {
@@ -128,7 +121,6 @@ public sealed class WindowDragGuardTests
             }
         }
 
-
         event Action<nint>? IWindowEventListener.ForegroundChanged
         {
             add
@@ -139,7 +131,6 @@ public sealed class WindowDragGuardTests
             {
             }
         }
-
 
         event Action? IWindowEventListener.WindowStackChanged
         {
@@ -152,7 +143,6 @@ public sealed class WindowDragGuardTests
             }
         }
 
-
         public void RaiseDragStarted(nint handle) => DragStarted?.Invoke(handle);
 
         public void RaiseDragEnded(nint handle) => DragEnded?.Invoke(handle);
@@ -161,11 +151,9 @@ public sealed class WindowDragGuardTests
         {
         }
 
-
         public void Stop()
         {
         }
-
 
         public void Dispose() => GC.SuppressFinalize(this);
     }

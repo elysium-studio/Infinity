@@ -9,8 +9,11 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopScrollPreviewAnimator
 {
     private const float OverviewScale = 0.38f;
+
     private static readonly TimeSpan EnterAnimationDuration = TimeSpan.FromMilliseconds(300);
+
     private static readonly TimeSpan ExitAnimationDuration = TimeSpan.FromMilliseconds(250);
+
     private int animationGeneration;
 
     public double Scale => OverviewScale;
@@ -25,13 +28,11 @@ public sealed class DesktopScrollPreviewAnimator
         StartScaleAnimation(visual, new Vector3(OverviewScale, OverviewScale, 1), EnterAnimationDuration, CreateEntranceEasing(visual.Compositor), completed);
     }
 
-
     public void AnimateOutward(FrameworkElement element, double width, double height, Action completed)
     {
         Visual visual = GetVisual(element, width, height);
         StartScaleAnimation(visual, Vector3.One, ExitAnimationDuration, CreateExistingElementEasing(visual.Compositor), completed);
     }
-
 
     public void Reset(FrameworkElement element, double width, double height)
     {
@@ -41,7 +42,6 @@ public sealed class DesktopScrollPreviewAnimator
         visual.Scale = Vector3.One;
     }
 
-
     private static Visual GetVisual(FrameworkElement element, double width, double height)
     {
         Visual visual = ElementCompositionPreview.GetElementVisual(element);
@@ -49,8 +49,11 @@ public sealed class DesktopScrollPreviewAnimator
         return visual;
     }
 
-
-    private void StartScaleAnimation(Visual visual, Vector3 target, TimeSpan duration, CubicBezierEasingFunction easing, Action? completed)
+    private void StartScaleAnimation(Visual visual,
+        Vector3 target,
+        TimeSpan duration,
+        CubicBezierEasingFunction easing,
+        Action? completed)
     {
         int generation = ++animationGeneration;
         Compositor compositor = visual.Compositor;
@@ -76,7 +79,6 @@ public sealed class DesktopScrollPreviewAnimator
         visual.StartAnimation(nameof(Visual.Scale), animation);
         batch.End();
     }
-
 
     private static CubicBezierEasingFunction CreateEntranceEasing(Compositor compositor) => compositor.CreateCubicBezierEasingFunction(new Vector2(0.1f, 0.9f), new Vector2(0.2f, 1));
 

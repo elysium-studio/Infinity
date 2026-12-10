@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopDragBounds(
-    double MinimumX,
+public readonly record struct DesktopDragBounds(double MinimumX,
     double MinimumY,
     double MaximumX,
     double MaximumY)

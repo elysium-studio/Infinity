@@ -4,17 +4,22 @@ using Microsoft.Extensions.Options;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationDockOrderStore : IDesktopApplicationDockOrderStore
+public sealed class DesktopApplicationDockOrderStore :
+    IDesktopApplicationDockOrderStore
 {
     private const int MaximumApplications = 32;
+
     private readonly Lock syncRoot = new();
+
     private readonly SemaphoreSlim writeGate = new(1, 1);
+
     private readonly IWritableOptions<Settings> writer;
+
     private readonly ILogger<DesktopApplicationDockOrderStore> logger;
+
     private List<string> applicationIdentifiers;
 
-    public DesktopApplicationDockOrderStore(
-        IOptionsMonitor<Settings> settings,
+    public DesktopApplicationDockOrderStore(IOptionsMonitor<Settings> settings,
         IWritableOptions<Settings> writer,
         ILogger<DesktopApplicationDockOrderStore> logger)
     {
@@ -22,7 +27,6 @@ public sealed class DesktopApplicationDockOrderStore : IDesktopApplicationDockOr
         this.writer = writer;
         this.logger = logger;
     }
-
 
     public IReadOnlyList<string> ApplicationIdentifiers
     {
@@ -34,7 +38,6 @@ public sealed class DesktopApplicationDockOrderStore : IDesktopApplicationDockOr
             }
         }
     }
-
 
     public async Task SaveAsync(IEnumerable<string> identifiers, CancellationToken cancellationToken = default)
     {
@@ -65,7 +68,6 @@ public sealed class DesktopApplicationDockOrderStore : IDesktopApplicationDockOr
             writeGate.Release();
         }
     }
-
 
     private static List<string> Normalize(IEnumerable<string> identifiers) => [..identifiers.Where(identifier => !string.IsNullOrWhiteSpace(identifier)).Distinct(StringComparer.OrdinalIgnoreCase).Take(MaximumApplications)];
 }

@@ -10,28 +10,43 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowStack(
-    IWindowStore repository,
+public sealed class WindowStack(IWindowStore repository,
     IWindowEventListener listener,
     Func<nint> handleFactory,
     IDispatcher dispatcher,
-    ILogger<WindowStack> logger) : IWindowStack
+    ILogger<WindowStack> logger) :
+    IWindowStack
 {
     private const SET_WINDOW_POS_FLAGS SwpNoActivate = SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoMove = SET_WINDOW_POS_FLAGS.SWP_NOMOVE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoSize = SET_WINDOW_POS_FLAGS.SWP_NOSIZE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoOwnerZOrder = SET_WINDOW_POS_FLAGS.SWP_NOOWNERZORDER;
+
     private const SET_WINDOW_POS_FLAGS SwpAsyncWindowPos = SET_WINDOW_POS_FLAGS.SWP_ASYNCWINDOWPOS;
+
     private static readonly TimeSpan RefreshDelay = TimeSpan.FromMilliseconds(35);
+
     private static readonly HWND HwndTopmost = new(new nint(-1));
+
     private static readonly HWND HwndNotTopmost = new(new nint(-2));
+
     private readonly Lock refreshLock = new();
+
     private readonly Dictionary<nint, int> windowStackMap = [];
+
     private WNDENUMPROC? enumWindowsCallback;
+
     private HashSet<nint>? enumTrackedHandles;
+
     private int enumIndex;
+
     private int isStarted;
+
     private int refreshInFlight;
+
     private int refreshRequested;
 
     public event EventHandler? WindowStackChanged;
@@ -47,7 +62,6 @@ public sealed class WindowStack(
         ScheduleRefresh();
     }
 
-
     public void Stop()
     {
         if (Interlocked.CompareExchange(ref isStarted, 0, 1) != 1)
@@ -58,7 +72,6 @@ public sealed class WindowStack(
         listener.WindowStackChanged -= HandleWindowStackChanged;
         Volatile.Write(ref refreshRequested, 0);
     }
-
 
     public void BringToFront(nint windowHandle)
     {
@@ -100,14 +113,12 @@ public sealed class WindowStack(
         ScheduleRefresh();
     }
 
-
     public void Refresh()
     {
         TrackedWindow[] trackedWindows = SnapshotTrackedWindows();
         Dictionary<nint, int> windowStackSnapshot = BuildWindowStackSnapshot(trackedWindows);
         Dispatch(() => ApplyWindowStackSnapshot(trackedWindows, windowStackSnapshot, false));
     }
-
 
     private void HandleWindowStackChanged() => ScheduleRefresh();
 
@@ -126,7 +137,6 @@ public sealed class WindowStack(
 
         _ = Task.Run(RunRefreshLoopAsync);
     }
-
 
     private async Task RunRefreshLoopAsync()
     {
@@ -166,7 +176,6 @@ public sealed class WindowStack(
         }
     }
 
-
     private TrackedWindow[] SnapshotTrackedWindows()
     {
         try
@@ -180,7 +189,6 @@ public sealed class WindowStack(
             return[];
         }
     }
-
 
     private Dictionary<nint, int> BuildWindowStackSnapshot(TrackedWindow[] trackedWindows)
     {
@@ -210,7 +218,6 @@ public sealed class WindowStack(
         }
     }
 
-
     private BOOL EnumWindowsCallback(HWND hwnd, LPARAM lParam)
     {
         HashSet<nint>? trackedHandles = enumTrackedHandles;
@@ -233,7 +240,6 @@ public sealed class WindowStack(
         return true;
     }
 
-
     private static HashSet<nint> BuildTrackedHandleSet(TrackedWindow[] trackedWindows)
     {
         HashSet<nint> trackedHandles = [];
@@ -249,8 +255,9 @@ public sealed class WindowStack(
         return trackedHandles;
     }
 
-
-    private void ApplyWindowStackSnapshot(TrackedWindow[] trackedWindows, Dictionary<nint, int> windowStackSnapshot, bool requireStarted)
+    private void ApplyWindowStackSnapshot(TrackedWindow[] trackedWindows,
+        Dictionary<nint, int> windowStackSnapshot,
+        bool requireStarted)
     {
         if (requireStarted && !IsStarted())
         {
@@ -279,7 +286,6 @@ public sealed class WindowStack(
         WindowStackChanged?.Invoke(this, EventArgs.Empty);
     }
 
-
     private nint GetAppHandle()
     {
         try
@@ -292,7 +298,6 @@ public sealed class WindowStack(
             return 0;
         }
     }
-
 
     private bool TrySetWindowPos(HWND hwnd, HWND insertAfter, SET_WINDOW_POS_FLAGS flags, string operation)
     {
@@ -315,7 +320,6 @@ public sealed class WindowStack(
         }
     }
 
-
     private void Dispatch(Action action)
     {
         try
@@ -336,7 +340,6 @@ public sealed class WindowStack(
         }
     }
 
-
     private bool IsStarted() => Volatile.Read(ref isStarted) != 0;
 
     private static bool IsWindowHandleValid(nint windowHandle)
@@ -348,7 +351,6 @@ public sealed class WindowStack(
 
         return PInvoke.IsWindow(new HWND(windowHandle));
     }
-
 
     private static bool IsTopmost(HWND hwnd)
     {

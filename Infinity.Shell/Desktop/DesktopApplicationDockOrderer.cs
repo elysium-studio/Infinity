@@ -2,7 +2,8 @@ namespace Infinity.Shell;
 
 public static class DesktopApplicationDockOrderer
 {
-    public static IReadOnlyList<DesktopApplicationDockEntry> Apply(IReadOnlyList<DesktopApplicationDockEntry> applications, IReadOnlyList<string> orderedIdentifiers)
+    public static IReadOnlyList<DesktopApplicationDockEntry> Apply(IReadOnlyList<DesktopApplicationDockEntry> applications,
+        IReadOnlyList<string> orderedIdentifiers)
     {
         ArgumentNullException.ThrowIfNull(applications);
         ArgumentNullException.ThrowIfNull(orderedIdentifiers);

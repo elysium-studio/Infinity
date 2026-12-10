@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using Infinity.Platform.Abstractions;
-using Infinity.Shell;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -10,11 +9,16 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewForegroundThemeResolver(
-    DesktopWallpaperColorSampler colorSampler,
+public sealed class DesktopOverviewForegroundThemeResolver(DesktopWallpaperColorSampler colorSampler,
     ILogger<DesktopOverviewForegroundThemeResolver> logger)
 {
-    public async Task<ElementTheme> ResolveAsync(DesktopOverviewBackdrop backdrop, DesktopBackground background, int monitorWidth, int monitorHeight, Point monitorPoint, Brush? surfaceBrush, ElementTheme fallbackTheme)
+    public async Task<ElementTheme> ResolveAsync(DesktopOverviewBackdrop backdrop,
+        DesktopBackground background,
+        int monitorWidth,
+        int monitorHeight,
+        Point monitorPoint,
+        Brush? surfaceBrush,
+        ElementTheme fallbackTheme)
     {
         if (backdrop == DesktopOverviewBackdrop.Dark)
         {
@@ -44,7 +48,6 @@ public sealed class DesktopOverviewForegroundThemeResolver(
         }
     }
 
-
     private static ElementTheme ResolveColour(string? value, ElementTheme fallbackTheme)
     {
         if (!DesktopBackgroundColor.TryParse(value, out Color color))
@@ -55,7 +58,6 @@ public sealed class DesktopOverviewForegroundThemeResolver(
         return ResolveColour(color);
     }
 
-
     private static ElementTheme ResolveColour(Color background)
     {
         double luminance = RelativeLuminance(background);
@@ -64,7 +66,6 @@ public sealed class DesktopOverviewForegroundThemeResolver(
         return whiteContrast >= blackContrast ? ElementTheme.Dark : ElementTheme.Light;
     }
 
-
     private static SurfaceColors SnapshotSurface(Brush? surfaceBrush) => surfaceBrush switch
     {
         AcrylicBrush acrylic => new(acrylic.FallbackColor, acrylic.TintLuminosityOpacity ?? 1, acrylic.TintColor, acrylic.TintOpacity * acrylic.Opacity),
@@ -72,8 +73,7 @@ public sealed class DesktopOverviewForegroundThemeResolver(
         _ => default
     };
 
-    private readonly record struct SurfaceColors(
-        Color Luminosity,
+    private readonly record struct SurfaceColors(Color Luminosity,
         double LuminosityOpacity,
         Color Tint,
         double TintOpacity)
@@ -81,13 +81,11 @@ public sealed class DesktopOverviewForegroundThemeResolver(
         public Color Apply(Color background) => Blend(Blend(background, Luminosity, LuminosityOpacity), Tint, TintOpacity);
     }
 
-
     private static Color Blend(Color background, Color foreground, double opacity)
     {
         double amount = Math.Clamp(opacity, 0, 1);
         return Color.FromArgb(255, BlendChannel(background.R, foreground.R, amount), BlendChannel(background.G, foreground.G, amount), BlendChannel(background.B, foreground.B, amount));
     }
-
 
     private static byte BlendChannel(byte background, byte foreground, double opacity) => (byte)Math.Round(background + ((foreground - background) * opacity));
 

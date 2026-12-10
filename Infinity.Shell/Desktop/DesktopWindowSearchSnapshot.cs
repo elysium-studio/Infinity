@@ -2,8 +2,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed record DesktopWindowSearchSnapshot(
-    WindowContentSnapshot Image,
+public sealed record DesktopWindowSearchSnapshot(WindowContentSnapshot Image,
     WindowTextRecognition Recognition)
 {
     public WindowTextWord[] GetMatches(string query)

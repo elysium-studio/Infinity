@@ -8,19 +8,29 @@ using Windows.UI.ViewManagement;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPlacementAnimator(
-    params UIElement[] elements) : IDisposable
+internal sealed class DesktopWindowPlacementAnimator(params UIElement[] elements) :
+    IDisposable
 {
     internal static readonly TimeSpan Duration = TimeSpan.FromMilliseconds(220);
+
     private readonly UISettings settings = new();
+
     private Vector3KeyFrameAnimation? translationAnimation;
+
     private Vector3KeyFrameAnimation? scaleAnimation;
+
     private CompositionScopedBatch? batch;
+
     private Bounds source;
+
     private Bounds target;
+
     private long started;
+
     private TimeSpan activeDuration;
+
     private Vector2 activeControlPoint1;
+
     private Vector2 activeControlPoint2;
 
     public TimeSpan AnimationDuration { get; set; } = Duration;
@@ -29,15 +39,13 @@ internal sealed class DesktopWindowPlacementAnimator(
 
     public Vector2 EasingControlPoint2 { get; set; } = new(0, 1);
 
-    internal readonly record struct Bounds(
-        double X,
+    internal readonly record struct Bounds(double X,
         double Y,
         double Width,
         double Height)
     {
         public bool IsValid => double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Width) && double.IsFinite(Height) && Width > 0 && Height > 0;
     }
-
 
     public Bounds Capture(Bounds fallback)
     {
@@ -66,7 +74,6 @@ internal sealed class DesktopWindowPlacementAnimator(
         double progress = 3 * activeControlPoint1.Y * (1 - parameter) * (1 - parameter) * parameter + 3 * activeControlPoint2.Y * (1 - parameter) * parameter * parameter + parameter * parameter * parameter;
         return new(source.X + (target.X - source.X) * progress, source.Y + (target.Y - source.Y) * progress, source.Width + (target.Width - source.Width) * progress, source.Height + (target.Height - source.Height) * progress);
     }
-
 
     public void Start(Bounds from, Bounds to, float depth, Action? completed = null)
     {
@@ -118,7 +125,6 @@ internal sealed class DesktopWindowPlacementAnimator(
         current.End();
     }
 
-
     public void Stop()
     {
         if (batch is null && translationAnimation is null && scaleAnimation is null)
@@ -147,7 +153,6 @@ internal sealed class DesktopWindowPlacementAnimator(
         translationAnimation = null;
         scaleAnimation = null;
     }
-
 
     public void Dispose() => Stop();
 }

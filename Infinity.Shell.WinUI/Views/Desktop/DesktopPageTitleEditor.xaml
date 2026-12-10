@@ -122,7 +122,7 @@
                                         </Style>
                                     </Flyout.FlyoutPresenterStyle>
                                     <StackPanel Spacing="12">
-                                        <ItemsRepeater ItemsSource="{x:Bind ViewModel.AvailableLayouts}">
+                                        <ItemsRepeater ItemsSource="{x:Bind ViewModel}">
                                             <ItemsRepeater.Layout>
                                                 <UniformGridLayout
                                                     MaximumRowsOrColumns="{x:Bind ViewModel.LayoutColumnCount, Mode=OneWay}"
@@ -145,7 +145,7 @@
                                                             Width="{x:Bind PreviewWidth}"
                                                             Height="{x:Bind PreviewHeight}"
                                                             IsHitTestVisible="False"
-                                                            ItemsSource="{x:Bind Slots}">
+                                                            ItemsSource="{x:Bind}">
                                                             <ItemsControl.ItemsPanel>
                                                                 <ItemsPanelTemplate>
                                                                     <Local:DesktopSnapCanvas />

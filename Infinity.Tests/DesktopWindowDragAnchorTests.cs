@@ -41,7 +41,10 @@ public sealed class DesktopWindowDragAnchorTests
     [Theory]
     [InlineData(-5, -5, 0, 0)]
     [InlineData(1005, 705, 1000, 700)]
-    public void GrabbingAnOuterResizeBorderClampsToTheVisibleEdge(double pointerX, double pointerY, double expectedX, double expectedY)
+    public void GrabbingAnOuterResizeBorderClampsToTheVisibleEdge(double pointerX,
+        double pointerY,
+        double expectedX,
+        double expectedY)
     {
         Assert.True(DesktopWindowDragAnchor.TryCreate(pointerX, pointerY, new(0, 0, 1000, 700), out DesktopWindowDragAnchor anchor));
         Assert.Equal((expectedX, expectedY), anchor.GetOffset(1000, 700));

@@ -1,10 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using Elysium.Application.Abstractions;
 using Elysium.Presentation.Abstractions;
-using Infinity.Application.Abstractions;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -13,35 +10,38 @@ using Windows.Graphics;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class SettingsWindow : Window
+public sealed partial class SettingsWindow :
+    Window
 {
     private const int WindowWidth = 1100;
+
     private const int WindowHeight = 680;
-    private readonly AboutViewModel aboutViewModel;
+
     private readonly IApplicationLifetime applicationLifetime;
-    private readonly ITextLocalizer localizer;
+
     private readonly INavigator navigator;
+
     private readonly SettingsNavigationPathResolver navigationPathResolver;
-    private readonly Dictionary<ISettingViewModel, NavigationViewItem> navigationItems = [];
+
     private readonly List<ISettingViewModel> navigationPath = [];
+
     private bool isAboutDialogOpen;
+
     private bool isClosing;
+
     private bool isQuitDialogOpen;
+
     private bool isTourOpening;
 
-    public SettingsWindow(
-        ITextLocalizer localizer,
-        IApplicationLifetime applicationLifetime,
+    public SettingsWindow(IApplicationLifetime applicationLifetime,
         INavigator navigator,
-        AboutViewModel aboutViewModel,
         SettingsNavigationPathResolver navigationPathResolver)
     {
-        InitializeComponent();
-        this.localizer = localizer;
         this.applicationLifetime = applicationLifetime;
         this.navigator = navigator;
-        this.aboutViewModel = aboutViewModel;
         this.navigationPathResolver = navigationPathResolver;
+
+        InitializeComponent();
         Closed += HandleClosed;
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
@@ -55,23 +55,23 @@ public sealed partial class SettingsWindow : Window
         AppWindow.MoveAndResize(new RectInt32(centeredX, centeredY, WindowWidth, WindowHeight));
     }
 
-
     public ObservableCollection<string> BreadcrumbItems { get; } = [];
 
     public SettingsViewModel ViewModel => field ??= (SettingsViewModel)((FrameworkElement)Content).DataContext;
+
+    public static IconElement? CreateNavigationIcon(string glyph) => string.IsNullOrEmpty(glyph) ? null : new FontIcon { Glyph = glyph };
 
     private void HandleLoaded(object sender, RoutedEventArgs args)
     {
         if (!isClosing && ((FrameworkElement)Content).DataContext is SettingsViewModel)
         {
-            BuildNavigation();
+            Navigate(navigationPathResolver.GetInitialPath(ViewModel));
         }
     }
 
-
     private void HandleNavigationSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        if (isClosing || args.SelectedItem is not NavigationViewItem item || item.Tag is not ISettingViewModel selectedItem)
+        if (isClosing || args.SelectedItem is not ISettingViewModel selectedItem || ReferenceEquals(selectedItem, ViewModel.CurrentView))
         {
             return;
         }
@@ -82,10 +82,8 @@ public sealed partial class SettingsWindow : Window
             return;
         }
 
-        SettingsNavigation.SelectedItem = navigationItems[path[^1]];
         Navigate(path);
     }
-
 
     private async void HandleQuitTapped(object sender, TappedRoutedEventArgs args)
     {
@@ -97,16 +95,12 @@ public sealed partial class SettingsWindow : Window
         isQuitDialogOpen = true;
         try
         {
-            QuitDialog dialog = new(localizer)
+            NavigationParameters parameters = CreateDialogParameters();
+            await navigator.NavigateAsync(nameof(QuitDialog), parameters: parameters);
+            if (parameters.Result is NavigationDialogResult.Primary)
             {
-                XamlRoot = ((FrameworkElement)Content).XamlRoot
-            };
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
-            {
-                isClosing = true;
-                QuitInfinityNavigationItem.IsEnabled = false;
-                Close();
-                await applicationLifetime.ExitAsync();
+                DispatcherQueue.TryEnqueue(QuitAsync);
+                return;
             }
         }
         finally
@@ -115,6 +109,13 @@ public sealed partial class SettingsWindow : Window
         }
     }
 
+    private async void QuitAsync()
+    {
+        isClosing = true;
+        QuitInfinityNavigationItem.IsEnabled = false;
+        Close();
+        await applicationLifetime.ExitAsync();
+    }
 
     private async void HandleAboutTapped(object sender, TappedRoutedEventArgs args)
     {
@@ -126,18 +127,13 @@ public sealed partial class SettingsWindow : Window
         isAboutDialogOpen = true;
         try
         {
-            AboutDialog dialog = new(aboutViewModel, localizer)
-            {
-                XamlRoot = ((FrameworkElement)Content).XamlRoot
-            };
-            _ = await dialog.ShowAsync();
+            await navigator.NavigateAsync(nameof(AboutDialog), parameters: CreateDialogParameters());
         }
         finally
         {
             isAboutDialogOpen = false;
         }
     }
-
 
     private async void HandleTourTapped(object sender, TappedRoutedEventArgs args)
     {
@@ -154,14 +150,23 @@ public sealed partial class SettingsWindow : Window
         }
         finally
         {
-            isTourOpening = false;
-            if (!isClosing)
+            DispatcherQueue.TryEnqueue(() =>
             {
-                TourNavigationItem.IsEnabled = true;
-            }
+                isTourOpening = false;
+                if (!isClosing)
+                {
+                    TourNavigationItem.IsEnabled = true;
+                }
+            });
         }
     }
 
+    private NavigationParameters CreateDialogParameters()
+    {
+        NavigationParameters parameters = new();
+        parameters.Set("XamlRoot", ((FrameworkElement)Content).XamlRoot);
+        return parameters;
+    }
 
     private void HandleBackRequested(TitleBar sender, object args) => GoBack();
 
@@ -173,24 +178,15 @@ public sealed partial class SettingsWindow : Window
         }
 
         IReadOnlyList<ISettingViewModel> path = navigationPathResolver.GetBreadcrumbPath(navigationPath, args.Index);
-        ISettingViewModel target = path[^1];
-        if (navigationItems.TryGetValue(target, out NavigationViewItem? item))
-        {
-            SettingsNavigation.SelectedItem = item;
-        }
-
         Navigate(path);
     }
-
 
     private void HandleClosed(object sender, WindowEventArgs args)
     {
         isClosing = true;
-        navigationItems.Clear();
         navigationPath.Clear();
         Closed -= HandleClosed;
     }
-
 
     private void GoBack()
     {
@@ -200,63 +196,8 @@ public sealed partial class SettingsWindow : Window
         }
 
         IReadOnlyList<ISettingViewModel> path = navigationPathResolver.GetBackPath(navigationPath);
-        ISettingViewModel target = path[^1];
-        if (navigationItems.TryGetValue(target, out NavigationViewItem? item))
-        {
-            SettingsNavigation.SelectedItem = item;
-        }
-
         Navigate(path);
     }
-
-
-    private void BuildNavigation()
-    {
-        SettingsNavigation.MenuItems.Clear();
-        navigationItems.Clear();
-        foreach (ISettingViewModel root in ViewModel)
-        {
-            SettingsNavigation.MenuItems.Add(CreateNavigationItem(root));
-        }
-
-        IReadOnlyList<ISettingViewModel> path = navigationPathResolver.GetInitialPath(ViewModel);
-        if (path.Count == 0)
-        {
-            return;
-        }
-
-        ISettingViewModel selectedItem = path.Last(navigationItems.ContainsKey);
-        SettingsNavigation.SelectedItem = navigationItems[selectedItem];
-        Navigate(path);
-    }
-
-
-    private NavigationViewItem CreateNavigationItem(ISettingViewModel viewModel)
-    {
-        NavigationViewItem item = new()
-        {
-            Content = viewModel.Title,
-            IsExpanded = true,
-            Margin = new(8, 0, 0, 0),
-            Tag = viewModel
-        };
-        if (!string.IsNullOrEmpty(viewModel.Glyph))
-        {
-            item.Icon = new FontIcon
-            {
-                Glyph = viewModel.Glyph
-            };
-        }
-
-        navigationItems[viewModel] = item;
-        foreach (ISettingViewModel child in viewModel.Children)
-        {
-            item.MenuItems.Add(CreateNavigationItem(child));
-        }
-
-        return item;
-    }
-
 
     private void Navigate(IReadOnlyList<ISettingViewModel> path)
     {
@@ -274,6 +215,8 @@ public sealed partial class SettingsWindow : Window
         }
 
         ViewModel.NavigateTo(path[^1]);
+        SettingsNavigation.SelectedItem = path[^1];
+
         bool canGoBack = path.Count > 2;
         AppTitleBar.IsBackButtonEnabled = canGoBack;
         AppTitleBar.IsBackButtonVisible = canGoBack;

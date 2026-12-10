@@ -3,17 +3,24 @@ namespace Infinity.Shell;
 public sealed class DesktopOverviewRefreshQueue
 {
     private readonly Lock gate = new();
+
     private readonly HashSet<nint> windows = [];
+
     private readonly Func<Action, bool> enqueue;
+
     private readonly Action<DesktopOverviewRefreshBatch> refresh;
+
     private readonly Action drain;
+
     private bool active;
+
     private bool queued;
+
     private bool synchronise;
+
     private bool layout;
 
-    public DesktopOverviewRefreshQueue(
-        Func<Action, bool> enqueue,
+    public DesktopOverviewRefreshQueue(Func<Action, bool> enqueue,
         Action<DesktopOverviewRefreshBatch> refresh)
     {
         this.enqueue = enqueue;
@@ -97,8 +104,3 @@ public sealed class DesktopOverviewRefreshQueue
         refresh(batch);
     }
 }
-
-public readonly record struct DesktopOverviewRefreshBatch(
-    bool Synchronise,
-    bool Layout,
-    IReadOnlyList<nint> Windows);

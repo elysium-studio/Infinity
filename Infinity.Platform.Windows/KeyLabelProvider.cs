@@ -2,7 +2,8 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class KeyLabelProvider : IKeyLabelProvider
+public sealed class KeyLabelProvider :
+    IKeyLabelProvider
 {
     public string GetShortLabel(int keyCode) => Shorten(GetFullLabel(keyCode));
 

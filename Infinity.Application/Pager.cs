@@ -4,16 +4,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class Pager(
-    IWindowStore repository,
+public sealed class Pager(IWindowStore repository,
     IPanState state,
     IScroller coordinator,
     IWorkspace workspace,
     IForegroundWindowCoordinator foregroundWindowCoordinator,
-    ILogger<Pager> logger) : IPager
+    ILogger<Pager> logger) :
+    IPager
 {
     private int lastPage;
+
     private int? maxPages;
+
     private bool isStarted;
 
     public event Action<int>? PageChanged;
@@ -35,7 +37,6 @@ public sealed class Pager(
         }
     }
 
-
     public bool IsPageCentered(int page)
     {
         if (workspace.Width <= 0)
@@ -48,7 +49,6 @@ public sealed class Pager(
         return Math.Abs(coordinator.VisualOffset - targetOffset) < 0.5;
     }
 
-
     public void NavigateToPage(int page)
     {
         int targetPage = NormalizePage(page);
@@ -58,20 +58,17 @@ public sealed class Pager(
         coordinator.ScrollTo(targetOffset);
     }
 
-
     private int NormalizePage(int page)
     {
         int targetPage = maxPages.HasValue ? Math.Min(page, maxPages.Value - 1) : page;
         return Math.Max(0, targetPage);
     }
 
-
     public void SetMaxPages(int? maxPages)
     {
         logger.LogInformation("Max pages set to {MaxPages}", maxPages);
         this.maxPages = maxPages;
     }
-
 
     public void Start()
     {
@@ -86,7 +83,6 @@ public sealed class Pager(
         state.OffsetChanged += HandleOffsetChanged;
     }
 
-
     public void Stop()
     {
         if (!isStarted)
@@ -98,7 +94,6 @@ public sealed class Pager(
         logger.LogInformation("Pager stopped");
         state.OffsetChanged -= HandleOffsetChanged;
     }
-
 
     private void HandleOffsetChanged()
     {

@@ -8,6 +8,5 @@ public interface IRecentApplicationStore
 
     IReadOnlyList<LaunchableApplication> Applications { get; }
 
-
     Task RecordAsync(LaunchableApplication application, CancellationToken cancellationToken = default);
 }

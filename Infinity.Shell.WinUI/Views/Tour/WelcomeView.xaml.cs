@@ -7,7 +7,8 @@ using Microsoft.UI.Xaml.Hosting;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class WelcomeView : UserControl
+public sealed partial class WelcomeView :
+    UserControl
 {
     public WelcomeView()
     {
@@ -16,7 +17,6 @@ public sealed partial class WelcomeView : UserControl
         Unloaded += HandleUnloaded;
     }
 
-
     private void HandleLoaded(object sender, RoutedEventArgs args)
     {
         AnimateEntrance(HeroCard, 0);
@@ -24,7 +24,6 @@ public sealed partial class WelcomeView : UserControl
         AnimateGlow(GlowOne, 0);
         AnimateGlow(GlowTwo, 1800);
     }
-
 
     private void HandleUnloaded(object sender, RoutedEventArgs args)
     {
@@ -45,7 +44,6 @@ public sealed partial class WelcomeView : UserControl
         ElementCompositionPreview.GetElementVisual(GlowOne).StopAnimation(nameof(Visual.Scale));
         ElementCompositionPreview.GetElementVisual(GlowTwo).StopAnimation(nameof(Visual.Scale));
     }
-
 
     private static void AnimateEntrance(UIElement element, int delay)
     {
@@ -70,7 +68,6 @@ public sealed partial class WelcomeView : UserControl
         visual.Properties.StartAnimation("Translation", movement);
         visual.StartAnimation(nameof(Visual.Opacity), opacity);
     }
-
 
     private static void AnimateGlow(UIElement element, int delay)
     {

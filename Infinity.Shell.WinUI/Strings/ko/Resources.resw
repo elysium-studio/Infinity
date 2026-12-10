@@ -145,7 +145,7 @@
     <value>편집</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>단축키를 누르세요...</value>
+    <value>단축키를 누르세요</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>이 단축키를 저장하려면 {0} 키를 누르세요.</value>
@@ -295,7 +295,7 @@
     <value>무제한</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>데스크톱 창 찾기...</value>
+    <value>데스크톱 창 찾기</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>윈도우</value>

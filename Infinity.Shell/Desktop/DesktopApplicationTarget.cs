@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopApplicationTarget(
-    int Page,
+public readonly record struct DesktopApplicationTarget(int Page,
     DesktopSnapLayoutKind Layout = DesktopSnapLayoutKind.None,
     int Slot = -1)
 {

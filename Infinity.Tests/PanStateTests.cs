@@ -16,7 +16,6 @@ public sealed class PanStateTests
         Assert.Equal(0, state.Offset);
     }
 
-
     [Fact]
     public void OffsetChangesRaiseOneNotificationPerOperation()
     {

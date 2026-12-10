@@ -6,12 +6,17 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWallpaperSurfaceProvider : IDisposable
+public sealed class DesktopWallpaperSurfaceProvider :
+    IDisposable
 {
     private readonly Dictionary<LoadedImageSurface, Task<LoadedImageSourceLoadStatus>> loadTasks = [];
+
     private readonly List<LoadedImageSurface> surfaces = [];
+
     private DesktopBackground? background;
+
     private LoadedImageSurface? currentSurface;
+
     private bool disposed;
 
     public LoadedImageSurface GetOrCreate(DesktopBackground requestedBackground)
@@ -43,13 +48,11 @@ public sealed class DesktopWallpaperSurfaceProvider : IDisposable
         return surface;
     }
 
-
     public Task<LoadedImageSourceLoadStatus> WaitForLoadAsync(LoadedImageSurface surface)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         return loadTasks.TryGetValue(surface, out Task<LoadedImageSourceLoadStatus>? loadTask) ? loadTask : Task.FromResult(LoadedImageSourceLoadStatus.Other);
     }
-
 
     public void Dispose()
     {

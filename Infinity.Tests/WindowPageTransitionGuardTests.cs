@@ -14,7 +14,6 @@ public sealed class WindowPageTransitionGuardTests
         Assert.Equal(3832, mappedCanvasX);
     }
 
-
     [Fact]
     public void LeavesUnmarkedWindowOnCandidatePage()
     {

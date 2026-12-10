@@ -5,16 +5,19 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopOverlayTopMostCoordinator(
-    IWindowEventListener windowEvents,
+internal sealed class DesktopOverlayTopMostCoordinator(IWindowEventListener windowEvents,
     DispatcherQueue dispatcherQueue,
     Func<bool> isActive,
     Action promote)
 {
     private const long PromotionCooldownMilliseconds = 75;
+
     private int isStarted;
+
     private int isSuspended;
+
     private int promotionQueued;
+
     private long lastPromotionTick;
 
     public void Start()
@@ -28,7 +31,6 @@ internal sealed class DesktopOverlayTopMostCoordinator(
         windowEvents.WindowStackChanged += HandleWindowStackChanged;
     }
 
-
     public void PromoteNow()
     {
         if (Volatile.Read(ref isSuspended) != 0 || !isActive())
@@ -40,13 +42,11 @@ internal sealed class DesktopOverlayTopMostCoordinator(
         promote();
     }
 
-
     public void Suspend()
     {
         Interlocked.Exchange(ref isSuspended, 1);
         Interlocked.Exchange(ref promotionQueued, 0);
     }
-
 
     public void Resume()
     {
@@ -56,13 +56,11 @@ internal sealed class DesktopOverlayTopMostCoordinator(
         }
     }
 
-
     public void Reset()
     {
         Interlocked.Exchange(ref isSuspended, 0);
         Interlocked.Exchange(ref promotionQueued, 0);
     }
-
 
     private void HandleForegroundChanged(nint handle) => QueuePromotion(ignoreCooldown: true);
 
@@ -96,7 +94,6 @@ internal sealed class DesktopOverlayTopMostCoordinator(
             Interlocked.Exchange(ref promotionQueued, 0);
         }
     }
-
 
     private void PromoteQueued()
     {

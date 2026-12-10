@@ -5,6 +5,7 @@ namespace Infinity.Application;
 public sealed class WindowPageGeometry
 {
     private const double ScrollTolerance = 2.0;
+
     private const double MeaningfulVisibilityRatio = 0.60;
 
     public int GetPage(TrackedWindow window, int workspaceWidth)
@@ -18,7 +19,6 @@ public sealed class WindowPageGeometry
         return ClampPage(Math.Floor(canvasX / workspaceWidth));
     }
 
-
     public int GetCenterPage(TrackedWindow window, int workspaceWidth)
     {
         if (workspaceWidth <= 0)
@@ -30,7 +30,6 @@ public sealed class WindowPageGeometry
         return Math.Max(0, ClampPage(Math.Floor(center / workspaceWidth)));
     }
 
-
     public double GetTargetOffset(TrackedWindow window, int workspaceWidth, int windowPage)
     {
         double windowLeft = GetSafeCanvasX(window);
@@ -39,7 +38,6 @@ public sealed class WindowPageGeometry
         double pageLeft = windowPage * (double)workspaceWidth;
         return IsFinite(targetOffset) ? Math.Max(pageLeft, targetOffset) : pageLeft;
     }
-
 
     public bool IsFullyVisible(TrackedWindow window, double viewportLeft, int workspaceWidth)
     {
@@ -53,7 +51,6 @@ public sealed class WindowPageGeometry
         double windowRight = windowLeft + GetSafeWidth(window);
         return windowLeft >= viewportLeft - ScrollTolerance && windowRight <= viewportRight + ScrollTolerance;
     }
-
 
     public bool IsMeaningfullyVisible(TrackedWindow window, double viewportLeft, int workspaceWidth)
     {
@@ -85,7 +82,6 @@ public sealed class WindowPageGeometry
         double visibleWidth = Math.Max(0, Math.Min(windowRight, viewportRight) - Math.Max(windowLeft, viewportLeft));
         return visibleWidth / windowWidth >= MeaningfulVisibilityRatio;
     }
-
 
     public bool AreClose(double left, double right) => IsFinite(left) && IsFinite(right) && Math.Abs(left - right) < ScrollTolerance;
 

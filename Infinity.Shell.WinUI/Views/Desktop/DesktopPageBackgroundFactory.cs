@@ -3,10 +3,10 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopPageBackgroundFactory(
-    DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider)
+public sealed class DesktopPageBackgroundFactory(DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider)
 {
     private DesktopBackground? background;
+
     private DesktopPageBackground? pageBackground;
 
     public DesktopPageBackground Create(DesktopBackground background)
@@ -20,6 +20,4 @@ public sealed class DesktopPageBackgroundFactory(
         pageBackground = !string.IsNullOrWhiteSpace(background.Wallpaper) ? new DesktopPageBackground(wallpaperSurfaceProvider.GetOrCreate(background), null) : new DesktopPageBackground(null, new SolidColorBrush(DesktopBackgroundColor.ParseOrDefault(background.Colour)));
         return pageBackground;
     }
-
-
 }

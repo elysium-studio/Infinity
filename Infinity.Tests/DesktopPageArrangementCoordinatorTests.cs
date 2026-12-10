@@ -34,7 +34,6 @@ public sealed class DesktopPageArrangementCoordinatorTests
         Assert.Equal(1, completedBatches);
     }
 
-
     [Fact]
     public void ArrangeLeavesExcessWindowsFloating()
     {
@@ -54,7 +53,6 @@ public sealed class DesktopPageArrangementCoordinatorTests
         Assert.Equal((1100, 100, 400, 300), (excess.CanvasX, excess.CanvasY, excess.Width, excess.Height));
     }
 
-
     private static TrackedWindow AddWindow(WindowStore store, nint handle, int x, int y, int width, int height)
     {
         TrackedWindow window = new()
@@ -69,8 +67,8 @@ public sealed class DesktopPageArrangementCoordinatorTests
         return window;
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 
@@ -89,10 +87,14 @@ public sealed class DesktopPageArrangementCoordinatorTests
         }
     }
 
-
-    private sealed class TestScroller : IScroller
+    private sealed class TestScroller :
+        IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event EventHandler? ScrollStarted
+        {
+            add { }
+            remove { }
+        }
 
         public event EventHandler? ScrollStopped;
 
@@ -100,33 +102,27 @@ public sealed class DesktopPageArrangementCoordinatorTests
 
         public int RepositionCount { get; private set; }
 
-
         public void Reposition() => RepositionCount++;
 
         public void CancelNavigation()
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void Dispose()
         {
         }
 
-
         public void OnTick()
         {
         }
 
-
         public void Reset()
         {
         }
-
 
         public void ScrollTo(double offset, bool animate = true) => ScrollStopped?.Invoke(this, EventArgs.Empty);
 
@@ -134,26 +130,25 @@ public sealed class DesktopPageArrangementCoordinatorTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWindowResizeSynchronizer : IWindowResizeSynchronizer
+    private sealed class TestWindowResizeSynchronizer :
+        IWindowResizeSynchronizer
     {
         public bool TrySynchronize(nint windowHandle, int width, int height) => true;
     }
 
-
-    private sealed class TestWindowCloser : IWindowCloser
+    private sealed class TestWindowCloser :
+        IWindowCloser
     {
         public bool TryClose(nint windowHandle) => true;
     }
 
-
-    private sealed class TestWindowStateController : IWindowStateController
+    private sealed class TestWindowStateController :
+        IWindowStateController
     {
         public WindowCommandState GetState(nint windowHandle) => WindowCommandState.Unavailable;
 
@@ -166,7 +161,6 @@ public sealed class DesktopPageArrangementCoordinatorTests
             bounds = default;
             return false;
         }
-
 
         public bool TryMinimize(nint windowHandle) => true;
     }

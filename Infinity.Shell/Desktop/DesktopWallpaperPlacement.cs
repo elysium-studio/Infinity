@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopWallpaperPlacement(
-    double Width,
+public readonly record struct DesktopWallpaperPlacement(double Width,
     double Height,
     double X,
     double Y)

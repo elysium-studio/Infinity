@@ -5,17 +5,22 @@ using Microsoft.Extensions.Options;
 
 namespace Infinity.Shell;
 
-public sealed class RecentApplicationStore : IRecentApplicationStore
+public sealed class RecentApplicationStore :
+    IRecentApplicationStore
 {
     private const int MaximumApplications = 6;
+
     private readonly Lock syncRoot = new();
+
     private readonly SemaphoreSlim writeGate = new(1, 1);
+
     private readonly List<LaunchableApplication> applications;
+
     private readonly IWritableOptions<Settings> writer;
+
     private readonly ILogger<RecentApplicationStore> logger;
 
-    public RecentApplicationStore(
-        IOptionsMonitor<Settings> settings,
+    public RecentApplicationStore(IOptionsMonitor<Settings> settings,
         IWritableOptions<Settings> writer,
         ILogger<RecentApplicationStore> logger)
     {
@@ -23,7 +28,6 @@ public sealed class RecentApplicationStore : IRecentApplicationStore
         this.writer = writer;
         this.logger = logger;
     }
-
 
     public event Action<LaunchableApplication>? ApplicationRecorded;
 
@@ -37,7 +41,6 @@ public sealed class RecentApplicationStore : IRecentApplicationStore
             }
         }
     }
-
 
     public async Task RecordAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
     {
@@ -62,7 +65,6 @@ public sealed class RecentApplicationStore : IRecentApplicationStore
             writeGate.Release();
         }
     }
-
 
     private IReadOnlyList<LaunchableApplication> RecordCore(LaunchableApplication application)
     {

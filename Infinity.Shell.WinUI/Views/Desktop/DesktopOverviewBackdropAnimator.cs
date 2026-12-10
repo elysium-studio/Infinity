@@ -19,8 +19,11 @@ public sealed class DesktopOverviewBackdropAnimator
         visual.Opacity = 0;
     }
 
-
-    private static void Animate(FrameworkElement element, float target, TimeSpan duration, Vector2 firstControlPoint, Vector2 secondControlPoint)
+    private static void Animate(FrameworkElement element,
+        float target,
+        TimeSpan duration,
+        Vector2 firstControlPoint,
+        Vector2 secondControlPoint)
     {
         Visual visual = ElementCompositionPreview.GetElementVisual(element);
         Compositor compositor = visual.Compositor;

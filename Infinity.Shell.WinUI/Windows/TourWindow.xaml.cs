@@ -5,11 +5,15 @@ using Windows.Graphics;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class TourWindow : Window
+public sealed partial class TourWindow :
+    Window
 {
     private const int WindowWidth = 800;
+
     private const int WindowHeight = 660;
+
     private bool closed;
+
     private bool finished;
 
     public TourWindow()
@@ -29,7 +33,6 @@ public sealed partial class TourWindow : Window
         Closed += HandleWindowClosed;
     }
 
-
     public TourViewModel ViewModel => field ??= (TourViewModel)((FrameworkElement)Content).DataContext;
 
     public Visibility ToNextVisibility(bool isLastStep) => isLastStep ? Visibility.Collapsed : Visibility.Visible;
@@ -41,7 +44,6 @@ public sealed partial class TourWindow : Window
         ((FrameworkElement)Content).Loaded -= HandleContentLoaded;
         ViewModel.Finished += HandleViewModelFinished;
     }
-
 
     private void HandleViewModelFinished(object? sender, EventArgs args)
     {
@@ -59,7 +61,6 @@ public sealed partial class TourWindow : Window
         Finish();
     }
 
-
     private void Finish()
     {
         if (finished || closed)
@@ -70,7 +71,6 @@ public sealed partial class TourWindow : Window
         finished = true;
         Close();
     }
-
 
     private void HandleWindowClosed(object sender, WindowEventArgs args)
     {

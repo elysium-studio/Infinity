@@ -7,8 +7,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class WindowTracker(
-    IWindowStore repository,
+public sealed class WindowTracker(IWindowStore repository,
     IWindowGeometryReader reader,
     IWindowFilter filter,
     IWindowAncestorResolver ancestorResolver,
@@ -22,14 +21,21 @@ public sealed class WindowTracker(
     IPanState state,
     IDispatcher dispatcher,
     ILogger<WindowTracker> logger,
-    IntPtr handle) : IWindowTracker
+    IntPtr handle) :
+    IWindowTracker
 {
     private const int SelfHealIntervalMilliseconds = 3000;
+
     private static readonly TimeSpan MinimizeSuspendDelay = TimeSpan.FromMilliseconds(160);
+
     private readonly Dictionary<IntPtr, SuspendedWindowState> suspendedWindowStates = [];
+
     private readonly Dictionary<IntPtr, CancellationTokenSource> pendingMinimizeSuspensions = [];
+
     private readonly Lock minimizeSyncRoot = new();
+
     private Timer? selfHealTimer;
+
     private int selfHealInProgress;
 
     public void Start()
@@ -46,7 +52,6 @@ public sealed class WindowTracker(
         selfHealTimer = new(HandleSelfHealTick, null, SelfHealIntervalMilliseconds, SelfHealIntervalMilliseconds);
     }
 
-
     public void Stop()
     {
         listener.WindowCreated -= HandleWindowCreated;
@@ -62,7 +67,6 @@ public sealed class WindowTracker(
         selfHealTimer?.Dispose();
         selfHealTimer = null;
     }
-
 
     public void TryRegisterExisting(IntPtr windowHandle) => TryRegister(windowHandle, null);
 
@@ -125,7 +129,6 @@ public sealed class WindowTracker(
         repository.Add(trackedWindow);
     }
 
-
     private void HandleWindowCreated(IntPtr windowHandle) => TryRegister(windowHandle, null);
 
     private void HandleWindowShown(IntPtr windowHandle) => TryRegister(windowHandle, null);
@@ -138,7 +141,6 @@ public sealed class WindowTracker(
         Unregister(windowHandle);
     }
 
-
     private void HandleMinimizeStarted(IntPtr windowHandle) => QueueMinimizeSuspension(windowHandle);
 
     private void HandleMinimizeEnded(IntPtr windowHandle)
@@ -146,7 +148,6 @@ public sealed class WindowTracker(
         CancelPendingMinimizeSuspension(windowHandle);
         TryRegister(windowHandle, null);
     }
-
 
     private void HandleDragEnded(IntPtr windowHandle) => HandleWindowMovedExternally(windowHandle);
 
@@ -159,7 +160,6 @@ public sealed class WindowTracker(
 
         HandleWindowMovedExternally(windowHandle);
     }
-
 
     private void HandleWindowStackChanged() => reconciler.RefreshStackIndices();
 
@@ -184,7 +184,6 @@ public sealed class WindowTracker(
         trackedWindow.CanvasX = trackedWindow.LastPlacedX + (int)Math.Round(state.Offset);
     }
 
-
     private void QueueMinimizeSuspension(IntPtr windowHandle)
     {
         if (windowHandle == IntPtr.Zero)
@@ -207,8 +206,8 @@ public sealed class WindowTracker(
         _ = DelayAndSuspendIfStillMinimizedAsync(windowHandle, cancellationTokenSource);
     }
 
-
-    private async Task DelayAndSuspendIfStillMinimizedAsync(IntPtr windowHandle, CancellationTokenSource cancellationTokenSource)
+    private async Task DelayAndSuspendIfStillMinimizedAsync(IntPtr windowHandle,
+        CancellationTokenSource cancellationTokenSource)
     {
         try
         {
@@ -233,7 +232,6 @@ public sealed class WindowTracker(
         }
     }
 
-
     private void CommitMinimizeSuspension(IntPtr windowHandle, CancellationTokenSource cancellationTokenSource)
     {
         if (!TryClaimPendingMinimizeSuspension(windowHandle, cancellationTokenSource))
@@ -253,7 +251,6 @@ public sealed class WindowTracker(
 
         SuspendTracking(windowHandle);
     }
-
 
     private bool TryClaimPendingMinimizeSuspension(IntPtr windowHandle, CancellationTokenSource cancellationTokenSource)
     {
@@ -276,7 +273,6 @@ public sealed class WindowTracker(
         return true;
     }
 
-
     private void CleanupMinimizeSuspension(IntPtr windowHandle, CancellationTokenSource cancellationTokenSource)
     {
         lock (minimizeSyncRoot)
@@ -289,7 +285,6 @@ public sealed class WindowTracker(
 
         cancellationTokenSource.Dispose();
     }
-
 
     private void CancelPendingMinimizeSuspension(IntPtr windowHandle)
     {
@@ -311,7 +306,6 @@ public sealed class WindowTracker(
         cancellationTokenSource.Dispose();
     }
 
-
     private void CancelPendingMinimizeSuspensions()
     {
         List<CancellationTokenSource> cancellationTokenSources;
@@ -328,7 +322,6 @@ public sealed class WindowTracker(
         }
     }
 
-
     private void SuspendTracking(IntPtr windowHandle)
     {
         if (!repository.TryGet(windowHandle, out TrackedWindow trackedWindow))
@@ -339,7 +332,6 @@ public sealed class WindowTracker(
         suspendedWindowStates[windowHandle] = new(trackedWindow.CanvasX);
         Unregister(windowHandle);
     }
-
 
     private void HandleWindowMovedExternally(IntPtr windowHandle)
     {
@@ -379,7 +371,6 @@ public sealed class WindowTracker(
         repository.NotifyChanged(windowHandle);
     }
 
-
     private void Unregister(IntPtr windowHandle) => repository.Remove(windowHandle);
 
     private void HandleSelfHealTick(object? timerState)
@@ -400,7 +391,6 @@ public sealed class WindowTracker(
         }
     }
 
-
     private void RunSelfHeal()
     {
         try
@@ -413,7 +403,6 @@ public sealed class WindowTracker(
         }
     }
 
-
     private void RemoveStaleWindow(IntPtr windowHandle)
     {
         suspendedWindowStates.Remove(windowHandle);
@@ -421,7 +410,6 @@ public sealed class WindowTracker(
         pageTransitionGuard.Clear(windowHandle);
         Unregister(windowHandle);
     }
-
 
     private static void TryCancel(CancellationTokenSource cancellationTokenSource)
     {
@@ -434,7 +422,5 @@ public sealed class WindowTracker(
         }
     }
 
-
-    private readonly record struct SuspendedWindowState(
-        int CanvasX);
+    private readonly record struct SuspendedWindowState(int CanvasX);
 }

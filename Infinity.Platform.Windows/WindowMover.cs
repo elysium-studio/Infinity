@@ -5,11 +5,15 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe class WindowMover : IWindowMover
+public sealed unsafe class WindowMover :
+    IWindowMover
 {
     private const SET_WINDOW_POS_FLAGS SwpFlags = SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOSENDCHANGING | SET_WINDOW_POS_FLAGS.SWP_DEFERERASE;
+
     private readonly List<PendingMove> pendingMoves = [];
+
     private HDWP deferWindowPosHandle;
+
     private bool batchFailed;
 
     public void BeginBatch(int count)
@@ -25,7 +29,6 @@ public sealed unsafe class WindowMover : IWindowMover
         deferWindowPosHandle = PInvoke.BeginDeferWindowPos(count);
         batchFailed = deferWindowPosHandle.Value == null;
     }
-
 
     public void MoveTo(nint windowHandle, int x, int y, int width, int height)
     {
@@ -47,7 +50,6 @@ public sealed unsafe class WindowMover : IWindowMover
         pendingMoves.Add(new PendingMove(hwnd, x, y, width, height));
     }
 
-
     public void EndBatch()
     {
         if (deferWindowPosHandle.Value != null && !batchFailed)
@@ -67,7 +69,6 @@ public sealed unsafe class WindowMover : IWindowMover
         pendingMoves.Clear();
     }
 
-
     private void FallBackToIndividualMoves(HWND failedHwnd, int failedX, int failedY, int failedWidth, int failedHeight)
     {
         deferWindowPosHandle = default;
@@ -81,9 +82,7 @@ public sealed unsafe class WindowMover : IWindowMover
         PInvoke.SetWindowPos(failedHwnd, HWND.Null, failedX, failedY, failedWidth, failedHeight, SwpFlags);
     }
 
-
-    private readonly record struct PendingMove(
-        HWND Hwnd,
+    private readonly record struct PendingMove(HWND Hwnd,
         int X,
         int Y,
         int Width,

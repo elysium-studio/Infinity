@@ -2,9 +2,11 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class ScrollInputSuppression : IScrollInputSuppression
+public sealed class ScrollInputSuppression :
+    IScrollInputSuppression
 {
     private int suppressionCount;
+
     private int keyboardSuppressionCount;
 
     public bool IsSuppressed => IsWheelSuppressed || Volatile.Read(ref keyboardSuppressionCount) > 0;
@@ -22,7 +24,6 @@ public sealed class ScrollInputSuppression : IScrollInputSuppression
         Interlocked.Increment(ref suppressionCount);
         return new ScrollInputSuppressionLease(this);
     }
-
 
     internal void Release(bool keyboardOnly)
     {

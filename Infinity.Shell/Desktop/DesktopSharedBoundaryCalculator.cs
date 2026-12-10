@@ -4,7 +4,9 @@ public static class DesktopSharedBoundaryCalculator
 {
     private const double Tolerance = 2;
 
-    public static IReadOnlyList<DesktopSharedBoundaryMember> FindGroup(nint source, DesktopResizeEdge edge, IReadOnlyList<(nint Handle, DesktopSnapPlacement Bounds)> windows)
+    public static IReadOnlyList<DesktopSharedBoundaryMember> FindGroup(nint source,
+        DesktopResizeEdge edge,
+        IReadOnlyList<(nint Handle, DesktopSnapPlacement Bounds)> windows)
     {
         (nint Handle, DesktopSnapPlacement Bounds) initial = windows.FirstOrDefault(window => window.Handle == source);
         if (initial.Handle == 0)

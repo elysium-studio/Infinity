@@ -21,14 +21,12 @@ public sealed class DesktopCaptureViewportTests
         Assert.False(Viewport.ShouldCapture(Viewport.Left - 1200, 0, 200, 400, false));
     }
 
-
     [Fact]
     public void DistantPagesDoNotCapture()
     {
         Assert.False(Viewport.ShouldCapture(10000, 0, 1920, 1040, false));
         Assert.False(Viewport.ShouldCapture(-10000, 0, 1920, 1040, false));
     }
-
 
     [Fact]
     public void RetentionBandAvoidsRestartingAtThePrewarmBoundary()
@@ -39,7 +37,6 @@ public sealed class DesktopCaptureViewportTests
         Assert.False(Viewport.ShouldCapture(x + Viewport.Retention, 0, 200, 400, true));
     }
 
-
     [Fact]
     public void DoesNotCaptureOutsideVerticalScreenBounds()
     {
@@ -47,13 +44,15 @@ public sealed class DesktopCaptureViewportTests
         Assert.False(Viewport.ShouldCapture(0, Viewport.Top - 401, 500, 400, false));
     }
 
-
     [Theory]
     [InlineData(0, 40, 1920, 1040)]
     [InlineData(0, 0, 1920, 1040)]
     [InlineData(40, 0, 1880, 1080)]
     [InlineData(0, 0, 1880, 1080)]
-    public void AccountsForTaskbarOffsetsAndTheWholeZoomPath(double offsetX, double offsetY, double workWidth, double workHeight)
+    public void AccountsForTaskbarOffsetsAndTheWholeZoomPath(double offsetX,
+        double offsetY,
+        double workWidth,
+        double workHeight)
     {
         DesktopCaptureViewport viewport = DesktopCaptureViewport.Create(1920, 1080, workWidth, workHeight, offsetX, offsetY, 0.38);
         foreach (double scale in new[]
@@ -73,7 +72,6 @@ public sealed class DesktopCaptureViewportTests
             Assert.True(viewport.ShouldCapture(right - 1, bottom - 1, 1, 1, false));
         }
     }
-
 
     [Fact]
     public void InvalidOrUninitialisedGeometryDoesNotStartCapture()

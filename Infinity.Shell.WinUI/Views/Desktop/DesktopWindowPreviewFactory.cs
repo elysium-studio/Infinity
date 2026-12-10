@@ -8,8 +8,7 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowPreviewFactory(
-    WindowCapturePreviewSurface previewSurface,
+public sealed class DesktopWindowPreviewFactory(WindowCapturePreviewSurface previewSurface,
     ITrackedWindowDragController dragController,
     DesktopOverviewDragScroller overviewDragScroller,
     DesktopWindowDragPositionResolver dragPositionResolver,
@@ -24,7 +23,11 @@ public sealed class DesktopWindowPreviewFactory(
     IWindowIconSource icons,
     ILogger<DesktopWindowPreviewFactory> logger)
 {
-    internal DesktopWindowPreview Create(Canvas backgroundCanvas, Canvas canvas, Canvas focusCanvas, nint windowHandle, double layoutScale)
+    internal DesktopWindowPreview Create(Canvas backgroundCanvas,
+        Canvas canvas,
+        Canvas focusCanvas,
+        nint windowHandle,
+        double layoutScale)
     {
         double visualScale = double.IsFinite(layoutScale) && layoutScale > 0 ? layoutScale : 1;
         double focusOuterMargin = 4 / visualScale;

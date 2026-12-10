@@ -2,7 +2,8 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Tests;
 
-internal sealed class TestScroller : IScroller
+internal sealed class TestScroller :
+    IScroller
 {
     public event EventHandler? ScrollStarted;
 
@@ -14,11 +15,9 @@ internal sealed class TestScroller : IScroller
 
     public int ResetCount { get; private set; }
 
-
     public void CancelNavigation()
     {
     }
-
 
     public void Dispose() => GC.SuppressFinalize(this);
 
@@ -26,16 +25,13 @@ internal sealed class TestScroller : IScroller
     {
     }
 
-
     public void OnTick()
     {
     }
 
-
     public void Reposition() => RepositionCount++;
 
     public void Reset() => ResetCount++;
-
 
     public void ScrollTo(double offset, bool animate = true) => VisualOffset = offset;
 

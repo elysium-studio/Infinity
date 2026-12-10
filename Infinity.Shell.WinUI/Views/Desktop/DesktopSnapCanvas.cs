@@ -5,7 +5,8 @@ using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopSnapCanvas : Panel
+public sealed partial class DesktopSnapCanvas :
+    Panel
 {
     protected override Size MeasureOverride(Size availableSize)
     {
@@ -27,7 +28,6 @@ public sealed partial class DesktopSnapCanvas : Panel
         double height = double.IsFinite(availableSize.Height) ? availableSize.Height : desiredHeight;
         return new(width, height);
     }
-
 
     protected override Size ArrangeOverride(Size finalSize)
     {

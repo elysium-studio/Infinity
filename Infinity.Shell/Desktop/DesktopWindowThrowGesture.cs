@@ -3,9 +3,13 @@ namespace Infinity.Shell;
 public sealed class DesktopWindowThrowGesture
 {
     private readonly Sample[] samples = new Sample[64];
+
     private int next;
+
     private int count;
+
     private Sample? latest;
+
     private TimeSpan lastMovement;
 
     public void Update(double x, double y, TimeSpan now)
@@ -110,8 +114,7 @@ public sealed class DesktopWindowThrowGesture
         return Math.Sign(deltaX);
     }
 
-    private readonly record struct Sample(
-        double X,
+    private readonly record struct Sample(double X,
         double Y,
         TimeSpan Time);
 }

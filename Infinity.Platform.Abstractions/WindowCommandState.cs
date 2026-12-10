@@ -1,7 +1,6 @@
 namespace Infinity.Platform.Abstractions;
 
-public sealed record WindowCommandState(
-    bool CanMinimize,
+public sealed record WindowCommandState(bool CanMinimize,
     bool CanMaximize,
     bool CanRestore)
 {

@@ -79,7 +79,18 @@ public sealed class WindowBoundaryResizerTests
     }
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern nint CreateWindowExW(uint extendedStyle, string className, string title, uint style, int x, int y, int width, int height, nint parent, nint menu, nint instance, nint parameter);
+    private static extern nint CreateWindowExW(uint extendedStyle,
+        string className,
+        string title,
+        uint style,
+        int x,
+        int y,
+        int width,
+        int height,
+        nint parent,
+        nint menu,
+        nint instance,
+        nint parameter);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -113,8 +124,11 @@ public sealed class WindowBoundaryResizerTests
     private struct RectangleBounds
     {
         public int Left;
+
         public int Top;
+
         public int Right;
+
         public int Bottom;
     }
 
@@ -122,11 +136,17 @@ public sealed class WindowBoundaryResizerTests
     private struct Message
     {
         public nint Handle;
+
         public uint Id;
+
         public nuint WParam;
+
         public nint LParam;
+
         public uint Time;
+
         public Point Position;
+
         public uint Private;
     }
 }

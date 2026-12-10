@@ -5,14 +5,11 @@ namespace Infinity.Platform.Windows;
 
 public sealed class WindowCaptureSupport
 {
-    public WindowCaptureSupport(
-        ILogger<WindowCaptureSupport> logger) : this(GraphicsCaptureSession.IsSupported, logger)
+    public WindowCaptureSupport(ILogger<WindowCaptureSupport> logger) : this(GraphicsCaptureSession.IsSupported, logger)
     {
     }
 
-
-    public WindowCaptureSupport(
-        Func<bool> probe,
+    public WindowCaptureSupport(Func<bool> probe,
         ILogger<WindowCaptureSupport> logger)
     {
         ArgumentNullException.ThrowIfNull(probe);
@@ -27,7 +24,6 @@ public sealed class WindowCaptureSupport
             IsSupported = false;
         }
     }
-
 
     public bool IsSupported { get; }
 }

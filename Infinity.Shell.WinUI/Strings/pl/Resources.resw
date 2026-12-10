@@ -145,7 +145,7 @@
     <value>Edytuj</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Naciśnij klawisze skrótu...</value>
+    <value>Naciśnij klawisze skrótu</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Naciśnij klawisze {0}, aby zapisać ten skrót.</value>
@@ -295,7 +295,7 @@
     <value>Nieograniczony</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Znajdź okno na pulpicie...</value>
+    <value>Znajdź okno na pulpicie</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Okna</value>

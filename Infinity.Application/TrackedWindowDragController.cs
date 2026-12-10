@@ -4,13 +4,14 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class TrackedWindowDragController(
-    IWindowStore store,
+public sealed class TrackedWindowDragController(IWindowStore store,
     IScroller scroller,
     IWindowResizeSynchronizer resizeSynchronizer,
-    ILogger<TrackedWindowDragController> logger) : ITrackedWindowDragController
+    ILogger<TrackedWindowDragController> logger) :
+    ITrackedWindowDragController
 {
     private readonly Lock syncRoot = new();
+
     private DragSession? session;
 
     public IntPtr DraggingWindow
@@ -23,7 +24,6 @@ public sealed class TrackedWindowDragController(
             }
         }
     }
-
 
     public bool Begin(IntPtr windowHandle)
     {
@@ -47,7 +47,6 @@ public sealed class TrackedWindowDragController(
         return true;
     }
 
-
     public bool MoveTo(IntPtr windowHandle, double canvasX, double canvasY)
     {
         if (!TryGetDragWindow(windowHandle, out TrackedWindow? trackedWindow) || trackedWindow is null || !TryRound(canvasX, out int roundedCanvasX) || !TryRound(canvasY, out int roundedCanvasY))
@@ -60,7 +59,6 @@ public sealed class TrackedWindowDragController(
         scroller.Reposition();
         return true;
     }
-
 
     public bool MoveAndResize(IntPtr windowHandle, double canvasX, double canvasY, double width, double height)
     {
@@ -78,7 +76,6 @@ public sealed class TrackedWindowDragController(
         scroller.Reposition();
         return true;
     }
-
 
     private bool TryGetDragWindow(IntPtr windowHandle, out TrackedWindow? trackedWindow)
     {
@@ -99,7 +96,6 @@ public sealed class TrackedWindowDragController(
 
         return true;
     }
-
 
     public void End(IntPtr windowHandle)
     {
@@ -122,7 +118,6 @@ public sealed class TrackedWindowDragController(
         logger.LogDebug("Tracked window drag ended for {Handle}", windowHandle);
     }
 
-
     private static bool TryRound(double value, out int roundedValue)
     {
         double rounded = Math.Round(value);
@@ -136,7 +131,5 @@ public sealed class TrackedWindowDragController(
         return true;
     }
 
-
-    private readonly record struct DragSession(
-        IntPtr WindowHandle);
+    private readonly record struct DragSession(IntPtr WindowHandle);
 }

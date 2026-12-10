@@ -51,7 +51,6 @@ internal sealed class DesktopOverlayMonitorTopology
         return CreateSpan(compatible.GetRange(firstIndex, lastIndex - firstIndex + 1));
     }
 
-
     private static DesktopOverlayMonitorSpan CreateSpan(IReadOnlyList<DesktopOverlayMonitor> monitors)
     {
         if (monitors.Count == 0)
@@ -65,7 +64,6 @@ internal sealed class DesktopOverlayMonitorTopology
         HashSet<nint> handles = [.. monitors.Select(monitor => (nint)monitor.Handle)];
         return new(bounds, handles);
     }
-
 
     private static bool IsCompatible(DesktopOverlayMonitor active, DesktopOverlayMonitor candidate) => candidate.Bounds.Width == active.Bounds.Width && candidate.Bounds.Height == active.Bounds.Height && candidate.Bounds.Y == active.Bounds.Y && candidate.DpiX == active.DpiX && candidate.DpiY == active.DpiY;
 

@@ -1,33 +1,42 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Messaging;
 using Elysium.Application.Abstractions;
+using Elysium.Presentation;
 using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed partial class DesktopShortcutHintsViewModel : ObservableObject, IRecipient<OptionsChangedEventArgs<Settings>>
+public sealed partial class DesktopShortcutHintsViewModel :
+    ObservableViewModel,
+    IRecipient<OptionsChangedEventArgs<Settings>>
 {
     private const int DefaultFirstModifier = 0x5B;
+
     private const int DefaultSecondModifier = 0xA2;
+
     private readonly IDispatcher dispatcher;
+
     private readonly IKeyLabelProvider labelProvider;
+
     [ObservableProperty]
     private string firstModifier = string.Empty;
+
     [ObservableProperty]
     private string secondModifier = string.Empty;
 
-    public DesktopShortcutHintsViewModel(
+    public DesktopShortcutHintsViewModel(IServiceProvider provider,
+        IServiceFactory factory,
         IMessenger messenger,
+        IDisposer disposer,
         IDispatcher dispatcher,
         Settings settings,
-        IKeyLabelProvider labelProvider)
+        IKeyLabelProvider labelProvider) : base(provider, factory, messenger, disposer)
     {
         this.dispatcher = dispatcher;
         this.labelProvider = labelProvider;
         ApplyModifiers(settings.ScrollModifierKeys);
         messenger.Register(this);
     }
-
 
     public void Receive(OptionsChangedEventArgs<Settings> message) => ApplyModifiers(message.Options.ScrollModifierKeys);
 

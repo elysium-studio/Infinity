@@ -2,20 +2,33 @@ using System.Runtime.InteropServices;
 
 namespace Infinity.Platform.Windows;
 
-internal sealed unsafe class DesktopWallpaperClient : IDisposable
+internal sealed unsafe class DesktopWallpaperClient :
+    IDisposable
 {
     private const uint ClassContextInProcessOrLocalServer = 5;
+
     private const uint MultiThreadedApartment = 0;
+
     private const int RpcChangedMode = unchecked((int)0x80010106);
+
     private const int ReleaseSlot = 2;
+
     private const int GetWallpaperSlot = 4;
+
     private const int GetMonitorDevicePathAtSlot = 5;
+
     private const int GetMonitorDevicePathCountSlot = 6;
+
     private const int GetMonitorRectSlot = 7;
+
     private const int GetBackgroundColorSlot = 9;
+
     private static readonly Guid DesktopWallpaperClassId = new("C2CF3110-460E-4FC1-B9D0-8A1C0C9CC4BD");
+
     private static readonly Guid DesktopWallpaperInterfaceId = new("B92B56A9-8B55-4E14-9A89-0199BBB6F93B");
+
     private readonly bool uninitialiseApartment;
+
     private nint instance;
 
     public DesktopWallpaperClient()
@@ -39,7 +52,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         }
     }
 
-
     public uint GetMonitorCount()
     {
         uint count = 0;
@@ -49,7 +61,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         return count;
     }
 
-
     public string GetMonitorId(uint monitorIndex)
     {
         nint value = 0;
@@ -57,7 +68,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         int result = ((delegate* unmanaged<nint, uint, nint*, int> )method)(instance, monitorIndex, &value);
         return ReadAllocatedString(result, value);
     }
-
 
     public string GetWallpaper(string monitorId)
     {
@@ -69,7 +79,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
             return ReadAllocatedString(result, value);
         }
     }
-
 
     public DesktopWallpaperRect GetMonitorRect(string monitorId)
     {
@@ -84,7 +93,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         return displayRect;
     }
 
-
     public uint GetBackgroundColor()
     {
         uint colour = 0;
@@ -93,7 +101,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         ThrowForResult(result);
         return colour;
     }
-
 
     public void Dispose()
     {
@@ -113,13 +120,11 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     private nint GetMethod(int slot)
     {
         nint* virtualTable = *(nint**)instance;
         return virtualTable[slot];
     }
-
 
     private static string ReadAllocatedString(int result, nint value)
     {
@@ -136,7 +141,6 @@ internal sealed unsafe class DesktopWallpaperClient : IDisposable
             }
         }
     }
-
 
     private static void ThrowForResult(int result)
     {

@@ -7,10 +7,13 @@ using Microsoft.UI.Xaml.Input;
 namespace Infinity.UI.WinUI;
 
 [TemplatePart(Name = "PART_Thumb", Type = typeof(Thumb))]
-public sealed partial class Splitter : Control
+public sealed partial class Splitter :
+    Control
 {
     public static readonly DependencyProperty OrientationProperty = DependencyProperty.Register(nameof(Orientation), typeof(Orientation), typeof(Splitter), new PropertyMetadata(Orientation.Vertical, HandleOrientationChanged));
+
     private Thumb? thumb;
+
     private bool pointerOver;
 
     public Splitter()
@@ -28,11 +31,7 @@ public sealed partial class Splitter : Control
 
     public bool IsDragging => thumb?.IsDragging == true;
 
-    public Orientation Orientation
-    {
-        get => (Orientation)GetValue(OrientationProperty);
-        set => SetValue(OrientationProperty, value);
-    }
+    public Orientation Orientation { get => (Orientation)GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
 
     public void CancelDrag()
     {

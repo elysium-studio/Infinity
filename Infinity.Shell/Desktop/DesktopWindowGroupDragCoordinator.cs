@@ -3,8 +3,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopWindowGroupDragCoordinator(
-    IWindowStore windowStore,
+public sealed class DesktopWindowGroupDragCoordinator(IWindowStore windowStore,
     IWorkspace workspace,
     IPager pager,
     DesktopWindowDragPositionResolver dragPositionResolver,
@@ -13,7 +12,9 @@ public sealed class DesktopWindowGroupDragCoordinator(
     DesktopWindowFrameGeometry frameGeometry)
 {
     private const double PlacementTolerance = 2;
+
     private readonly Dictionary<nint, DesktopSnapPlacement> sourcePlacements = [];
+
     private nint leaderHandle;
 
     public bool IsActive => leaderHandle != 0 && sourcePlacements.Count > 1;
@@ -45,8 +46,11 @@ public sealed class DesktopWindowGroupDragCoordinator(
         return true;
     }
 
-
-    public bool Complete(nint leader, double horizontalVisualDelta, double verticalVisualDelta, DesktopSnapPlacement? snapPlacement, int? dropPage = null)
+    public bool Complete(nint leader,
+        double horizontalVisualDelta,
+        double verticalVisualDelta,
+        DesktopSnapPlacement? snapPlacement,
+        int? dropPage = null)
     {
         if (!IsActive || leader != leaderHandle || workspace.Width <= 0 || workspace.Height <= 0 || !sourcePlacements.TryGetValue(leader, out DesktopSnapPlacement leaderSource))
         {
@@ -124,15 +128,19 @@ public sealed class DesktopWindowGroupDragCoordinator(
         }
     }
 
-
     public void Cancel()
     {
         sourcePlacements.Clear();
         leaderHandle = 0;
     }
 
-
-    private bool TryResolveLeaderTarget(nint leader, double horizontalVisualDelta, double verticalVisualDelta, DesktopSnapPlacement? snapPlacement, DesktopSnapPlacement source, int? dropPage, out DesktopSnapPlacement target)
+    private bool TryResolveLeaderTarget(nint leader,
+        double horizontalVisualDelta,
+        double verticalVisualDelta,
+        DesktopSnapPlacement? snapPlacement,
+        DesktopSnapPlacement source,
+        int? dropPage,
+        out DesktopSnapPlacement target)
     {
         if (snapPlacement.HasValue)
         {
@@ -151,8 +159,10 @@ public sealed class DesktopWindowGroupDragCoordinator(
         return true;
     }
 
-
-    private DesktopSnapPlacement MoveToRelativePage(DesktopSnapPlacement source, int targetPage, double horizontalDelta, double verticalDelta)
+    private DesktopSnapPlacement MoveToRelativePage(DesktopSnapPlacement source,
+        int targetPage,
+        double horizontalDelta,
+        double verticalDelta)
     {
         double pageLeft = workspace.WorkAreaX + (targetPage * (double)workspace.Width);
         double targetX = source.CanvasX + horizontalDelta;
@@ -160,8 +170,9 @@ public sealed class DesktopWindowGroupDragCoordinator(
         return new(Math.Clamp(targetX, pageLeft, pageLeft + Math.Max(0, workspace.Width - source.Width)), Math.Clamp(targetY, workspace.WorkAreaY, workspace.WorkAreaY + Math.Max(0, workspace.Height - source.Height)), source.Width, source.Height);
     }
 
-
-    private bool HasFollowerConflict(IEnumerable<(TrackedWindow Window, DesktopSnapPlacement Placement)> placements, nint leader, IReadOnlySet<nint> selectedHandles) => placements.Any(item => item.Window.Handle != leader && occupancyResolver.IsOccupied(item.Placement, selectedHandles, windowStore));
+    private bool HasFollowerConflict(IEnumerable<(TrackedWindow Window, DesktopSnapPlacement Placement)> placements,
+        nint leader,
+        IReadOnlySet<nint> selectedHandles) => placements.Any(item => item.Window.Handle != leader && occupancyResolver.IsOccupied(item.Placement, selectedHandles, windowStore));
 
     private static bool HasDuplicateDestinations(IReadOnlyList<(TrackedWindow Window, DesktopSnapPlacement Placement)> placements)
     {
@@ -179,13 +190,11 @@ public sealed class DesktopWindowGroupDragCoordinator(
         return false;
     }
 
-
     private int GetPage(DesktopSnapPlacement placement)
     {
         double center = placement.CanvasX - workspace.WorkAreaX + (placement.Width / 2d);
         return Math.Max(0, (int)Math.Clamp(Math.Floor(center / workspace.Width), 0, int.MaxValue));
     }
-
 
     private static bool IsSamePlacement(DesktopSnapPlacement first, DesktopSnapPlacement second) => Math.Abs(first.CanvasX - second.CanvasX) <= PlacementTolerance && Math.Abs(first.CanvasY - second.CanvasY) <= PlacementTolerance && Math.Abs(first.Width - second.Width) <= PlacementTolerance && Math.Abs(first.Height - second.Height) <= PlacementTolerance;
 }

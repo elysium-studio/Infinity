@@ -9,17 +9,24 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class WindowCapturePreviewSurface(
-    WindowCaptureSupport support,
+public sealed class WindowCapturePreviewSurface(WindowCaptureSupport support,
     WindowCaptureAccess access,
-    ILogger<WindowCapturePreviewSurface> logger) : IWindowPreviewSurface, IDisposable
+    ILogger<WindowCapturePreviewSurface> logger) :
+    IWindowPreviewSurface,
+    IDisposable
 {
     private readonly HashSet<WindowCapturePreview> previews = [];
+
     private readonly Lock gate = new();
+
     private bool active;
+
     private bool borderless;
+
     private bool accessResolved;
+
     private bool disposed;
+
     private Task? accessRequest;
 
     public bool IsAvailable => !disposed && support.IsSupported;
@@ -71,7 +78,6 @@ public sealed class WindowCapturePreviewSurface(
         }
     }
 
-
     public void Initialize(nint ownerWindowHandle)
     {
         if (disposed)
@@ -89,7 +95,6 @@ public sealed class WindowCapturePreviewSurface(
             }
         }
     }
-
 
     private async Task RequestAccessAsync(DispatcherQueue dispatcher)
     {
@@ -111,7 +116,6 @@ public sealed class WindowCapturePreviewSurface(
         });
     }
 
-
     public void Clear()
     {
         active = false;
@@ -121,7 +125,6 @@ public sealed class WindowCapturePreviewSurface(
         }
     }
 
-
     private void Remove(WindowCapturePreview preview)
     {
         lock (gate)
@@ -129,7 +132,6 @@ public sealed class WindowCapturePreviewSurface(
             previews.Remove(preview);
         }
     }
-
 
     private WindowCapturePreview[] Snapshot()
     {
@@ -140,7 +142,6 @@ public sealed class WindowCapturePreviewSurface(
             return result;
         }
     }
-
 
     public void Dispose()
     {

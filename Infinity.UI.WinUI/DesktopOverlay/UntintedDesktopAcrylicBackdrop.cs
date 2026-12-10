@@ -6,7 +6,8 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.UI.WinUI;
 
-public partial class UntintedDesktopAcrylicBackdrop : SystemBackdrop
+public sealed partial class UntintedDesktopAcrylicBackdrop :
+    SystemBackdrop
 {
     private readonly Dictionary<ICompositionSupportsSystemBackdrop, DesktopAcrylicController> controllers = [];
 
@@ -25,8 +26,8 @@ public partial class UntintedDesktopAcrylicBackdrop : SystemBackdrop
         controllers.Add(target, controller);
     }
 
-
-    protected override void OnDefaultSystemBackdropConfigurationChanged(ICompositionSupportsSystemBackdrop target, XamlRoot xamlRoot)
+    protected override void OnDefaultSystemBackdropConfigurationChanged(ICompositionSupportsSystemBackdrop target,
+        XamlRoot xamlRoot)
     {
         base.OnDefaultSystemBackdropConfigurationChanged(target, xamlRoot);
         SystemBackdropConfiguration configuration = GetDefaultSystemBackdropConfiguration(target, xamlRoot);
@@ -36,7 +37,6 @@ public partial class UntintedDesktopAcrylicBackdrop : SystemBackdrop
             controller.SetSystemBackdropConfiguration(configuration);
         }
     }
-
 
     protected override void OnTargetDisconnected(ICompositionSupportsSystemBackdrop target)
     {

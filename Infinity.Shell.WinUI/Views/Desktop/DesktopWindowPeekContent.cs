@@ -4,12 +4,17 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPeekContent : IDisposable
+internal sealed class DesktopWindowPeekContent :
+    IDisposable
 {
     private readonly Border source;
+
     private readonly Viewbox destination;
+
     private readonly double originalWidth;
+
     private readonly double originalHeight;
+
     private bool disposed;
 
     public FrameworkElement Element { get; }
@@ -18,8 +23,7 @@ internal sealed class DesktopWindowPeekContent : IDisposable
 
     public double Height { get; }
 
-    public DesktopWindowPeekContent(
-        Border source,
+    public DesktopWindowPeekContent(Border source,
         Viewbox destination)
     {
         this.source = source;

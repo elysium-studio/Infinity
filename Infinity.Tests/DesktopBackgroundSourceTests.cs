@@ -6,6 +6,7 @@ namespace Infinity.Tests;
 public sealed class DesktopBackgroundSourceTests
 {
     private static readonly TimeSpan PollingInterval = TimeSpan.FromSeconds(2);
+
     private static readonly TimeSpan RecoveryPollingInterval = TimeSpan.FromSeconds(30);
 
     [Fact]
@@ -32,7 +33,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.Equal("#112233", source.GetBackground().Colour);
     }
 
-
     [Fact]
     public void FailedPollPreservesLastKnownBackground()
     {
@@ -53,7 +53,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.False(source.PollForChanges());
         Assert.Equal("#445566", source.GetBackground().Colour);
     }
-
 
     [Fact]
     public void RepeatedFailuresLogOnlyOnceUntilRecovery()
@@ -81,7 +80,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.Equal(2, logger.WarningCount);
     }
 
-
     [Fact]
     public void RecoveryNotifiesOnlyWhenBackgroundChanged()
     {
@@ -99,7 +97,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.Equal("#445566", source.GetBackground().Colour);
     }
 
-
     [Fact]
     public void ThrowingChangeSubscriberDoesNotTerminatePolling()
     {
@@ -114,7 +111,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.Equal("#445566", source.GetBackground().Colour);
     }
 
-
     [Fact]
     public void UnavailableWallpaperDoesNotProduceBlackFallback()
     {
@@ -125,7 +121,6 @@ public sealed class DesktopBackgroundSourceTests
         Assert.Null(source.GetBackground().Colour);
     }
 
-
     [Fact]
     public void DisposalIsIdempotentAndStopsPolling()
     {
@@ -134,7 +129,6 @@ public sealed class DesktopBackgroundSourceTests
         source.Dispose();
         Assert.False(source.PollForChanges());
     }
-
 
     [Fact]
     public async Task StartDoesNotWaitForWallpaperRead()
@@ -160,8 +154,8 @@ public sealed class DesktopBackgroundSourceTests
         await WaitUntilAsync(() => source.GetBackground().Colour == "#112233");
     }
 
-
-    private static DesktopBackgroundSource CreateSource(TestLogger logger, Func<DesktopBackgroundSnapshot> snapshotReader) => new(logger, snapshotReader, PollingInterval, RecoveryPollingInterval, false);
+    private static DesktopBackgroundSource CreateSource(TestLogger logger,
+        Func<DesktopBackgroundSnapshot> snapshotReader) => new(logger, snapshotReader, PollingInterval, RecoveryPollingInterval, false);
 
     private static DesktopBackgroundSnapshot CreateSnapshot(uint colour) => new(string.Empty, colour);
 
@@ -174,31 +168,25 @@ public sealed class DesktopBackgroundSourceTests
         }
     }
 
-
-    private sealed class TestLogger : ILogger<DesktopBackgroundSource>
+    private sealed class TestLogger :
+        ILogger<DesktopBackgroundSource>
     {
-        public int ErrorCount
-        {
-            get; private set;
-        }
+        public int ErrorCount { get; private set; }
 
-        public int InformationCount
-        {
-            get; private set;
-        }
+        public int InformationCount { get; private set; }
 
-        public int WarningCount
-        {
-            get; private set;
-        }
-
+        public int WarningCount { get; private set; }
 
         public IDisposable? BeginScope<TState>(TState state)
             where TState : notnull => null;
 
         public bool IsEnabled(LogLevel logLevel) => true;
 
-        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        public void Log<TState>(LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter)
         {
             if (logLevel == LogLevel.Error)
             {

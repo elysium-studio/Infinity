@@ -5,8 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell;
 
-public sealed class PageNavigationPublisher(
-    IDispatcher dispatcher,
+public sealed class PageNavigationPublisher(IDispatcher dispatcher,
     IPager pager,
     IInfinityGlanceBridge glanceBridge,
     PageTitleStore pageTitleStore,
@@ -28,7 +27,6 @@ public sealed class PageNavigationPublisher(
         PublishPageNavigation();
     }
 
-
     public void Stop()
     {
         if (!started)
@@ -41,7 +39,6 @@ public sealed class PageNavigationPublisher(
         pageTitleStore.TitleChanged -= HandlePageTitleChanged;
         glanceBridge.MessageReceived -= HandleGlanceMessageReceived;
     }
-
 
     private void HandlePageChanged(int page) => dispatcher.Dispatch(() => PublishPageNavigation(page));
 
@@ -67,7 +64,6 @@ public sealed class PageNavigationPublisher(
             logger.LogError(exception, "Failed to update the Infinity page title from Glance");
         }
     }
-
 
     private void HandlePageTitleChanged(int page, string title) => dispatcher.Dispatch(() =>
     {

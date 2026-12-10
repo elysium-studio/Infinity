@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopWindowDragViewport(
-    double ScreenX,
+public readonly record struct DesktopWindowDragViewport(double ScreenX,
     double ScreenY,
     double RasterizationScale,
     double SurfaceX,

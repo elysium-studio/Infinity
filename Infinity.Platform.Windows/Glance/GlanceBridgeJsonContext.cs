@@ -8,6 +8,7 @@ namespace Infinity.Platform.Windows;
 [JsonSerializable(typeof(InfinityPageNavigationState))]
 [JsonSerializable(typeof(InfinityPageNavigationVisibility))]
 [JsonSerializable(typeof(InfinityPageTitleUpdate))]
-internal sealed partial class GlanceBridgeJsonContext : JsonSerializerContext
+internal sealed partial class GlanceBridgeJsonContext :
+    JsonSerializerContext
 {
 }

@@ -1,14 +1,16 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopWindowPeekBounds(
-    double X,
+public readonly record struct DesktopWindowPeekBounds(double X,
     double Y,
     double Width,
     double Height)
 {
     public bool IsValid => double.IsFinite(X) && double.IsFinite(Y) && double.IsFinite(Width) && double.IsFinite(Height) && Width > 0 && Height > 0;
 
-    public static DesktopWindowPeekBounds Center(double imageWidth, double imageHeight, double viewportWidth, double viewportHeight)
+    public static DesktopWindowPeekBounds Center(double imageWidth,
+        double imageHeight,
+        double viewportWidth,
+        double viewportHeight)
     {
         if (!double.IsFinite(imageWidth) || !double.IsFinite(imageHeight) || !double.IsFinite(viewportWidth) || !double.IsFinite(viewportHeight) || imageWidth <= 0 || imageHeight <= 0 || viewportWidth <= 0 || viewportHeight <= 0)
         {

@@ -70,7 +70,6 @@ public sealed class ScrollPresentationTests
         Assert.Collection(mover.Moves, move => Assert.Equal((window.Handle, 300), (move.Handle, move.X)));
     }
 
-
     [Fact]
     public void FirstWheelInputOpensPresentationWithoutChangingOffset()
     {
@@ -94,7 +93,6 @@ public sealed class ScrollPresentationTests
         Assert.Equal(1000, state.Offset);
     }
 
-
     [Fact]
     public void ExplicitRepositionCommitsWindowDuringPresentation()
     {
@@ -110,7 +108,6 @@ public sealed class ScrollPresentationTests
         scroller.Reposition();
         Assert.Collection(mover.Moves, move => Assert.Equal((window.Handle, 300), (move.Handle, move.X)));
     }
-
 
     [Fact]
     public void StandardWheelInputRetargetsProgrammaticNavigationToTheAdjacentPage()
@@ -132,7 +129,6 @@ public sealed class ScrollPresentationTests
         Assert.False(navigationMotion.IsActive);
         Assert.Equal(1000, state.Offset);
     }
-
 
     [Fact]
     public void StandardWheelDeltaNavigatesDirectlyToTheAdjacentPageCentre()
@@ -156,7 +152,6 @@ public sealed class ScrollPresentationTests
         Assert.Equal(1, stoppedCount);
     }
 
-
     [Fact]
     public void ReversingWheelDirectionTargetsThePreviousItemDuringAnimation()
     {
@@ -175,7 +170,6 @@ public sealed class ScrollPresentationTests
         scroller.OnTick();
         Assert.Equal(0, state.Offset);
     }
-
 
     [Fact]
     public void RepeatedWheelInputDoesNotResetTheRunningSpring()
@@ -196,7 +190,6 @@ public sealed class ScrollPresentationTests
         scroller.OnTick();
         Assert.Equal(3000, state.Offset);
     }
-
 
     [Fact]
     public void RapidWheelInputMovesOnEveryFrameAndSettlesAtThePageCentre()
@@ -227,7 +220,6 @@ public sealed class ScrollPresentationTests
         Assert.InRange(state.Offset, 96_000 - 0.5, 96_000 + 0.5);
     }
 
-
     [Fact]
     public void ReversalDropsQueuedForwardDestinationsAndMovesBack()
     {
@@ -257,7 +249,6 @@ public sealed class ScrollPresentationTests
         Assert.InRange(state.Offset, expectedTarget - 0.5, expectedTarget + 0.5);
     }
 
-
     [Fact]
     public void CancelNavigationAlsoCancelsWheelMotionBeforeActivation()
     {
@@ -275,7 +266,6 @@ public sealed class ScrollPresentationTests
         Assert.False(motion.IsActive);
         Assert.Equal(0, state.Offset);
     }
-
 
     [Fact]
     public void WheelTargetsAreClampedWithoutAddingAnInvisibleBacklog()
@@ -300,7 +290,6 @@ public sealed class ScrollPresentationTests
         Assert.Equal(1000, state.Offset);
     }
 
-
     [Fact]
     public void ExplicitNavigationReplacesWheelMotionWithoutAFollowUpSnap()
     {
@@ -323,7 +312,6 @@ public sealed class ScrollPresentationTests
         Assert.False(navigationMotion.IsActive);
     }
 
-
     private static void Settle(Scroller scroller, EasingScrollMotion motion, ManualScrollTimeProvider time)
     {
         for (int frame = 0; frame < 180 && motion.IsActive; frame++)
@@ -334,7 +322,6 @@ public sealed class ScrollPresentationTests
 
         Assert.False(motion.IsActive);
     }
-
 
     [Fact]
     public void PrecisionGestureCentersAfterItsPixelMotionCompletes()
@@ -358,7 +345,6 @@ public sealed class ScrollPresentationTests
         Assert.Equal(1000, state.Offset);
     }
 
-
     [Fact]
     public void ProgrammaticNavigationDoesNotStartFollowUpCentering()
     {
@@ -377,8 +363,15 @@ public sealed class ScrollPresentationTests
         Assert.Equal(1, stoppedCount);
     }
 
-
-    private static Scroller CreateScroller(PanState state, WindowStore store, TestWindowMover mover, IScrollPresentationSession? presentationSession = null, IScrollInputSource? source = null, IDeltaScrollMotion? easingMotion = null, IDeltaScrollMotion? navigationMotion = null, IPageCenterTargetResolver? pageCenterTargetResolver = null, IWindowDragGuard? dragGuard = null) => new(state, presentationSession ?? new ScrollPresentationSession(), store, mover, new TestWindowMoveGuard(), dragGuard ?? new TestWindowDragGuard(), source ?? new TestScrollInputSource(), new TestDispatcher(), () => new ScrollerConfiguration { PixelsPerScrollNotch = 120 }, easingMotion ?? new AccumulatingDeltaScrollMotion(), navigationMotion ?? new TestDeltaScrollMotion(), new TestVelocityScrollMotion(), pageCenterTargetResolver ?? new TestPageCenterTargetResolver(), () => { }, () => { }, NullLogger<Scroller>.Instance);
+    private static Scroller CreateScroller(PanState state,
+        WindowStore store,
+        TestWindowMover mover,
+        IScrollPresentationSession? presentationSession = null,
+        IScrollInputSource? source = null,
+        IDeltaScrollMotion? easingMotion = null,
+        IDeltaScrollMotion? navigationMotion = null,
+        IPageCenterTargetResolver? pageCenterTargetResolver = null,
+        IWindowDragGuard? dragGuard = null) => new(state, presentationSession ?? new ScrollPresentationSession(), store, mover, new TestWindowMoveGuard(), dragGuard ?? new TestWindowDragGuard(), source ?? new TestScrollInputSource(), new TestDispatcher(), () => new ScrollerConfiguration { PixelsPerScrollNotch = 120 }, easingMotion ?? new AccumulatingDeltaScrollMotion(), navigationMotion ?? new TestDeltaScrollMotion(), new TestVelocityScrollMotion(), pageCenterTargetResolver ?? new TestPageCenterTargetResolver(), () => { }, () => { }, NullLogger<Scroller>.Instance);
 
     private static TrackedWindow CreateWindow(int canvasX, int handle = 1) => new()
     {
@@ -391,14 +384,14 @@ public sealed class ScrollPresentationTests
         LastPlacedY = int.MinValue
     };
 
-    private sealed class TestWindowMover : IWindowMover
+    private sealed class TestWindowMover :
+        IWindowMover
     {
         public List<(IntPtr Handle, int X)> Moves { get; } = [];
 
         public void BeginBatch(int count)
         {
         }
-
 
         public void MoveTo(IntPtr windowHandle, int x, int y, int width, int height) => Moves.Add((windowHandle, x));
 
@@ -407,16 +400,16 @@ public sealed class ScrollPresentationTests
         }
     }
 
-
-    private sealed class TestWindowMoveGuard : IWindowMoveGuard
+    private sealed class TestWindowMoveGuard :
+        IWindowMoveGuard
     {
         public bool IsSystemMove => false;
 
         public WindowMoveScope Begin() => new(() => { });
     }
 
-
-    private sealed class TestWindowDragGuard : IWindowDragGuard
+    private sealed class TestWindowDragGuard :
+        IWindowDragGuard
     {
         public event Action? HoldStarted;
 
@@ -433,8 +426,8 @@ public sealed class ScrollPresentationTests
         }
     }
 
-
-    private sealed class TestScrollInputSource : IScrollInputSource
+    private sealed class TestScrollInputSource :
+        IScrollInputSource
     {
         public event Action<int>? ScrollDeltaReceived;
 
@@ -452,27 +445,25 @@ public sealed class ScrollPresentationTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestDispatcher : IDispatcher
+    private sealed class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }
 
-
-    private sealed class TestDeltaScrollMotion : IDeltaScrollMotion
+    private sealed class TestDeltaScrollMotion :
+        IDeltaScrollMotion
     {
         public bool IsActive => false;
 
         public void AddDelta(double pixels)
         {
         }
-
 
         public double Drain() => 0;
 
@@ -481,9 +472,8 @@ public sealed class ScrollPresentationTests
         }
     }
 
-
-    private sealed class QueuedDeltaScrollMotion(
-        params double[] deltas) : IDeltaScrollMotion
+    private sealed class QueuedDeltaScrollMotion(params double[] deltas) :
+        IDeltaScrollMotion
     {
         private readonly Queue<double> deltas = new(deltas);
 
@@ -496,15 +486,14 @@ public sealed class ScrollPresentationTests
         public void Reset() => deltas.Clear();
     }
 
-
-    private sealed class TestVelocityScrollMotion : IVelocityScrollMotion
+    private sealed class TestVelocityScrollMotion :
+        IVelocityScrollMotion
     {
         public bool IsActive => false;
 
         public void AddVelocity(double pixelsPerTick)
         {
         }
-
 
         public double Drain() => 0;
 
@@ -513,9 +502,8 @@ public sealed class ScrollPresentationTests
         }
     }
 
-
-    private sealed class TestPageCenterTargetResolver(
-        double pageWidth = 0) : IPageCenterTargetResolver
+    private sealed class TestPageCenterTargetResolver(double pageWidth = 0) :
+        IPageCenterTargetResolver
     {
         public bool TryResolve(double offset, double minimumOffset, double maximumOffset, out double targetOffset)
         {
@@ -523,17 +511,19 @@ public sealed class ScrollPresentationTests
             return false;
         }
 
-
-        public bool TryResolveAdjacent(double offset, int pageDelta, double minimumOffset, double maximumOffset, out double targetOffset)
+        public bool TryResolveAdjacent(double offset,
+            int pageDelta,
+            double minimumOffset,
+            double maximumOffset,
+            out double targetOffset)
         {
             targetOffset = pageWidth > 0 ? Math.Clamp((Math.Round(offset / pageWidth, MidpointRounding.AwayFromZero) + pageDelta) * pageWidth, minimumOffset, maximumOffset) : offset;
             return pageWidth > 0 && Math.Abs(targetOffset - offset) >= 0.5;
         }
     }
 
-
-    private sealed class FixedPageCenterTargetResolver(
-        double target) : IPageCenterTargetResolver
+    private sealed class FixedPageCenterTargetResolver(double target) :
+        IPageCenterTargetResolver
     {
         public bool TryResolve(double offset, double minimumOffset, double maximumOffset, out double targetOffset)
         {
@@ -541,8 +531,11 @@ public sealed class ScrollPresentationTests
             return Math.Abs(targetOffset - offset) >= 0.5;
         }
 
-
-        public bool TryResolveAdjacent(double offset, int pageDelta, double minimumOffset, double maximumOffset, out double targetOffset)
+        public bool TryResolveAdjacent(double offset,
+            int pageDelta,
+            double minimumOffset,
+            double maximumOffset,
+            out double targetOffset)
         {
             targetOffset = offset;
             return false;

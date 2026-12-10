@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public sealed record ModifierKeyViewModel(
-    string Text,
+public sealed record ModifierKeyLabel(string Text,
     bool IsSymbol = false,
     string? ToolTip = null)
 {

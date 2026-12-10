@@ -3,12 +3,15 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationPlacementResolver(
-    IWorkspace workspace,
+public sealed class DesktopApplicationPlacementResolver(IWorkspace workspace,
     DesktopSnapPlacementResolver snapPlacementResolver,
     DesktopWindowFrameGeometry frameGeometry)
 {
-    public bool TryResolve(TrackedWindow window, DesktopApplicationTarget target, int screenOriginX, int screenOriginY, out DesktopApplicationPlacement placement)
+    public bool TryResolve(TrackedWindow window,
+        DesktopApplicationTarget target,
+        int screenOriginX,
+        int screenOriginY,
+        out DesktopApplicationPlacement placement)
     {
         ArgumentNullException.ThrowIfNull(window);
         if (target.Page < 0 || workspace.Width <= 0 || workspace.Height <= 0)

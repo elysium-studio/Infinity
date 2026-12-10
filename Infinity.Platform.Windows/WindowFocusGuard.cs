@@ -5,7 +5,8 @@ using Windows.Win32.Foundation;
 
 namespace Elysium.Platform.Windows;
 
-public sealed class WindowFocusGuard : IWindowFocusGuard
+public sealed class WindowFocusGuard :
+    IWindowFocusGuard
 {
     public bool IsDirect(nint windowHandle)
     {

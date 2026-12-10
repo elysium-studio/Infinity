@@ -1,10 +1,10 @@
-using System.Threading;
 
 namespace Infinity.Platform.Windows;
 
 public sealed class WindowCaptureFrameState
 {
     private long generation = 1;
+
     private long presentedGeneration;
 
     public long Generation => Volatile.Read(ref generation);
@@ -17,7 +17,6 @@ public sealed class WindowCaptureFrameState
             return Volatile.Read(ref presentedGeneration) == current && Generation == current;
         }
     }
-
 
     public void Invalidate() => Interlocked.Increment(ref generation);
 

@@ -18,16 +18,24 @@ public sealed class DesktopSnapLayoutCatalog
         [DesktopSnapLayoutKind.ThirdRows] = new(DesktopSnapLayoutKind.ThirdRows, [new(0, 0, 1, 1.0 / 3), new(0, 1.0 / 3, 1, 1.0 / 3), new(0, 2.0 / 3, 1, 1.0 / 3)]),
         [DesktopSnapLayoutKind.MainAndBottomStack] = new(DesktopSnapLayoutKind.MainAndBottomStack, [new(0, 0, 1, 0.5), new(0, 0.5, 0.5, 0.5), new(0.5, 0.5, 0.5, 0.5)])
     };
+
     private static readonly DesktopSnapLayoutKind[] CompactLandscape = [DesktopSnapLayoutKind.Halves, DesktopSnapLayoutKind.PrimaryAndSide];
+
     private static readonly DesktopSnapLayoutKind[] StandardLandscape = [DesktopSnapLayoutKind.Halves, DesktopSnapLayoutKind.PrimaryAndSide, DesktopSnapLayoutKind.MainAndStack, DesktopSnapLayoutKind.Quarters];
+
     private static readonly DesktopSnapLayoutKind[] LargeLandscape = [DesktopSnapLayoutKind.Halves, DesktopSnapLayoutKind.PrimaryAndSide, DesktopSnapLayoutKind.Thirds, DesktopSnapLayoutKind.MainAndStack, DesktopSnapLayoutKind.Quarters, DesktopSnapLayoutKind.PriorityColumns];
+
     private static readonly DesktopSnapLayoutKind[] UltrawideLandscape = [..LargeLandscape, DesktopSnapLayoutKind.FourColumns, DesktopSnapLayoutKind.WidePriorityColumns, DesktopSnapLayoutKind.MainAndGrid];
+
     private static readonly DesktopSnapLayoutKind[] CompactPortrait = [DesktopSnapLayoutKind.Rows, DesktopSnapLayoutKind.PrimaryAndBottom];
+
     private static readonly DesktopSnapLayoutKind[] LargePortrait = [DesktopSnapLayoutKind.Rows, DesktopSnapLayoutKind.PrimaryAndBottom, DesktopSnapLayoutKind.ThirdRows, DesktopSnapLayoutKind.MainAndBottomStack];
 
     public DesktopSnapLayoutDefinition? Get(DesktopSnapLayoutKind kind) => Definitions.GetValueOrDefault(kind);
 
-    public IReadOnlyList<DesktopSnapLayoutDefinition> GetAvailable(double width, double height, double rasterizationScale)
+    public IReadOnlyList<DesktopSnapLayoutDefinition> GetAvailable(double width,
+        double height,
+        double rasterizationScale)
     {
         if (!double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0)
         {
@@ -62,7 +70,6 @@ public sealed class DesktopSnapLayoutCatalog
 
         return layouts.Select(kind => Definitions[kind]).ToArray();
     }
-
 
     public int HitTest(DesktopSnapLayoutKind kind, double normalizedX, double normalizedY)
     {

@@ -3,8 +3,11 @@ namespace Infinity.Shell;
 public sealed class DesktopWindowPeekGesture
 {
     private uint? pointerId;
+
     private double startX;
+
     private double startY;
+
     private bool moved;
 
     public bool IsEnabled { get; set; }

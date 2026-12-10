@@ -21,34 +21,60 @@ using WindowExtensions = Infinity.UI.WinUI.DesktopOverlayWindowStyle;
 
 namespace Infinity.UI.WinUI;
 
-internal class DesktopOverlayHost
+internal sealed class DesktopOverlayHost
 {
     private const SET_WINDOW_POS_FLAGS SwpNoActivate = SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoSize = SET_WINDOW_POS_FLAGS.SWP_NOSIZE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoMove = SET_WINDOW_POS_FLAGS.SWP_NOMOVE;
+
     private const uint WmLButtonDown = 0x0201u;
+
     private const uint WmRButtonDown = 0x0204u;
+
     private static readonly HWND HwndBottom = new(new nint(1));
+
     private static readonly HWND HwndNotTopmost = new(new nint(-2));
+
     private static readonly HWND HwndTopmost = new(new nint(-1));
+
     private static readonly List<HWND> globalExcludedHandles = [];
+
     private readonly List<(Window Window, RectInt32 Rect, SystemBackdropElement BackdropElement, Grid ContentRoot, HMONITOR Monitor)> windows = [];
+
     private readonly DesktopOverlayMonitorTopology monitorTopology = new();
+
     private readonly DesktopOverlay overlay;
+
     private readonly DesktopOverlayResponsivenessMonitor responsivenessMonitor;
+
     private readonly HOOKPROC mouseProc;
+
     private readonly Dictionary<HWND, DispatcherQueueTimer> windowOpacityTimers = [];
+
     private readonly Dictionary<HWND, float> windowOpacities = [];
+
     private readonly Lock hookLock = new();
+
     private UnhookWindowsHookExSafeHandle? mouseHook;
+
     private bool isVisible;
+
     private volatile bool isTopMost;
+
     private bool isInputEnabled;
+
     private bool isMonitorSpanningEnabled;
+
     private bool blurRequested = true;
+
     private volatile bool staysOpen;
+
     private bool disposed;
+
     private HMONITOR currentMonitor;
+
     private RectInt32 currentBounds;
 
     public event EventHandler? Dismissed;
@@ -63,11 +89,9 @@ internal class DesktopOverlayHost
         }
     }
 
-
     internal static void UnregisterExcludedHandle(HWND handle) => globalExcludedHandles.Remove(handle);
 
-    public DesktopOverlayHost(
-        DesktopOverlay overlay)
+    public DesktopOverlayHost(DesktopOverlay overlay)
     {
         this.overlay = overlay;
         mouseProc = MouseHookCallback;
@@ -117,7 +141,6 @@ internal class DesktopOverlayHost
         });
     }
 
-
     internal MonitorHandle CurrentMonitor => new((nint)currentMonitor);
 
     internal RectInt32 ScreenBounds => currentBounds;
@@ -138,7 +161,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     internal nint Handle
     {
         get
@@ -155,7 +177,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     public void SetStaysOpen(bool value) => staysOpen = value;
 
     public void SetBlurEnabled(bool enabled)
@@ -163,7 +184,6 @@ internal class DesktopOverlayHost
         blurRequested = enabled;
         ApplyBlurState();
     }
-
 
     public void SetInputEnabled(bool enabled)
     {
@@ -174,7 +194,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     public void SetMonitorSpanningEnabled(bool enabled)
     {
         isMonitorSpanningEnabled = enabled;
@@ -183,7 +202,6 @@ internal class DesktopOverlayHost
             Show();
         }
     }
-
 
     public void Show()
     {
@@ -217,7 +235,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     public void Hide()
     {
         responsivenessMonitor.Stop();
@@ -241,7 +258,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     public void SetTopMost(bool enabled)
     {
         isTopMost = enabled;
@@ -252,7 +268,6 @@ internal class DesktopOverlayHost
             PInvoke.SetWindowPos(handle, insertAfter, 0, 0, 0, 0, SwpNoActivate | SwpNoSize | SwpNoMove);
         }
     }
-
 
     internal Task CloseAsync()
     {
@@ -303,7 +318,6 @@ internal class DesktopOverlayHost
         return taskCompletionSource.Task;
     }
 
-
     private void CloseWindows((Window window, RectInt32 rect, SystemBackdropElement backdropElement, Grid contentRoot, HMONITOR monitor)[] snapshot)
     {
         foreach ((Window window, RectInt32 rect, SystemBackdropElement backdropElement, Grid contentRoot, HMONITOR monitor) in snapshot)
@@ -314,7 +328,6 @@ internal class DesktopOverlayHost
             window.Close();
         }
     }
-
 
     internal void Close() => CloseAsync().GetAwaiter().GetResult();
 
@@ -341,13 +354,11 @@ internal class DesktopOverlayHost
         targetContentRoot.Children.Insert(0, overlay);
     }
 
-
     private static HMONITOR ResolveActiveMonitor()
     {
         PInvoke.GetCursorPos(out Point cursor);
         return PInvoke.MonitorFromPoint(cursor, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST);
     }
-
 
     private void ApplyBlurState()
     {
@@ -378,7 +389,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     private void InstallMouseHook()
     {
         lock (hookLock)
@@ -391,7 +401,6 @@ internal class DesktopOverlayHost
             mouseHook = PInvoke.SetWindowsHookEx(WINDOWS_HOOK_ID.WH_MOUSE_LL, mouseProc, null, 0);
         }
     }
-
 
     private void UninstallMouseHook()
     {
@@ -406,7 +415,6 @@ internal class DesktopOverlayHost
             mouseHook = null;
         }
     }
-
 
     private unsafe LRESULT MouseHookCallback(int nCode, WPARAM wParam, LPARAM lParam)
     {
@@ -432,7 +440,6 @@ internal class DesktopOverlayHost
         return PInvoke.CallNextHookEx(null, nCode, wParam, lParam);
     }
 
-
     private static Window CreateOverlayWindow()
     {
         Window window = new()
@@ -452,8 +459,10 @@ internal class DesktopOverlayHost
         return window;
     }
 
-
-    private static void PrewarmWindow(Window window, RectInt32 rect, SystemBackdropElement backdropElement, Grid contentRoot)
+    private static void PrewarmWindow(Window window,
+        RectInt32 rect,
+        SystemBackdropElement backdropElement,
+        Grid contentRoot)
     {
         HWND handle = new(WindowNative.GetWindowHandle(window));
         backdropElement.Opacity = 1;
@@ -464,7 +473,6 @@ internal class DesktopOverlayHost
         window.AppWindow.Show(activateWindow: false);
         PInvoke.SetWindowPos(handle, HwndBottom, 0, 0, 0, 0, SwpNoActivate | SwpNoSize | SwpNoMove);
     }
-
 
     private void ApplyInputState(Window window, HMONITOR monitor)
     {
@@ -477,7 +485,6 @@ internal class DesktopOverlayHost
         }
     }
 
-
     private void StopWindowOpacityAnimation(HWND handle)
     {
         if (windowOpacityTimers.Remove(handle, out DispatcherQueueTimer? timer))
@@ -486,8 +493,12 @@ internal class DesktopOverlayHost
         }
     }
 
-
-    private void AnimateWindowOpacity(DispatcherQueue dispatcherQueue, HWND handle, float from, float to, TimeSpan duration, Action completed)
+    private void AnimateWindowOpacity(DispatcherQueue dispatcherQueue,
+        HWND handle,
+        float from,
+        float to,
+        TimeSpan duration,
+        Action completed)
     {
         long startedAt = Stopwatch.GetTimestamp();
         DispatcherQueueTimer timer = dispatcherQueue.CreateTimer();

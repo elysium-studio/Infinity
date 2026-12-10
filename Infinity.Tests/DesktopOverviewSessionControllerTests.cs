@@ -43,7 +43,6 @@ public sealed class DesktopOverviewSessionControllerTests
         Assert.True(fixture.GlanceBridge.IsDesktopOverviewVisible);
     }
 
-
     [Fact]
     public void ScrollerStartBeginsAnOpenPresentationSession()
     {
@@ -54,7 +53,6 @@ public sealed class DesktopOverviewSessionControllerTests
         Assert.True(fixture.Controller.State.StaysOpen);
         Assert.True(fixture.Controller.State.IsPreviewActive);
     }
-
 
     [Fact]
     public void DismissalBecomesReadyOnlyAfterTheExitAnimation()
@@ -67,7 +65,6 @@ public sealed class DesktopOverviewSessionControllerTests
         fixture.Controller.NotifyExitAnimationCompleted();
         Assert.True(fixture.Controller.State.IsReadyToClose);
     }
-
 
     [Fact]
     public void SettingsNavigationRunsAfterThePreviewCompletes()
@@ -82,7 +79,6 @@ public sealed class DesktopOverviewSessionControllerTests
         Assert.False(fixture.Controller.State.IsOpen);
         Assert.False(fixture.PresentationSession.IsActive);
     }
-
 
     private sealed class SessionFixture
     {
@@ -103,14 +99,14 @@ public sealed class DesktopOverviewSessionControllerTests
         public DesktopOverviewSessionController Controller { get; }
     }
 
-
-    private sealed class TestDispatcher : IDispatcher
+    private sealed class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }
 
-
-    private sealed class TestPointerInputSource : IPointerInputSource
+    private sealed class TestPointerInputSource :
+        IPointerInputSource
     {
         public event Action<int>? ScrollDeltaReceived;
 
@@ -125,7 +121,6 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         event Action? IPointerInputSource.LeftButtonClicked
         {
             add
@@ -136,7 +131,6 @@ public sealed class DesktopOverviewSessionControllerTests
             {
             }
         }
-
 
         event Action? IPointerInputSource.MiddleButtonClicked
         {
@@ -149,7 +143,6 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         event Action? IPointerInputSource.RightButtonClicked
         {
             add
@@ -160,7 +153,6 @@ public sealed class DesktopOverviewSessionControllerTests
             {
             }
         }
-
 
         event Action<double>? IPointerInputSource.ScrollVelocityIdle
         {
@@ -173,14 +165,13 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         public void RaiseScroll(int delta) => ScrollDeltaReceived?.Invoke(delta);
 
         public void Dispose() => GC.SuppressFinalize(this);
     }
 
-
-    private sealed class TestModifierKeyState : IModifierKeyState
+    private sealed class TestModifierKeyState :
+        IModifierKeyState
     {
         event Action<bool>? IModifierKeyState.StateChanged
         {
@@ -193,20 +184,17 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         public bool IsActive { get; set; }
-
 
         public void SetKeys(List<List<int>> combinations)
         {
         }
 
-
         public void Dispose() => GC.SuppressFinalize(this);
     }
 
-
-    private sealed class TestPageGestureSource : IPageGestureSource
+    private sealed class TestPageGestureSource :
+        IPageGestureSource
     {
         event Action? IPageGestureSource.SessionStarted
         {
@@ -219,7 +207,6 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         event Action? IPageGestureSource.SessionEnded
         {
             add
@@ -231,19 +218,17 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         public void Start()
         {
         }
-
 
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestPager : IPager
+    private sealed class TestPager :
+        IPager
     {
         public event Action<int>? PageChanged;
 
@@ -259,21 +244,19 @@ public sealed class DesktopOverviewSessionControllerTests
         {
         }
 
-
         public void NavigateToPage(int page) => PageChanged?.Invoke(page);
 
         public void Start()
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestScroller : IScroller
+    private sealed class TestScroller :
+        IScroller
     {
         public event EventHandler? ScrollStarted;
 
@@ -287,11 +270,9 @@ public sealed class DesktopOverviewSessionControllerTests
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void Dispose() => GC.SuppressFinalize(this);
 
@@ -299,43 +280,37 @@ public sealed class DesktopOverviewSessionControllerTests
         {
         }
 
-
         public void Reposition()
         {
         }
-
 
         public void Reset()
         {
         }
 
-
         public void ScrollTo(double offset, bool animate = true)
         {
         }
-
 
         public void Start()
         {
         }
 
-
         public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
     }
 
-
-    private sealed class TestScrollPresentationSession : IScrollPresentationSession
+    private sealed class TestScrollPresentationSession :
+        IScrollPresentationSession
     {
         public bool IsActive { get; private set; }
-
 
         public void Begin() => IsActive = true;
 
         public void End() => IsActive = false;
     }
 
-
-    private sealed class TestWindowPreviewSurface : IWindowPreviewSurface
+    private sealed class TestWindowPreviewSurface :
+        IWindowPreviewSurface
     {
         public bool IsAvailable => true;
 
@@ -343,14 +318,13 @@ public sealed class DesktopOverviewSessionControllerTests
         {
         }
 
-
         public void Clear()
         {
         }
     }
 
-
-    private sealed class TestWindowNavigationCoordinator : IWindowNavigationCoordinator
+    private sealed class TestWindowNavigationCoordinator :
+        IWindowNavigationCoordinator
     {
         event EventHandler<NavigationStartedEventArgs>? IWindowNavigationCoordinator.NavigationStarted
         {
@@ -363,7 +337,6 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         event EventHandler? IWindowNavigationCoordinator.NavigationCompleted
         {
             add
@@ -374,7 +347,6 @@ public sealed class DesktopOverviewSessionControllerTests
             {
             }
         }
-
 
         event EventHandler? IWindowNavigationCoordinator.WindowActivationRequested
         {
@@ -387,46 +359,39 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         public int NavigationTargetPage { get; set; } = -1;
 
         public double NavigationTargetOffset { get; set; }
 
         public nint PendingActivation { get; set; }
 
-
         public void NavigateTo(nint handle)
         {
         }
-
 
         public void NavigateToPage(nint handle)
         {
         }
 
-
         public void Activate(nint handle)
         {
         }
 
-
         public void CancelNavigation()
         {
         }
-
 
         public void CompleteNavigation()
         {
         }
     }
 
-
-    private sealed class TestGlanceBridge : IInfinityGlanceBridge
+    private sealed class TestGlanceBridge :
+        IInfinityGlanceBridge
     {
         public bool IsPageNavigationAvailable => false;
 
         public bool IsDesktopOverviewVisible { get; private set; }
-
 
         event EventHandler<InfinityGlanceAvailabilityChangedEventArgs>? IInfinityGlanceBridge.AvailabilityChanged
         {
@@ -439,7 +404,6 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         event EventHandler<InfinityGlanceMessageReceivedEventArgs>? IInfinityGlanceBridge.MessageReceived
         {
             add
@@ -451,11 +415,9 @@ public sealed class DesktopOverviewSessionControllerTests
             }
         }
 
-
         public void PublishPageNavigation(InfinityPageNavigationState state)
         {
         }
-
 
         public void SetPageNavigationSurfaceVisible(InfinityPageNavigationSurface surface, bool isVisible)
         {
@@ -466,11 +428,10 @@ public sealed class DesktopOverviewSessionControllerTests
         }
     }
 
-
-    private sealed class TestSettingsNavigator : IDesktopOverviewSettingsNavigator
+    private sealed class TestSettingsNavigator :
+        IDesktopOverviewSettingsNavigator
     {
         public int NavigationCount { get; private set; }
-
 
         public Task NavigateAsync()
         {

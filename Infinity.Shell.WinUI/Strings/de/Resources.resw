@@ -145,7 +145,7 @@
     <value>Bearbeiten</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Tastenkombinationen drücken...</value>
+    <value>Tastenkombinationen drücken</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Drücken Sie {0} Tasten, um diese Tastenkombination zu speichern.</value>
@@ -295,7 +295,7 @@
     <value>Unbegrenzt</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Suchen Sie ein Desktop-Fenster...</value>
+    <value>Suchen Sie ein Desktop-Fenster</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Windows</value>

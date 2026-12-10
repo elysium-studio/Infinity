@@ -1,14 +1,19 @@
 namespace Infinity.Shell;
 
-public readonly record struct DesktopCaptureViewport(
-    double Left,
+public readonly record struct DesktopCaptureViewport(double Left,
     double Top,
     double Right,
     double Bottom,
     double Prewarm,
     double Retention)
 {
-    public static DesktopCaptureViewport Create(double screenWidth, double screenHeight, double workWidth, double workHeight, double offsetX, double offsetY, double scale)
+    public static DesktopCaptureViewport Create(double screenWidth,
+        double screenHeight,
+        double workWidth,
+        double workHeight,
+        double offsetX,
+        double offsetY,
+        double scale)
     {
         if (!double.IsFinite(screenWidth) || !double.IsFinite(screenHeight) || !double.IsFinite(workWidth) || !double.IsFinite(workHeight) || !double.IsFinite(offsetX) || !double.IsFinite(offsetY) || !double.IsFinite(scale) || screenWidth <= 0 || screenHeight <= 0 || workWidth <= 0 || workHeight <= 0 || scale <= 0 || scale > 1)
         {
@@ -19,7 +24,6 @@ public readonly record struct DesktopCaptureViewport(
         double centerY = workHeight / 2;
         return new(Math.Min(-offsetX, centerX + (-offsetX - centerX) / scale), Math.Min(-offsetY, centerY + (-offsetY - centerY) / scale), Math.Max(screenWidth - offsetX, centerX + (screenWidth - offsetX - centerX) / scale), Math.Max(screenHeight - offsetY, centerY + (screenHeight - offsetY - centerY) / scale), workWidth * 0.5, workWidth * 0.25);
     }
-
 
     public bool ShouldCapture(double x, double y, double width, double height, bool alreadyCapturing)
     {

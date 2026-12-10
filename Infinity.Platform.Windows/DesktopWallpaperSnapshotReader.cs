@@ -5,8 +5,7 @@ using Windows.Win32.Graphics.Gdi;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DesktopWallpaperSnapshotReader(
-    IWorkspace workspace)
+public sealed class DesktopWallpaperSnapshotReader(IWorkspace workspace)
 {
     internal DesktopBackgroundSnapshot Read()
     {
@@ -15,7 +14,6 @@ public sealed class DesktopWallpaperSnapshotReader(
         string wallpaperPath = ReadWallpaperPath(wallpaper);
         return new(wallpaperPath, colour);
     }
-
 
     private string ReadWallpaperPath(DesktopWallpaperClient wallpaper)
     {
@@ -36,7 +34,6 @@ public sealed class DesktopWallpaperSnapshotReader(
 
         return fallbackPath ?? string.Empty;
     }
-
 
     private static bool HasSameBounds(DesktopWallpaperRect first, DesktopWallpaperRect second) => first.Left == second.Left && first.Top == second.Top && first.Right == second.Right && first.Bottom == second.Bottom;
 

@@ -8,6 +8,5 @@ public interface IScrollInputSuppression
 
     IDisposable SuppressKeyboard() => Suppress();
 
-
     IDisposable Suppress();
 }

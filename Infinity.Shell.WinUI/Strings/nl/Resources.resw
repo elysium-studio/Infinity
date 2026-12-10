@@ -145,7 +145,7 @@
     <value>Bewerken</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Druk op sneltoetsen...</value>
+    <value>Druk op sneltoetsen</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Druk op {0} toetsen om deze sneltoets op te slaan.</value>
@@ -295,7 +295,7 @@
     <value>Onbeperkt</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Zoek een bureaubladvenster...</value>
+    <value>Zoek een bureaubladvenster</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Ramen</value>

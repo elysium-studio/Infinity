@@ -145,7 +145,7 @@
     <value>Editar</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Presione las teclas de acceso directo...</value>
+    <value>Presione las teclas de acceso directo</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Presione las teclas {0} para guardar este acceso directo.</value>
@@ -295,7 +295,7 @@
     <value>Ilimitado</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Encuentra una ventana de escritorio...</value>
+    <value>Encuentra una ventana de escritorio</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>ventanas</value>

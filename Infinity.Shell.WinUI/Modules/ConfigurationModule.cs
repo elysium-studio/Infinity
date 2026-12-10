@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Messaging;
 using Elysium.Application.Abstractions;
 using Elysium.Application.DependencyInjection;
@@ -12,61 +13,73 @@ using Microsoft.UI.Windowing;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class ConfigurationModule : IModule
+public sealed class ConfigurationModule :
+    IModule
 {
     public void Register(IServiceCollection services)
     {
         WritableOptionsBuilder<Settings> builder = new(services, "Settings", "settings.dat");
-        builder.WithJsonOptions(new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true, TypeInfoResolverChain = { InfinityJsonContext.Default } }).UseJson().WithChangeHandler((provider, options, name) => provider.GetRequiredService<IMessenger>().Send(new OptionsChangedEventArgs<Settings>(options))).WithChangeHandler((provider, options, _) => provider.GetRequiredService<ScrollerConfiguration>().PixelsPerScrollNotch = options.ScrollSpeed.ToPixelsPerNotch()).WithChangeHandler((provider, options, _) => provider.GetRequiredService<IModifierKeyState>().SetKeys(options.ScrollModifierKeys)).WithAsyncChangeHandler(async (provider, options, _) =>
+        builder.WithJsonOptions(new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                PropertyNameCaseInsensitive = true,
+                TypeInfoResolverChain = { SettingsJsonContext.Default }
+            })
+            .UseJson()
+            .WithChangeHandler((provider, settings, _) => provider.GetRequiredService<IMessenger>().Send(new OptionsChangedEventArgs<Settings>(settings)))
+            .WithChangeHandler((provider, settings, _) => provider.GetRequiredService<ScrollerConfiguration>().PixelsPerScrollNotch = settings.ScrollSpeed.ToPixelsPerNotch())
+            .WithChangeHandler((provider, settings, _) => provider.GetRequiredService<IModifierKeyState>().SetKeys(settings.ScrollModifierKeys))
+            .WithAsyncChangeHandler((provider, settings, _) => ApplyStartupSettingAsync(provider.GetRequiredService<IStartupManager>(), settings.StartWithWindows))
+            .WithChangeHandler((provider, settings, _) => ApplyPageLimit(settings, provider.GetRequiredService<IPager>(), provider.GetRequiredService<IPanState>()))
+            .WithChangeHandler((provider, settings, _) => provider.GetRequiredService<DesktopOverviewDragScrollerConfiguration>().SpeedLevel = settings.DragScrollSpeed)
+            .WithChangeHandler((provider, settings, _) => ApplyOverviewSettings(settings, provider.GetRequiredService<DesktopOverviewConfiguration>()));
+
+        services.AddSingleton(provider => new ScrollerConfiguration { PixelsPerScrollNotch = provider.GetRequiredService<Settings>().ScrollSpeed.ToPixelsPerNotch() })
+            .AddSingleton(provider => new DesktopOverviewDragScrollerConfiguration { SpeedLevel = provider.GetRequiredService<Settings>().DragScrollSpeed })
+            .AddSingleton(provider =>
+            {
+                DesktopOverviewConfiguration configuration = new();
+                ApplyOverviewSettings(provider.GetRequiredService<Settings>(), configuration);
+                return configuration;
+            })
+            .AddSingleton<Func<ScrollerConfiguration>>(provider => provider.GetRequiredService<ScrollerConfiguration>)
+            .AddSingleton<Func<DesktopOverviewDragScrollerConfiguration>>(provider => provider.GetRequiredService<DesktopOverviewDragScrollerConfiguration>)
+            .AddSingleton<IConfiguration>(provider => new ConfigurationBuilder()
+                .SetBasePath(provider.GetRequiredService<IHostEnvironment>().ContentRootPath)
+                .AddJsonFile("settings.dat", optional: true, reloadOnChange: true)
+                .Build());
+    }
+
+    private static async Task ApplyStartupSettingAsync(IStartupManager startupManager, bool enabled)
+    {
+        if (enabled)
         {
-            IStartupManager startupManager = provider.GetRequiredService<IStartupManager>();
-            if (options.StartWithWindows)
-            {
-                await startupManager.EnableAsync();
-            }
-            else
-            {
-                await startupManager.DisableAsync();
-            }
-        }).WithChangeHandler((provider, options, _) =>
-{
-    int? maxPages = options.VirtualPagesMode == VirtualPagesMode.Fixed ? (int? )options.VirtualPagesCount : null;
-    provider.GetRequiredService<IPager>().SetMaxPages(maxPages);
-    provider.GetRequiredService<IPanState>().SetMaxOffset(maxPages.HasValue ? (maxPages.Value - 1) * (double)DisplayArea.Primary.WorkArea.Width : double.MaxValue);
-}).WithChangeHandler((provider, options, _) => provider.GetRequiredService<DesktopOverviewDragScrollerConfiguration>().SpeedLevel = options.DragScrollSpeed).WithChangeHandler((provider, options, _) =>
-{
-    DesktopOverviewConfiguration configuration = provider.GetRequiredService<DesktopOverviewConfiguration>();
-    configuration.Backdrop = options.OverviewBackdrop;
-    configuration.IsEdgeScrollingEnabled = options.EnableOverviewEdgeScrolling;
-    configuration.IsMonitorSpanningEnabled = options.SpanCompatibleDisplays;
-    configuration.IsSnapAssistanceEnabled = options.EnableSnapAssistance;
-    configuration.ShowApplicationDock = options.ShowOverviewApplicationDock;
-    configuration.ShowKeyboardShortcutButton = options.ShowOverviewKeyboardShortcutButton;
-    configuration.ShowClock = options.ShowOverviewClock;
-    configuration.ShowPageHeaders = options.ShowOverviewPageHeaders;
-    configuration.ShowSearchBox = options.ShowOverviewSearchBox;
-    configuration.SearchWindowContents = options.SearchWindowContents;
-});
-        services.AddSingleton(provider => new ScrollerConfiguration { PixelsPerScrollNotch = provider.GetRequiredService<Settings>().ScrollSpeed.ToPixelsPerNotch() }).AddSingleton(provider => new DesktopOverviewDragScrollerConfiguration { SpeedLevel = provider.GetRequiredService<Settings>().DragScrollSpeed }).AddSingleton(provider =>
+            await startupManager.EnableAsync();
+        }
+        else
         {
-            Settings settings = provider.GetRequiredService<Settings>();
-            return new DesktopOverviewConfiguration
-            {
-                Backdrop = settings.OverviewBackdrop,
-                IsEdgeScrollingEnabled = settings.EnableOverviewEdgeScrolling,
-                IsMonitorSpanningEnabled = settings.SpanCompatibleDisplays,
-                IsSnapAssistanceEnabled = settings.EnableSnapAssistance,
-                ShowApplicationDock = settings.ShowOverviewApplicationDock,
-                ShowKeyboardShortcutButton = settings.ShowOverviewKeyboardShortcutButton,
-                ShowClock = settings.ShowOverviewClock,
-                ShowPageHeaders = settings.ShowOverviewPageHeaders,
-                ShowSearchBox = settings.ShowOverviewSearchBox,
-                SearchWindowContents = settings.SearchWindowContents
-            };
-        }).AddSingleton<Func<ScrollerConfiguration>>(provider => () => provider.GetRequiredService<ScrollerConfiguration>()).AddSingleton<Func<DesktopOverviewDragScrollerConfiguration>>(provider => () => provider.GetRequiredService<DesktopOverviewDragScrollerConfiguration>()).AddSingleton<IConfiguration>(provider =>
-{
-    IConfigurationBuilder configBuilder = new ConfigurationBuilder().SetBasePath(provider.GetRequiredService<IHostEnvironment>().ContentRootPath).AddJsonFile("settings.dat", optional: true, reloadOnChange: true);
-    return configBuilder.Build();
-});
+            await startupManager.DisableAsync();
+        }
+    }
+
+    private static void ApplyPageLimit(Settings settings, IPager pager, IPanState panState)
+    {
+        int? maxPages = settings.VirtualPagesMode == VirtualPagesMode.Fixed ? (int?)settings.VirtualPagesCount : null;
+        pager.SetMaxPages(maxPages);
+        panState.SetMaxOffset(maxPages.HasValue ? (maxPages.Value - 1) * (double)DisplayArea.Primary.WorkArea.Width : double.MaxValue);
+    }
+
+    private static void ApplyOverviewSettings(Settings settings, DesktopOverviewConfiguration configuration)
+    {
+        configuration.Backdrop = settings.OverviewBackdrop;
+        configuration.IsEdgeScrollingEnabled = settings.EnableOverviewEdgeScrolling;
+        configuration.IsMonitorSpanningEnabled = settings.SpanCompatibleDisplays;
+        configuration.IsSnapAssistanceEnabled = settings.EnableSnapAssistance;
+        configuration.ShowApplicationDock = settings.ShowOverviewApplicationDock;
+        configuration.ShowKeyboardShortcutButton = settings.ShowOverviewKeyboardShortcutButton;
+        configuration.ShowClock = settings.ShowOverviewClock;
+        configuration.ShowPageHeaders = settings.ShowOverviewPageHeaders;
+        configuration.ShowSearchBox = settings.ShowOverviewSearchBox;
+        configuration.SearchWindowContents = settings.SearchWindowContents;
     }
 }

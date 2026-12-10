@@ -11,13 +11,90 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopModule : IModule
+public sealed class DesktopModule :
+    IModule
 {
     public void Register(IServiceCollection services)
     {
         services.AddSingleton<DesktopOverlayBoundaryResizeController>();
         services.AddSingleton<DesktopWindowDragFrames>();
-        services.AddSingleton<WindowCaptureAccess>().AddSingleton<WindowCapturePreviewSurface>().AddSingleton<IWindowPreviewSurface>(provider => provider.GetRequiredService<WindowCapturePreviewSurface>()).AddSingleton<DesktopOverviewBackdropAnimator>().AddSingleton<DesktopWallpaperSurfaceProvider>().AddSingleton<DesktopWallpaperPreloader>().AddSingleton<DesktopWallpaperBrushFactory>().AddSingleton<DesktopWallpaperColorSampler>().AddSingleton<DesktopOverviewForegroundThemeResolver>().AddSingleton<DesktopOverviewWallpaperPresenter>().AddSingleton<DesktopScrollPreviewAnimator>().AddSingleton<DesktopOverviewChromeAnimator>().AddSingleton<DesktopOverviewClockViewModel>().AddSingleton<DesktopOverviewClockFormatter>().AddSingleton<DesktopOverviewClockController>().AddSingleton<DesktopPageLayoutCalculator>().AddSingleton<DesktopWallpaperPlacementCalculator>().AddSingleton<DesktopSnapLayoutCatalog>().AddSingleton<DesktopSnapPlacementResolver>().AddSingleton<DesktopSnapAppearanceCoordinator>().AddSingleton<DesktopWindowFrameGeometry>().AddSingleton<DesktopSnapSlotOccupancyResolver>().AddSingleton<DesktopWindowPlacementCoordinator>().AddSingleton<DesktopWindowThrowPlacementResolver>().AddSingleton<DesktopWindowDropNavigationCoordinator>().AddSingleton<DesktopWindowGroupDragCoordinator>().AddSingleton<DesktopWindowSelectionModel>().AddSingleton<DesktopPageArrangementCoordinator>().AddSingleton<DesktopApplicationPlacementResolver>().AddSingleton<DesktopApplicationLaunchCoordinator>().AddSingleton<DesktopApplicationDockContextMenuBuilder>().AddSingleton<DesktopApplicationDockPressAnimator>().AddSingleton<IDesktopApplicationPickerCatalog, DesktopApplicationPickerCatalog>().AddSingleton<IRecentApplicationStore, RecentApplicationStore>().AddSingleton<IDesktopApplicationPinStore, DesktopApplicationPinStore>().AddSingleton<IDesktopApplicationDockOrderStore, DesktopApplicationDockOrderStore>().AddSingleton<IDesktopApplicationDockCatalog, DesktopApplicationDockCatalog>().AddSingleton<DesktopDragBoundaryCalculator>().AddSingleton<DesktopPageReorderController>().AddSingleton<DesktopPageBackgroundFactory>().AddSingleton<DesktopPageStrip>().AddSingleton<DesktopOverviewDragScroller>().AddSingleton<DesktopDragCursorConfinement>().AddSingleton<DesktopWindowDragPositionResolver>().AddSingleton<DesktopWindowContextMenuBuilder>().AddSingleton<DesktopWindowPreviewFactory>().AddSingleton<DesktopWindowPreviewCollection>().AddSingleton<DesktopWindowContentIndex>().AddSingleton<DesktopWindowContentSearchController>().AddSingleton<DesktopWindowGroupStackAnimator>().AddSingleton<DesktopOverviewInputController>().AddSingleton<DesktopWindowSnapInteractionCoordinator>().AddSingleton<DesktopOverviewLayoutPresenter>().AddSingleton<IDesktopOverviewSettingsNavigator, DesktopOverviewSettingsNavigator>().AddSingleton<DesktopOverviewSessionController>().AddSingleton<WindowInputTransparencyController>().AddSingleton(provider => new DesktopShortcutHintsViewModel(provider.GetRequiredService<IMessenger>(), provider.GetRequiredService<IDispatcher>(), provider.GetRequiredService<Settings>(), provider.GetRequiredService<IKeyLabelProvider>())).AddSingleton<DesktopApplicationPickerViewModel>().AddSingleton<DesktopApplicationDockViewModel>().AddSingleton<PageTitleStore>().AddSingleton<PageLayoutStore>().AddSingleton<PageNavigationPublisher>().AddSingleton(provider => CreateDesktopScrollPreviewView(provider)).AddViewFor(ServiceLifetime.Singleton, provider => CreateDesktopOverviewView(provider), provider => CreateDesktopOverviewViewModel(provider)).AddView(ServiceLifetime.Singleton, provider => new ScrollTriggerView());
+        services.AddSingleton(provider =>
+        {
+            ITextLocalizer localizer = provider.GetRequiredService<ITextLocalizer>();
+            return new DesktopPageEditorLabels(localizer.GetText("PageTitleEditButton"),
+                localizer.GetText("PageTitleSaveButton"),
+                localizer.GetText("PageTitleCancelButton"),
+                localizer.GetText("PageLayoutEditButton"),
+                localizer.GetText("PageLayoutArrangeButton"),
+                localizer.GetText("PageLayoutClearButton"));
+        });
+        services
+            .AddSingleton<WindowCaptureAccess>()
+            .AddSingleton<WindowCapturePreviewSurface>()
+            .AddSingleton<IWindowPreviewSurface>(provider => provider.GetRequiredService<WindowCapturePreviewSurface>())
+            .AddSingleton<DesktopOverviewBackdropAnimator>()
+            .AddSingleton<DesktopWallpaperSurfaceProvider>()
+            .AddSingleton<DesktopWallpaperPreloader>()
+            .AddSingleton<DesktopWallpaperBrushFactory>()
+            .AddSingleton<DesktopWallpaperColorSampler>()
+            .AddSingleton<DesktopOverviewForegroundThemeResolver>()
+            .AddSingleton<DesktopOverviewWallpaperPresenter>()
+            .AddSingleton<DesktopScrollPreviewAnimator>()
+            .AddSingleton<DesktopOverviewChromeAnimator>()
+            .AddSingleton<DesktopOverviewClockViewModel>()
+            .AddSingleton<DesktopOverviewClockFormatter>()
+            .AddSingleton<DesktopOverviewClockController>()
+            .AddSingleton<DesktopPageLayoutCalculator>()
+            .AddSingleton<DesktopWallpaperPlacementCalculator>()
+            .AddSingleton<DesktopSnapLayoutCatalog>()
+            .AddSingleton<DesktopSnapPlacementResolver>()
+            .AddSingleton<DesktopSnapAppearanceCoordinator>()
+            .AddSingleton<DesktopWindowFrameGeometry>()
+            .AddSingleton<DesktopSnapSlotOccupancyResolver>()
+            .AddSingleton<DesktopWindowPlacementCoordinator>()
+            .AddSingleton<DesktopWindowThrowPlacementResolver>()
+            .AddSingleton<DesktopWindowDropNavigationCoordinator>()
+            .AddSingleton<DesktopWindowGroupDragCoordinator>()
+            .AddSingleton<DesktopWindowSelectionModel>()
+            .AddSingleton<DesktopPageArrangementCoordinator>()
+            .AddSingleton<DesktopApplicationPlacementResolver>()
+            .AddSingleton<DesktopApplicationLaunchCoordinator>()
+            .AddSingleton<DesktopApplicationDockContextMenuBuilder>()
+            .AddSingleton<DesktopApplicationDockPressAnimator>()
+            .AddSingleton<IDesktopApplicationPickerCatalog, DesktopApplicationPickerCatalog>()
+            .AddSingleton<IRecentApplicationStore, RecentApplicationStore>()
+            .AddSingleton<IDesktopApplicationPinStore, DesktopApplicationPinStore>()
+            .AddSingleton<IDesktopApplicationDockOrderStore, DesktopApplicationDockOrderStore>()
+            .AddSingleton<IDesktopApplicationDockCatalog, DesktopApplicationDockCatalog>()
+            .AddSingleton<DesktopDragBoundaryCalculator>()
+            .AddSingleton<DesktopPageReorderController>()
+            .AddSingleton<DesktopPageBackgroundFactory>()
+            .AddSingleton<DesktopPageStrip>()
+            .AddSingleton<Func<DesktopPageTitleViewModel>>(provider => () => ActivatorUtilities.CreateInstance<DesktopPageTitleViewModel>(provider))
+            .AddSingleton<DesktopOverviewDragScroller>()
+            .AddSingleton<DesktopDragCursorConfinement>()
+            .AddSingleton<DesktopWindowDragPositionResolver>()
+            .AddSingleton<DesktopWindowContextMenuBuilder>()
+            .AddSingleton<DesktopWindowPreviewFactory>()
+            .AddSingleton<DesktopWindowPreviewCollection>()
+            .AddSingleton<DesktopWindowContentIndex>()
+            .AddSingleton<DesktopWindowContentSearchController>()
+            .AddSingleton<DesktopWindowGroupStackAnimator>()
+            .AddSingleton<DesktopOverviewInputController>()
+            .AddSingleton<DesktopWindowSnapInteractionCoordinator>()
+            .AddSingleton<DesktopOverviewLayoutPresenter>()
+            .AddSingleton<IDesktopOverviewSettingsNavigator, DesktopOverviewSettingsNavigator>()
+            .AddSingleton<DesktopOverviewSessionController>()
+            .AddSingleton<WindowInputTransparencyController>()
+            .AddSingleton<DesktopShortcutHintsViewModel>()
+            .AddSingleton<DesktopApplicationPickerViewModel>()
+            .AddSingleton<DesktopApplicationDockViewModel>()
+            .AddSingleton<PageTitleStore>()
+            .AddSingleton<PageLayoutStore>()
+            .AddSingleton<PageNavigationPublisher>()
+            .AddSingleton(provider => CreateDesktopScrollPreviewView(provider))
+            .AddViewFor(ServiceLifetime.Singleton, provider => CreateDesktopOverviewView(provider), provider => CreateDesktopOverviewViewModel(provider))
+            .AddView(ServiceLifetime.Singleton, provider => new ScrollTriggerView());
         services.Subscribe<PageNavigationPublisher>((provider, publisher) =>
         {
             publisher.Start();
@@ -39,7 +116,6 @@ public sealed class DesktopModule : IModule
             return preloader.Stop;
         });
     }
-
 
     private static DesktopScrollPreviewView CreateDesktopScrollPreviewView(IServiceProvider provider)
     {
@@ -72,7 +148,6 @@ public sealed class DesktopModule : IModule
         return new(windowPreviewSurface, windowCollection, panState, pager, scroller, workspace, scrollInputSuppression, backgroundSource, overviewConfiguration, foregroundThemeResolver, animator, chromeAnimator, clockController, layoutPresenter, pageStrip, previews, cursorConfinement, shortcutHints, applicationPicker, applicationDock, applicationDockContextMenuBuilder, applicationDockPressAnimator, applicationLaunchCoordinator, inputController, snapInteractionCoordinator, provider.GetRequiredService<DesktopOverlayBoundaryResizeController>(), provider.GetRequiredService<DesktopWindowDragFrames>(), provider.GetRequiredService<DesktopWindowContentSearchController>(), logger);
     }
 
-
     private static DesktopOverviewView CreateDesktopOverviewView(IServiceProvider provider)
     {
         DesktopScrollPreviewView desktopScrollPreview = provider.GetRequiredService<DesktopScrollPreviewView>();
@@ -85,7 +160,6 @@ public sealed class DesktopModule : IModule
         DesktopOverviewConfiguration overviewConfiguration = provider.GetRequiredService<DesktopOverviewConfiguration>();
         return new(desktopScrollPreview, backdropAnimator, wallpaperPresenter, inputController, backgroundSource, keyboardInputSource, windowEventListener, overviewConfiguration, provider.GetRequiredService<IModifierKeyState>(), provider.GetRequiredService<IPointerInputSource>(), provider.GetRequiredService<IWindowDragGuard>(), provider.GetRequiredService<IWindowStore>(), provider.GetRequiredService<IWindowGeometryReader>(), provider.GetRequiredService<ITrackedWindowDragController>(), provider.GetRequiredService<ILogger<DesktopContentDragController>>(), provider.GetRequiredService<ILogger<DesktopLiveWindowDragController>>());
     }
-
 
     private static DesktopOverviewViewModel CreateDesktopOverviewViewModel(IServiceProvider provider)
     {

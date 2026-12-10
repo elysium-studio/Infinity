@@ -7,5 +7,4 @@ public interface IForegroundWindowTracker
     void Start();
 
     void Stop();
-
 }

@@ -10,15 +10,23 @@ using Windows.UI.ViewManagement;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopWindowPeekView : UserControl
+public sealed partial class DesktopWindowPeekView :
+    UserControl
 {
     private readonly DesktopWindowPlacementAnimator animator;
+
     private readonly UISettings settings = new();
+
     private DesktopWindowPeekContent? content;
+
     private DesktopWindowPeekBounds sourceBounds;
+
     private DesktopWindowPeekBounds currentBounds;
+
     private CornerRadius sourceCornerRadius;
+
     private bool closing;
+
     private bool isAltClick;
 
     public DesktopWindowPeekView()
@@ -29,6 +37,7 @@ public sealed partial class DesktopWindowPeekView : UserControl
     }
 
     public event Action? Dismissed;
+
     public event Action? Invoked;
 
     public void Begin(Border thumbnail, DesktopWindowPeekBounds source)

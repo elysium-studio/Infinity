@@ -2,13 +2,17 @@ using Elysium.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopSnapPlacementResolver(
-    IWorkspace workspace,
+public sealed class DesktopSnapPlacementResolver(IWorkspace workspace,
     DesktopSnapLayoutCatalog catalog)
 {
     public const double SlotGap = 0;
 
-    public bool TryResolve(int page, DesktopSnapLayoutKind kind, int slotIndex, int screenOriginX, int screenOriginY, out DesktopSnapPlacement placement)
+    public bool TryResolve(int page,
+        DesktopSnapLayoutKind kind,
+        int slotIndex,
+        int screenOriginX,
+        int screenOriginY,
+        out DesktopSnapPlacement placement)
     {
         placement = default;
         DesktopSnapLayoutDefinition? definition = catalog.Get(kind);

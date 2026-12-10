@@ -8,7 +8,9 @@ namespace Infinity.Tests;
 public sealed class DesktopWindowDragPositionResolverTests
 {
     private readonly WindowStore store = new();
+
     private readonly TestWorkspace workspace = new();
+
     private readonly DesktopPageLayoutCalculator layoutCalculator = new();
 
     [Theory]
@@ -17,7 +19,11 @@ public sealed class DesktopWindowDragPositionResolverTests
     [InlineData(1, 1800, 100, 3440, 100)]
     [InlineData(2, 100, -20, 3940, 0)]
     [InlineData(2, 100, 1000, 3940, 540)]
-    public void ImportedThumbnailDropsAreConstrainedToTheirDestinationPage(int page, double localX, double localY, double expectedX, double expectedY)
+    public void ImportedThumbnailDropsAreConstrainedToTheirDestinationPage(int page,
+        double localX,
+        double localY,
+        double expectedX,
+        double expectedY)
     {
         DesktopWindowDragPositionResolver resolver = CreateResolver(CreateWindow(100, 100, 400, 500));
         Assert.True(resolver.TryResolveOnPage(1, page, localX, localY, out DesktopWindowDragPosition position));
@@ -74,7 +80,10 @@ public sealed class DesktopWindowDragPositionResolverTests
     [InlineData(2120, 1984, 2, 4040)]
     [InlineData(4040, -1984, 1, 2120)]
     [InlineData(200, 5952, 3, 5960)]
-    public void DroppingPreservesPageLocalPositionInEitherDirection(int sourceX, double visualDelta, int page, double expectedX)
+    public void DroppingPreservesPageLocalPositionInEitherDirection(int sourceX,
+        double visualDelta,
+        int page,
+        double expectedX)
     {
         DesktopWindowDragPositionResolver resolver = CreateResolver(CreateWindow(sourceX, 100, 400, 500));
         Assert.True(resolver.TryResolve(new(1), visualDelta, 0, out DesktopWindowDragPosition position, page));
@@ -106,7 +115,6 @@ public sealed class DesktopWindowDragPositionResolverTests
         Assert.Equal(540, position.CanvasY);
     }
 
-
     [Fact]
     public void ResolveKeepsWindowInsideSideTaskbarBoundary()
     {
@@ -119,13 +127,11 @@ public sealed class DesktopWindowDragPositionResolverTests
         Assert.Equal(48, position.CanvasX);
     }
 
-
     private DesktopWindowDragPositionResolver CreateResolver(TrackedWindow window)
     {
         store.Add(window);
         return new(store, workspace, layoutCalculator);
     }
-
 
     private static TrackedWindow CreateWindow(int x, int y, int width, int height) => new()
     {
@@ -136,7 +142,8 @@ public sealed class DesktopWindowDragPositionResolverTests
         Height = height
     };
 
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

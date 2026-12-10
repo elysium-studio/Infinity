@@ -5,16 +5,20 @@ using Microsoft.UI.Xaml;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowDragAnchorVisual : IDisposable
+internal sealed class DesktopWindowDragAnchorVisual :
+    IDisposable
 {
     private readonly UIElement[] elements;
+
     private readonly CompositionPropertySet pointerState;
+
     private readonly ExpressionAnimation translation;
+
     private Vector2? appliedPointer;
+
     private Vector2? appliedGrabOffset;
 
-    public DesktopWindowDragAnchorVisual(
-        Visual surface,
+    public DesktopWindowDragAnchorVisual(Visual surface,
         Vector2 pointer,
         Vector2 grabOffset,
         float depth,

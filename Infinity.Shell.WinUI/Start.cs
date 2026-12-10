@@ -21,8 +21,6 @@ public static class Start
             VelopackApp.Build().OnBeforeUninstallFastCallback(UninstallCleanup.Run).Run();
         }
 
-#pragma warning disable CA1806
-        XamlApplication.Start(args => new App());
-#pragma warning restore CA1806
+        XamlApplication.Start(args => { _ = new App(new ShellSession()); });
     }
 }

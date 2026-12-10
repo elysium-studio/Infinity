@@ -138,7 +138,8 @@ public sealed class DesktopOverviewRefreshQueueTests
         Assert.Equal(new nint[] { 1, 2 }, Assert.Single(batches).Windows.Order());
     }
 
-    private static DesktopOverviewRefreshQueue Create(Queue<Action> dispatcher, Action<DesktopOverviewRefreshBatch> refresh) => new(action =>
+    private static DesktopOverviewRefreshQueue Create(Queue<Action> dispatcher,
+        Action<DesktopOverviewRefreshBatch> refresh) => new(action =>
     {
         dispatcher.Enqueue(action);
         return true;

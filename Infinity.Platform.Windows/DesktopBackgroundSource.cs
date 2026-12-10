@@ -3,33 +3,44 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposable
+public sealed class DesktopBackgroundSource :
+    IDesktopBackgroundSource,
+    IDisposable
 {
     private static readonly TimeSpan PollingInterval = TimeSpan.FromSeconds(2);
+
     private static readonly TimeSpan RecoveryPollingInterval = TimeSpan.FromSeconds(30);
+
     private readonly Lock lifecycleLock = new();
+
     private readonly Timer changeTimer;
+
     private readonly ILogger<DesktopBackgroundSource> logger;
+
     private readonly Func<DesktopBackgroundSnapshot> snapshotReader;
+
     private readonly TimeSpan pollingInterval;
+
     private readonly TimeSpan recoveryPollingInterval;
+
     private readonly bool pollingEnabled;
+
     private DesktopBackgroundSnapshot? snapshot;
+
     private bool pollingFailed;
+
     private bool isStarted;
+
     private volatile bool disposed;
 
     public event EventHandler? BackgroundChanged;
 
-    public DesktopBackgroundSource(
-        ILogger<DesktopBackgroundSource> logger,
+    public DesktopBackgroundSource(ILogger<DesktopBackgroundSource> logger,
         DesktopWallpaperSnapshotReader snapshotReader) : this(logger, snapshotReader.Read, PollingInterval, RecoveryPollingInterval, true)
     {
     }
 
-
-    internal DesktopBackgroundSource(
-        ILogger<DesktopBackgroundSource> logger,
+    internal DesktopBackgroundSource(ILogger<DesktopBackgroundSource> logger,
         Func<DesktopBackgroundSnapshot> snapshotReader,
         TimeSpan pollingInterval,
         TimeSpan recoveryPollingInterval,
@@ -42,7 +53,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
         this.pollingEnabled = pollingEnabled;
         changeTimer = new(CheckForChanges, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
-
 
     public DesktopBackground GetBackground()
     {
@@ -69,7 +79,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
             Colour = $"#{r:X2}{g:X2}{b:X2}"};
     }
 
-
     public void Start()
     {
         lock (lifecycleLock)
@@ -85,7 +94,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
         }
     }
 
-
     public void Stop()
     {
         lock (lifecycleLock)
@@ -99,7 +107,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
             changeTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         }
     }
-
 
     internal bool PollForChanges()
     {
@@ -154,7 +161,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
         return true;
     }
 
-
     private void CheckForChanges(object? state) => _ = PollForChanges();
 
     private void ScheduleNextPoll(TimeSpan dueTime)
@@ -165,7 +171,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
         }
     }
 
-
     private void ScheduleNextPollCore(TimeSpan dueTime)
     {
         if (pollingEnabled && isStarted && !disposed)
@@ -173,7 +178,6 @@ public sealed class DesktopBackgroundSource : IDesktopBackgroundSource, IDisposa
             changeTimer.Change(dueTime, Timeout.InfiniteTimeSpan);
         }
     }
-
 
     public void Dispose()
     {

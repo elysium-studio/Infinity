@@ -5,13 +5,13 @@ using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public sealed partial class SettingsViewModel : ObservableCollectionViewModel<ISettingViewModel>
+public sealed partial class SettingsViewModel :
+    ObservableCollectionViewModel<ISettingViewModel>
 {
     [ObservableProperty]
     private ISettingViewModel? currentView;
 
-    public SettingsViewModel(
-        IServiceProvider provider,
+    public SettingsViewModel(IServiceProvider provider,
         IServiceFactory factory,
         IMessenger messenger,
         IDisposer disposer,

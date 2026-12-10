@@ -48,7 +48,6 @@ public sealed class EasingScrollMotionTests
         Assert.True(retargeted.Drain() > uninterrupted.Drain());
     }
 
-
     [Fact]
     public void RapidRetargetsConserveTheFullRequestedDistance()
     {

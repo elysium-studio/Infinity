@@ -7,24 +7,34 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.UI.WinUI;
 
-internal sealed class DesktopOverlayResponsivenessMonitor : IDisposable
+internal sealed class DesktopOverlayResponsivenessMonitor :
+    IDisposable
 {
     private const long TimeoutMilliseconds = 5000;
+
     private readonly HWND[] handles;
+
     private readonly DispatcherQueue dispatcher;
+
     private readonly Action dismiss;
+
     private readonly object gate = new();
+
     private long lastResponse;
+
     private int generation;
+
     private bool enabled;
+
     private bool pingPending;
+
     private volatile bool tripped;
+
     private bool disposed;
 
     public bool IsEmergencyHidden => tripped;
 
-    public DesktopOverlayResponsivenessMonitor(
-        HWND[] handles,
+    public DesktopOverlayResponsivenessMonitor(HWND[] handles,
         DispatcherQueue dispatcher,
         Action dismiss)
     {
@@ -37,7 +47,6 @@ internal sealed class DesktopOverlayResponsivenessMonitor : IDisposable
             Name = "Infinity overlay responsiveness"
         }.Start();
     }
-
 
     public void Start()
     {
@@ -57,7 +66,6 @@ internal sealed class DesktopOverlayResponsivenessMonitor : IDisposable
         }
     }
 
-
     public void Stop()
     {
         lock (gate)
@@ -66,7 +74,6 @@ internal sealed class DesktopOverlayResponsivenessMonitor : IDisposable
             generation++;
         }
     }
-
 
     private unsafe void Run()
     {
@@ -136,7 +143,6 @@ internal sealed class DesktopOverlayResponsivenessMonitor : IDisposable
             }
         }
     }
-
 
     public void Dispose()
     {

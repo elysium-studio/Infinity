@@ -25,7 +25,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         test.Coordinator.Stop();
     }
 
-
     [Fact]
     public void DraggingRemovesSquareCornersUntilTheDrop()
     {
@@ -41,7 +40,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         test.Coordinator.Stop();
     }
 
-
     [Fact]
     public async Task RemovingPageLayoutRestoresTheNativeAppearance()
     {
@@ -52,7 +50,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         Assert.Equal(1, test.Appearance.RestoreCount);
         test.Coordinator.Stop();
     }
-
 
     [Fact]
     public void UnsupportedNativeFrameIsNotRetriedOnEveryRefresh()
@@ -70,7 +67,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         test.Coordinator.Stop();
     }
 
-
     [Fact]
     public void StoppingRestoresFramesAndUnsubscribes()
     {
@@ -82,7 +78,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         Assert.Equal(1, test.Appearance.RestoreCount);
         Assert.Equal(1, test.Appearance.ApplyCount);
     }
-
 
     private sealed class Fixture
     {
@@ -103,7 +98,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
 
         public DesktopSnapAppearanceCoordinator Coordinator { get; }
 
-
         public Fixture()
         {
             Settings settings = new()
@@ -121,8 +115,8 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         }
     }
 
-
-    private sealed class FrameAppearance : IWindowSnapAppearance
+    private sealed class FrameAppearance :
+        IWindowSnapAppearance
     {
         public bool Supported { get; set; } = true;
 
@@ -130,21 +124,23 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
 
         public int RestoreCount { get; private set; }
 
-
         public bool TryApply(nint handle)
         {
             ApplyCount++;
             return Supported;
         }
 
-
         public void Restore(nint handle) => RestoreCount++;
     }
 
-
-    private sealed class Workspace : IWorkspace
+    private sealed class Workspace :
+        IWorkspace
     {
-        public event EventHandler? WorkspaceLayoutChanged;
+        public event EventHandler? WorkspaceLayoutChanged
+        {
+            add { }
+            remove { }
+        }
 
         public int Width => 1920;
 
@@ -157,9 +153,8 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         public nint GetCurrentWorkspace() => 0;
     }
 
-
-    private sealed class Monitor(
-        Settings settings) : IOptionsMonitor<Settings>
+    private sealed class Monitor(Settings settings) :
+        IOptionsMonitor<Settings>
     {
         public Settings CurrentValue => settings;
 
@@ -168,9 +163,8 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
         public IDisposable? OnChange(Action<Settings, string?> listener) => null;
     }
 
-
-    private sealed class Writer(
-        Settings settings) : IWritableOptions<Settings>
+    private sealed class Writer(Settings settings) :
+        IWritableOptions<Settings>
     {
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(settings);
 
@@ -179,7 +173,6 @@ public sealed class DesktopSnapAppearanceCoordinatorTests
             update(settings);
             return Task.CompletedTask;
         }
-
 
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }

@@ -3,22 +3,30 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
+internal sealed class DesktopThumbnailCaptureVisibility :
+    IDisposable
 {
     private readonly ThumbnailCompositionPreview? preview;
+
     private readonly DispatcherQueueTimer releaseTimer;
+
     private DesktopCaptureViewport viewport;
+
     private double x, y, width, height;
+
     private bool matchesFilter = true;
+
     private bool keepLive;
+
     private bool capturing;
+
     private bool transitionHeld;
+
     private bool disposed;
 
     public bool IsCapturing => capturing;
 
-    public DesktopThumbnailCaptureVisibility(
-        ThumbnailCompositionPreview? preview,
+    public DesktopThumbnailCaptureVisibility(ThumbnailCompositionPreview? preview,
         DispatcherQueue dispatcher)
     {
         this.preview = preview;
@@ -26,7 +34,6 @@ internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
         releaseTimer.IsRepeating = false;
         releaseTimer.Tick += HandleRelease;
     }
-
 
     public void SetViewport(DesktopCaptureViewport value)
     {
@@ -38,7 +45,6 @@ internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
         viewport = value;
         Refresh();
     }
-
 
     public void HoldForTransition(TimeSpan? duration)
     {
@@ -53,7 +59,6 @@ internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
         releaseTimer.Start();
     }
 
-
     public void Update(double x, double y, double width, double height, bool matchesFilter, bool keepLive)
     {
         this.x = x;
@@ -64,7 +69,6 @@ internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
         this.keepLive = keepLive;
         Refresh();
     }
-
 
     private void Refresh()
     {
@@ -77,14 +81,12 @@ internal sealed class DesktopThumbnailCaptureVisibility : IDisposable
         preview?.Update(width, height, capturing);
     }
 
-
     private void HandleRelease(DispatcherQueueTimer sender, object args)
     {
         releaseTimer.Stop();
         transitionHeld = false;
         Refresh();
     }
-
 
     public void Dispose()
     {

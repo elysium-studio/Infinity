@@ -2,7 +2,8 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Tests;
 
-internal sealed class AccumulatingDeltaScrollMotion : IDeltaScrollMotion
+internal sealed class AccumulatingDeltaScrollMotion :
+    IDeltaScrollMotion
 {
     private double pending;
 
@@ -18,7 +19,6 @@ internal sealed class AccumulatingDeltaScrollMotion : IDeltaScrollMotion
         pending = 0;
         return delta;
     }
-
 
     public void Reset()
     {

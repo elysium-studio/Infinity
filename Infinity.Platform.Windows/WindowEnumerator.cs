@@ -4,7 +4,8 @@ using Windows.Win32.Foundation;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowEnumerator : IWindowEnumerator
+public sealed class WindowEnumerator :
+    IWindowEnumerator
 {
     public void EnumerateVisible(Action<nint> action) => PInvoke.EnumWindows((windowHandle, _) =>
     {

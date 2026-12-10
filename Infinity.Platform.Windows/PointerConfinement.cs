@@ -4,9 +4,15 @@ using Windows.Win32.Foundation;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class PointerConfinement : IPointerConfinement
+public sealed class PointerConfinement :
+    IPointerConfinement
 {
-    public unsafe bool Confine(nint windowHandle, double rasterizationScale, double left, double top, double right, double bottom)
+    public unsafe bool Confine(nint windowHandle,
+        double rasterizationScale,
+        double left,
+        double top,
+        double right,
+        double bottom)
     {
         if (windowHandle == 0 || !double.IsFinite(rasterizationScale) || rasterizationScale <= 0 || !PInvoke.GetWindowRect(new HWND(windowHandle), out RECT windowRect))
         {
@@ -24,7 +30,6 @@ public sealed class PointerConfinement : IPointerConfinement
         bounds.bottom = Math.Max(bounds.top + 1, bounds.bottom);
         return PInvoke.ClipCursor(&bounds);
     }
-
 
     public unsafe void Release() => PInvoke.ClipCursor(null);
 

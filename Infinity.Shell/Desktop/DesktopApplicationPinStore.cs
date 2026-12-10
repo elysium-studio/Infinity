@@ -5,17 +5,22 @@ using Microsoft.Extensions.Options;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationPinStore : IDesktopApplicationPinStore
+public sealed class DesktopApplicationPinStore :
+    IDesktopApplicationPinStore
 {
     private const int MaximumApplications = 12;
+
     private readonly Lock syncRoot = new();
+
     private readonly SemaphoreSlim writeGate = new(1, 1);
+
     private readonly List<LaunchableApplication> applications;
+
     private readonly IWritableOptions<Settings> writer;
+
     private readonly ILogger<DesktopApplicationPinStore> logger;
 
-    public DesktopApplicationPinStore(
-        IOptionsMonitor<Settings> settings,
+    public DesktopApplicationPinStore(IOptionsMonitor<Settings> settings,
         IWritableOptions<Settings> writer,
         ILogger<DesktopApplicationPinStore> logger)
     {
@@ -23,7 +28,6 @@ public sealed class DesktopApplicationPinStore : IDesktopApplicationPinStore
         this.writer = writer;
         this.logger = logger;
     }
-
 
     public event Action? PinsChanged;
 
@@ -38,20 +42,17 @@ public sealed class DesktopApplicationPinStore : IDesktopApplicationPinStore
         }
     }
 
-
     public Task PinAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
         return UpdateAsync(application, pin: true, cancellationToken);
     }
 
-
     public Task UnpinAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
         return UpdateAsync(application, pin: false, cancellationToken);
     }
-
 
     private async Task UpdateAsync(LaunchableApplication application, bool pin, CancellationToken cancellationToken)
     {
@@ -81,7 +82,6 @@ public sealed class DesktopApplicationPinStore : IDesktopApplicationPinStore
             writeGate.Release();
         }
     }
-
 
     private IReadOnlyList<LaunchableApplication>? UpdateCore(LaunchableApplication application, bool pin)
     {

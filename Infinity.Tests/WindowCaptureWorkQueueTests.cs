@@ -78,7 +78,6 @@ public sealed class WindowCaptureWorkQueueTests
         Assert.Equal(new[] { 1, 2, 3 }, order);
     }
 
-
     [Fact]
     public async Task FailureDoesNotStrandCleanupEvenIfLoggingThrows()
     {
@@ -88,7 +87,6 @@ public sealed class WindowCaptureWorkQueueTests
         queue.Complete(() => finished.TrySetResult());
         await finished.Task.WaitAsync(TimeSpan.FromSeconds(5));
     }
-
 
     [Fact]
     public async Task ACallbackCanScheduleShutdownWithoutClosingInsideTheCallback()

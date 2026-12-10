@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Numerics;
 using Elysium.Platform.Abstractions;
 using Infinity.Application.Abstractions;
 using Infinity.Platform.Abstractions;
@@ -14,8 +13,7 @@ using Microsoft.UI.Xaml.Controls.Primitives;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverlayBoundaryResizeController(
-    IWindowStore windows,
+public sealed class DesktopOverlayBoundaryResizeController(IWindowStore windows,
     IWorkspace workspace,
     IPager pager,
     IScroller scroller,
@@ -27,13 +25,21 @@ public sealed class DesktopOverlayBoundaryResizeController(
     ILogger<DesktopOverlayBoundaryResizeController> logger)
 {
     private readonly List<Boundary> boundaries = [];
+
     private IReadOnlyList<(nint Handle, DesktopSnapPlacement Bounds)> snapshot = [];
+
     private Canvas? host;
+
     private double scale;
+
     private bool enabled;
+
     private Boundary? active;
+
     private DesktopSharedBoundaryResizePlan? plan;
+
     private IDisposable? suppression;
+
     private double dragDistance;
 
     public bool IsResizing => plan is not null;
@@ -303,7 +309,6 @@ public sealed class DesktopOverlayBoundaryResizeController(
         grip.Tag = null;
     }
 
-    private sealed record Boundary(
-        Splitter Handle,
+    private sealed record Boundary(Splitter Handle,
         IReadOnlyList<DesktopSharedBoundaryMember> Members);
 }

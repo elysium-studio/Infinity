@@ -17,7 +17,6 @@ public sealed class DesktopApplicationDockOrderStoreTests
         Assert.Equal(["edge", "terminal"], settings.DockApplicationOrder);
     }
 
-
     [Fact]
     public void SavedOrderIsRestored()
     {
@@ -29,9 +28,8 @@ public sealed class DesktopApplicationDockOrderStoreTests
         Assert.Equal(["terminal", "edge"], store.ApplicationIdentifiers);
     }
 
-
-    private sealed class TestWritableOptions(
-        Settings settings) : IWritableOptions<Settings>
+    private sealed class TestWritableOptions(Settings settings) :
+        IWritableOptions<Settings>
     {
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(settings);
 
@@ -41,13 +39,11 @@ public sealed class DesktopApplicationDockOrderStoreTests
             return Task.CompletedTask;
         }
 
-
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
-
-    private sealed class TestOptionsMonitor(
-        Settings settings) : IOptionsMonitor<Settings>
+    private sealed class TestOptionsMonitor(Settings settings) :
+        IOptionsMonitor<Settings>
     {
         public Settings CurrentValue => settings;
 

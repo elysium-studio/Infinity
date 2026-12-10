@@ -38,5 +38,8 @@ public sealed class KeyboardTextTranslatorTests
     [InlineData(false, true, false, false)]
     [InlineData(false, false, true, false)]
     [InlineData(true, true, true, false)]
-    public void OnlyTextEntryModifierChordsCanBeTranslated(bool controlDown, bool menuDown, bool windowsDown, bool expected) => Assert.Equal(expected, KeyboardTextTranslator.IsTextEntryChord(controlDown, menuDown, windowsDown));
+    public void OnlyTextEntryModifierChordsCanBeTranslated(bool controlDown,
+        bool menuDown,
+        bool windowsDown,
+        bool expected) => Assert.Equal(expected, KeyboardTextTranslator.IsTextEntryChord(controlDown, menuDown, windowsDown));
 }

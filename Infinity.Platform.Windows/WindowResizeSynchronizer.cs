@@ -9,14 +9,19 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe class WindowResizeSynchronizer(
-    ILogger<WindowResizeSynchronizer> logger) : IWindowResizeSynchronizer
+public sealed unsafe class WindowResizeSynchronizer(ILogger<WindowResizeSynchronizer> logger) :
+    IWindowResizeSynchronizer
 {
     private const int CompositorFramesToWait = 2;
+
     private const uint CompositorClockTimeoutMilliseconds = 50;
+
     private const uint WaitObject0 = 0;
+
     private const uint WaitTimeout = 258;
+
     private const SET_WINDOW_POS_FLAGS ResizeFlags = SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOOWNERZORDER | SET_WINDOW_POS_FLAGS.SWP_NOCOPYBITS;
+
     private const REDRAW_WINDOW_FLAGS RedrawFlags = REDRAW_WINDOW_FLAGS.RDW_INVALIDATE | REDRAW_WINDOW_FLAGS.RDW_ERASE | REDRAW_WINDOW_FLAGS.RDW_FRAME | REDRAW_WINDOW_FLAGS.RDW_ALLCHILDREN | REDRAW_WINDOW_FLAGS.RDW_UPDATENOW;
 
     public bool TrySynchronize(nint windowHandle, int width, int height)
@@ -60,7 +65,6 @@ public sealed unsafe class WindowResizeSynchronizer(
 
         return true;
     }
-
 
     private static bool TryGetActiveWorkArea(out RECT workArea)
     {

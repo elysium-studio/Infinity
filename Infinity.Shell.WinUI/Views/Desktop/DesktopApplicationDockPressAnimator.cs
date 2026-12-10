@@ -9,6 +9,7 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopApplicationDockPressAnimator
 {
     private static readonly TimeSpan PressDuration = TimeSpan.FromMilliseconds(70);
+
     private static readonly TimeSpan ReleaseDuration = TimeSpan.FromMilliseconds(140);
 
     public void Press(FrameworkElement element) => Animate(element, 0.84f, PressDuration);

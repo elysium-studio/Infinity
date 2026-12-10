@@ -145,7 +145,7 @@
     <value>[!! Ëðîţ ~~~ !!]</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>[!! Þŕëšš šħôŕţçûţ ķëÿš... ~~~~~~~ !!]</value>
+    <value>[!! Þŕëšš šħôŕţçûţ ķëÿš ~~~~~~~ !!]</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>[!! Þŕëšš {0} ķëÿš ţô šàṽë ţħîš šħôŕţçûţ. ~~~~~~~~~~~~ !!]</value>
@@ -295,7 +295,7 @@
     <value>[!! Ûñļîɱîţëð ~~~ !!]</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>[!! Ƒîñð à ðëšķţôþ ŵîñðôŵ... ~~~~~~~~ !!]</value>
+    <value>[!! Ƒîñð à ðëšķţôþ ŵîñðôŵ ~~~~~~~~ !!]</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>[!! Ŵîñðôŵš ~~~ !!]</value>

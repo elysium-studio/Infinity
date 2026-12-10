@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public sealed record DesktopWallpaperSample(
-    int Width,
+public sealed record DesktopWallpaperSample(int Width,
     int Height,
     byte[] Pixels)
 {

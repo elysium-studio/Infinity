@@ -8,34 +8,43 @@ using Windows.Win32.Foundation;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class ForegroundWindowTracker : IForegroundWindowTracker
+public sealed class ForegroundWindowTracker :
+    IForegroundWindowTracker
 {
     private static readonly TimeSpan ForegroundDelay = TimeSpan.FromMilliseconds(50);
+
     private readonly IWindowEventListener listener;
+
     private readonly IWindowFocusGuard focusGuard;
+
     private readonly IDispatcher dispatcher;
+
     private readonly ILogger<ForegroundWindowTracker> logger;
+
     private readonly TimeSpan foregroundDelay;
+
     private readonly Func<nint, bool> isWindowHandleValid;
+
     private readonly Lock transitionSyncRoot = new();
+
     private readonly ForegroundTransitionHistory transitionHistory = new();
+
     private int isStarted;
+
     private int foregroundInFlight;
+
     private int foregroundRequested;
 
     public event EventHandler<nint>? ForegroundWindowChanged;
 
-    public ForegroundWindowTracker(
-        IWindowEventListener listener,
+    public ForegroundWindowTracker(IWindowEventListener listener,
         IWindowFocusGuard focusGuard,
         IDispatcher dispatcher,
         ILogger<ForegroundWindowTracker> logger) : this(listener, focusGuard, dispatcher, logger, ForegroundDelay, IsWindowHandleValid)
     {
     }
 
-
-    internal ForegroundWindowTracker(
-        IWindowEventListener listener,
+    internal ForegroundWindowTracker(IWindowEventListener listener,
         IWindowFocusGuard focusGuard,
         IDispatcher dispatcher,
         ILogger<ForegroundWindowTracker> logger,
@@ -51,7 +60,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         this.isWindowHandleValid = isWindowHandleValid;
     }
 
-
     public void Start()
     {
         if (Interlocked.CompareExchange(ref isStarted, 1, 0) != 0)
@@ -62,7 +70,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         listener.ForegroundChanged += HandleForegroundChanged;
         listener.WindowDestroyed += HandleWindowDestroyed;
     }
-
 
     public void Stop()
     {
@@ -80,7 +87,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         }
     }
 
-
     private void HandleForegroundChanged(nint windowHandle)
     {
         if (windowHandle == 0)
@@ -96,7 +102,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         ScheduleForegroundPublish();
     }
 
-
     private void HandleWindowDestroyed(nint windowHandle)
     {
         if (windowHandle == 0)
@@ -109,7 +114,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
             transitionHistory.RecordDestroyed(windowHandle);
         }
     }
-
 
     private void ScheduleForegroundPublish()
     {
@@ -126,7 +130,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
 
         _ = Task.Run(RunForegroundPublishLoopAsync);
     }
-
 
     private async Task RunForegroundPublishLoopAsync()
     {
@@ -164,7 +167,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         }
     }
 
-
     private void PublishPendingForegroundWindow()
     {
         ForegroundTransition transition;
@@ -198,7 +200,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         RaiseForegroundWindowChanged(windowHandle);
     }
 
-
     private void RaiseForegroundWindowChanged(nint windowHandle)
     {
         EventHandler<nint>? handler = ForegroundWindowChanged;
@@ -218,7 +219,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         });
     }
 
-
     private bool IsDirectFocus(nint windowHandle)
     {
         try
@@ -231,7 +231,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
             return false;
         }
     }
-
 
     private void Dispatch(Action action)
     {
@@ -253,7 +252,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         }
     }
 
-
     private bool IsStarted() => Volatile.Read(ref isStarted) != 0;
 
     private static bool IsWindowHandleValid(nint windowHandle)
@@ -266,12 +264,14 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         return PInvoke.IsWindow(new HWND(windowHandle));
     }
 
-
     internal sealed class ForegroundTransitionHistory
     {
         private ForegroundTransition pendingTransition;
+
         private nint observedWindowHandle;
+
         private nint observedPreviousWindowHandle;
+
         private bool observedWindowDestroyed;
 
         public void RecordForeground(nint windowHandle)
@@ -281,7 +281,6 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
             observedWindowHandle = windowHandle;
             observedWindowDestroyed = false;
         }
-
 
         public void RecordDestroyed(nint windowHandle)
         {
@@ -299,14 +298,12 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
             }
         }
 
-
         public ForegroundTransition TakePending()
         {
             ForegroundTransition transition = pendingTransition;
             pendingTransition = default;
             return transition;
         }
-
 
         public void Reset()
         {
@@ -317,9 +314,7 @@ public sealed class ForegroundWindowTracker : IForegroundWindowTracker
         }
     }
 
-
-    internal readonly record struct ForegroundTransition(
-        nint WindowHandle,
+    internal readonly record struct ForegroundTransition(nint WindowHandle,
         nint PreviousWindowHandle,
         nint PreviousPreviousWindowHandle,
         bool PreviousWindowDestroyed)

@@ -12,22 +12,33 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewWallpaperPresenter(
-    DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider,
+public sealed class DesktopOverviewWallpaperPresenter(DesktopWallpaperSurfaceProvider wallpaperSurfaceProvider,
     DesktopWallpaperBrushFactory wallpaperBrushFactory,
-    ILogger<DesktopOverviewWallpaperPresenter> logger) : IDisposable
+    ILogger<DesktopOverviewWallpaperPresenter> logger) :
+    IDisposable
 {
     private readonly DispatcherQueue dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+
     private DesktopBackground? background;
+
     private DesktopBackground? pendingBackground;
+
     private Task<bool>? pendingPreparation;
+
     private CompositionSurfaceBrush? imageBrush;
+
     private CompositionEffectFactory? effectFactory;
+
     private CompositionEffectBrush? effectBrush;
+
     private CompositionColorBrush? colourBrush;
+
     private SpriteVisual? visual;
+
     private FrameworkElement? host;
+
     private int preparationGeneration;
+
     private bool disposed;
 
     public Task<bool> PrepareAsync(FrameworkElement compositionHost, DesktopBackground requestedBackground)
@@ -49,7 +60,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         return pendingPreparation;
     }
 
-
     public bool Attach(FrameworkElement element)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -68,7 +78,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         return true;
     }
 
-
     public void Detach()
     {
         if (host is null)
@@ -79,7 +88,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         ElementCompositionPreview.SetElementChildVisual(host, null);
         host = null;
     }
-
 
     public void Dispose()
     {
@@ -95,8 +103,9 @@ public sealed class DesktopOverviewWallpaperPresenter(
         GC.SuppressFinalize(this);
     }
 
-
-    private async Task<bool> PrepareCoreAsync(FrameworkElement compositionHost, DesktopBackground requestedBackground, int generation)
+    private async Task<bool> PrepareCoreAsync(FrameworkElement compositionHost,
+        DesktopBackground requestedBackground,
+        int generation)
     {
         try
         {
@@ -138,10 +147,14 @@ public sealed class DesktopOverviewWallpaperPresenter(
         }
     }
 
+    private Task<bool> CommitColourAsync(FrameworkElement compositionHost,
+        DesktopBackground requestedBackground,
+        int generation) => DispatchAsync(() => CommitColour(compositionHost, requestedBackground, generation));
 
-    private Task<bool> CommitColourAsync(FrameworkElement compositionHost, DesktopBackground requestedBackground, int generation) => DispatchAsync(() => CommitColour(compositionHost, requestedBackground, generation));
-
-    private bool CommitWallpaper(FrameworkElement compositionHost, DesktopBackground requestedBackground, int generation, LoadedImageSurface surface)
+    private bool CommitWallpaper(FrameworkElement compositionHost,
+        DesktopBackground requestedBackground,
+        int generation,
+        LoadedImageSurface surface)
     {
         if (!CanCommit(generation))
         {
@@ -173,7 +186,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         return true;
     }
 
-
     private bool CommitColour(FrameworkElement compositionHost, DesktopBackground requestedBackground, int generation)
     {
         if (!CanCommit(generation))
@@ -194,7 +206,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         background = requestedBackground;
         return true;
     }
-
 
     private bool CanCommit(int generation) => !disposed && generation == preparationGeneration;
 
@@ -224,7 +235,6 @@ public sealed class DesktopOverviewWallpaperPresenter(
         return completion.Task;
     }
 
-
     private void ReleaseResources()
     {
         if (visual is not null)
@@ -244,6 +254,4 @@ public sealed class DesktopOverviewWallpaperPresenter(
         colourBrush = null;
         background = null;
     }
-
-
 }

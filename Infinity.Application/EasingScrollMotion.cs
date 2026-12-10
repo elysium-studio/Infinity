@@ -2,29 +2,40 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class EasingScrollMotion : IDeltaScrollMotion
+public sealed class EasingScrollMotion :
+    IDeltaScrollMotion
 {
     private const double NaturalFrequency = 30.0;
+
     private const double InitialIntervalSeconds = 1.0 / 144.0;
+
     private const double MaxElapsedSeconds = 1.0 / 30.0;
+
     private const double StopDistanceThreshold = 0.02;
+
     private const double StopVelocityThreshold = 0.02;
+
     private const double ReversalDamping = 0.20;
+
     private readonly Lock syncLock = new();
+
     private readonly TimeProvider timeProvider;
+
     private double current;
+
     private double target;
+
     private double velocity;
+
     private long lastDrainTimestamp;
+
     private bool isTracking;
 
     public EasingScrollMotion() : this(TimeProvider.System)
     {
     }
 
-
-    public EasingScrollMotion(
-        TimeProvider timeProvider) => this.timeProvider = timeProvider;
+    public EasingScrollMotion(TimeProvider timeProvider) => this.timeProvider = timeProvider;
 
     public bool IsActive
     {
@@ -36,7 +47,6 @@ public sealed class EasingScrollMotion : IDeltaScrollMotion
             }
         }
     }
-
 
     public void AddDelta(double pixels)
     {
@@ -56,7 +66,6 @@ public sealed class EasingScrollMotion : IDeltaScrollMotion
             target += pixels;
         }
     }
-
 
     public double Drain()
     {
@@ -112,7 +121,6 @@ public sealed class EasingScrollMotion : IDeltaScrollMotion
             return current - previous;
         }
     }
-
 
     public void Reset()
     {

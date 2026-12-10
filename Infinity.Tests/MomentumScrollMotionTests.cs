@@ -14,7 +14,6 @@ public sealed class MomentumScrollMotionTests
         Assert.True(motion.IsActive);
     }
 
-
     [Fact]
     public void SubThresholdVelocityStopsWithoutProducingMotion()
     {
@@ -23,7 +22,6 @@ public sealed class MomentumScrollMotionTests
         Assert.False(motion.IsActive);
         Assert.Equal(0, motion.Drain());
     }
-
 
     [Fact]
     public void ResetClearsVelocityAndRemainder()

@@ -6,8 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application.DependencyInjection;
 
-public sealed class PagerLifetime(
-    IWindowTracker tracker,
+public sealed class PagerLifetime(IWindowTracker tracker,
     IWindowEnumerator enumerator,
     IWindowEventListener listener,
     IWindowDragGuard dragGuard,
@@ -25,9 +24,12 @@ public sealed class PagerLifetime(
     IPager pager,
     IWindowCollection windowCollection,
     IScrollTimer timer,
-    ILogger<PagerLifetime> logger) : IHostedService, IDisposable
+    ILogger<PagerLifetime> logger) :
+    IHostedService,
+    IDisposable
 {
     private int cleanupCompleted;
+
     private int startInitiated;
 
     public Task StartAsync(CancellationToken cancellationToken)
@@ -71,7 +73,6 @@ public sealed class PagerLifetime(
         return Task.CompletedTask;
     }
 
-
     public Task StopAsync(CancellationToken cancellationToken)
     {
         logger.LogInformation("Pager lifetime shutting down");
@@ -80,13 +81,11 @@ public sealed class PagerLifetime(
         return Task.CompletedTask;
     }
 
-
     public void Dispose()
     {
         Cleanup();
         GC.SuppressFinalize(this);
     }
-
 
     private void Cleanup()
     {
@@ -113,7 +112,6 @@ public sealed class PagerLifetime(
         TryCleanup(listener.Dispose, "window event listener");
     }
 
-
     private void TryCleanup(Action cleanup, string component)
     {
         try
@@ -125,7 +123,6 @@ public sealed class PagerLifetime(
             logger.LogWarning(exception, "Failed to clean up {Component}", component);
         }
     }
-
 
     private void HandleScrollTimerTick(object? sender, EventArgs args) => coordinator.OnTick();
 }

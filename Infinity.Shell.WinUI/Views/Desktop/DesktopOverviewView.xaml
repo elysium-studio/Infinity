@@ -4,10 +4,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Controls="using:Infinity.UI.WinUI"
-    xmlns:WinUI="using:Elysium.UI.WinUI"
+    xmlns:Elysium="using:Elysium.UI.WinUI"
     HorizontalContentAlignment="Stretch"
     VerticalContentAlignment="Stretch"
-    DataContext="{WinUI:ViewModel Key=DesktopOverviewView}"
+    DataContext="{Elysium:ViewModel Key=DesktopOverviewView}"
     IsOpen="{x:Bind ViewModel.IsOpen, Mode=TwoWay}"
     StaysOpen="{x:Bind ViewModel.StaysOpen, Mode=TwoWay}">
     <Grid>

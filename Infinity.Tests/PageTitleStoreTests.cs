@@ -18,7 +18,6 @@ public sealed class PageTitleStoreTests
         Assert.Empty(settings.PageTitles!);
     }
 
-
     [Fact]
     public async Task ReorderRemovesPreviouslyMaterialisedGeneratedTitles()
     {
@@ -37,7 +36,6 @@ public sealed class PageTitleStoreTests
         Assert.Empty(settings.PageTitles!);
     }
 
-
     [Fact]
     public async Task ReorderMovesCustomTitleWithItsPageIdentity()
     {
@@ -55,15 +53,14 @@ public sealed class PageTitleStoreTests
         Assert.Equal("Work", settings.PageTitles![1]);
     }
 
-
-    private sealed class TestTextLocalizer : ITextLocalizer
+    private sealed class TestTextLocalizer :
+        ITextLocalizer
     {
         public string GetText(string key, params object[] arguments) => key == "PageTitle" ? $"Page {arguments[0]}" : key;
     }
 
-
-    private sealed class TestWritableOptions(
-        Settings settings) : IWritableOptions<Settings>
+    private sealed class TestWritableOptions(Settings settings) :
+        IWritableOptions<Settings>
     {
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(settings);
 
@@ -73,13 +70,11 @@ public sealed class PageTitleStoreTests
             return Task.CompletedTask;
         }
 
-
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
-
-    private sealed class TestOptionsMonitor(
-        Settings settings) : IOptionsMonitor<Settings>
+    private sealed class TestOptionsMonitor(Settings settings) :
+        IOptionsMonitor<Settings>
     {
         public Settings CurrentValue => settings;
 

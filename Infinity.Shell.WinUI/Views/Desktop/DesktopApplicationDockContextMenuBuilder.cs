@@ -5,8 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopApplicationDockContextMenuBuilder(
-    DesktopApplicationDockViewModel dock,
+public sealed class DesktopApplicationDockContextMenuBuilder(DesktopApplicationDockViewModel dock,
     ITextLocalizer localizer)
 {
     public MenuFlyout CreatePin(LaunchableApplication application)
@@ -23,7 +22,6 @@ public sealed class DesktopApplicationDockContextMenuBuilder(
         flyout.Items.Add(pin);
         return flyout;
     }
-
 
     public MenuFlyout? CreateUnpin(DesktopApplicationDockItemViewModel item)
     {

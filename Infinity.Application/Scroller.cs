@@ -6,8 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class Scroller(
-    IPanState state,
+public sealed class Scroller(IPanState state,
     IScrollPresentationSession presentationSession,
     IWindowStore store,
     IWindowMover mover,
@@ -22,25 +21,43 @@ public sealed class Scroller(
     IPageCenterTargetResolver pageCenterTargetResolver,
     Action startTimer,
     Action stopTimer,
-    ILogger<Scroller> logger) : IScroller
+    ILogger<Scroller> logger) :
+    IScroller
 {
     private const int StandardWheelDelta = 120;
+
     private const double WheelScrollScale = 0.50;
+
     private const double SpringStiffness = 0.35;
+
     private const double SpringDamping = 0.60;
+
     private const double SpringStopThreshold = 0.1;
+
     private const double SpringImpulseScale = 0.18;
+
     private const double SpringMaxVelocity = 25.0;
+
     private const int SystemMoveGraceMilliseconds = 250;
+
     private volatile bool haltRequested;
+
     private double springPosition;
+
     private double springVelocity;
+
     private bool isSpinging;
+
     private bool isStarted;
+
     private bool isInputCenteringPending;
+
     private double? inputNavigationTarget;
+
     private int wheelDirection;
+
     private WindowMoveScope? activeMoveScope;
+
     private Timer? moveGuardReleaseTimer;
 
     public event EventHandler? ScrollStarted;
@@ -61,13 +78,11 @@ public sealed class Scroller(
         inputNavigationTarget = null;
     }
 
-
     public void Dispose()
     {
         Stop();
         GC.SuppressFinalize(this);
     }
-
 
     public void CommitPresentation()
     {
@@ -86,7 +101,6 @@ public sealed class Scroller(
         }
     }
 
-
     public void Reset()
     {
         easingMotion.Reset();
@@ -99,7 +113,6 @@ public sealed class Scroller(
         inputNavigationTarget = null;
         haltRequested = false;
     }
-
 
     public void OnTick()
     {
@@ -185,7 +198,6 @@ public sealed class Scroller(
         }
     }
 
-
     public void ScrollTo(double offset, bool animate = true)
     {
         isInputCenteringPending = false;
@@ -230,7 +242,6 @@ public sealed class Scroller(
         }
     }
 
-
     public void Reposition() => RepositionWindows((int)Math.Round(VisualOffset));
 
     public void Start()
@@ -245,7 +256,6 @@ public sealed class Scroller(
         source.ScrollVelocityIdle += HandleScrollVelocityIdle;
         dragGuard.HoldStarted += HandleHoldStarted;
     }
-
 
     public void Stop()
     {
@@ -281,7 +291,6 @@ public sealed class Scroller(
         activeMoveScope = null;
     }
 
-
     private void RepositionWindows(int intOffset)
     {
         activeMoveScope ??= moveGuard.Begin();
@@ -316,13 +325,11 @@ public sealed class Scroller(
         ScheduleMoveGuardRelease();
     }
 
-
     private void CompleteScroll()
     {
         stopTimer();
         ScrollStopped?.Invoke(this, EventArgs.Empty);
     }
-
 
     private bool IsMotionActive() => easingMotion.IsActive || navigationMotion.IsActive || momentumMotion.IsActive || isSpinging;
 
@@ -338,7 +345,6 @@ public sealed class Scroller(
         }
     }
 
-
     private void HandleMoveGuardReleaseTick(object? timerState) => DispatchInputCallback(ReleaseMoveGuard, "move guard release");
 
     private void ReleaseMoveGuard()
@@ -346,7 +352,6 @@ public sealed class Scroller(
         activeMoveScope?.Dispose();
         activeMoveScope = null;
     }
-
 
     private void HandleScrollDeltaReceived(int nativeScrollDelta)
     {
@@ -382,7 +387,6 @@ public sealed class Scroller(
         DispatchInputCallback(startTimer, "scroll input");
     }
 
-
     private void HandleScrollVelocityIdle(double velocity)
     {
         if (dragGuard.IsAnyDragging && !presentationSession.IsActive)
@@ -401,7 +405,6 @@ public sealed class Scroller(
         DispatchInputCallback(startTimer, "scroll momentum");
     }
 
-
     private void DispatchInputCallback(Action action, string operation)
     {
         try
@@ -414,14 +417,12 @@ public sealed class Scroller(
         }
     }
 
-
     private void HandleHoldStarted()
     {
         isInputCenteringPending = false;
         inputNavigationTarget = null;
         haltRequested = true;
     }
-
 
     private void NavigateByWheelDelta(int nativeScrollDelta)
     {
@@ -452,7 +453,6 @@ public sealed class Scroller(
         easingMotion.AddDelta(targetOffset - previousTarget);
         DispatchInputCallback(startTimer, "wheel page navigation");
     }
-
 
     private bool TryStartInputCentering()
     {

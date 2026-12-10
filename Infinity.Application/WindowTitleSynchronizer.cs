@@ -4,10 +4,10 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowTitleSynchronizer(
-    IWindowStore repository,
+public sealed class WindowTitleSynchronizer(IWindowStore repository,
     IWindowTitleReader titleReader,
-    IWindowEventListener listener) : IWindowTitleSynchronizer
+    IWindowEventListener listener) :
+    IWindowTitleSynchronizer
 {
     private bool isStarted;
 
@@ -24,7 +24,6 @@ public sealed class WindowTitleSynchronizer(
         SynchronizeExistingWindows();
     }
 
-
     public void Stop()
     {
         if (!isStarted)
@@ -37,7 +36,6 @@ public sealed class WindowTitleSynchronizer(
         repository.WindowAdded -= HandleWindowAdded;
     }
 
-
     private void SynchronizeExistingWindows()
     {
         foreach (TrackedWindow trackedWindow in repository)
@@ -45,7 +43,6 @@ public sealed class WindowTitleSynchronizer(
             SynchronizeTitle(trackedWindow.Handle);
         }
     }
-
 
     private void HandleWindowAdded(object? sender, TrackedWindow trackedWindow) => SynchronizeTitle(trackedWindow.Handle);
 

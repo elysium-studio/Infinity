@@ -1,10 +1,11 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Infinity.Shell;
 
 namespace Infinity.Tests;
 
 public sealed class DesktopPageTitleViewModelTests
 {
-    private readonly DesktopPageTitleViewModel viewModel = new(new DesktopPageEditorLabels(string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty), new DesktopSnapLayoutCatalog());
+    private readonly DesktopPageTitleViewModel viewModel = new(null!, null!, new WeakReferenceMessenger(), null!, new DesktopPageEditorLabels(string.Empty, string.Empty, string.Empty, string.Empty, string.Empty, string.Empty), new DesktopSnapLayoutCatalog());
 
     [Fact]
     public void ArrangeRequestsCurrentConfiguredLayout()
@@ -16,7 +17,6 @@ public sealed class DesktopPageTitleViewModelTests
         Assert.Same(viewModel, requested);
     }
 
-
     [Fact]
     public void ArrangeWithoutLayoutDoesNothing()
     {
@@ -26,7 +26,6 @@ public sealed class DesktopPageTitleViewModelTests
         Assert.False(requested);
     }
 
-
     [Theory]
     [InlineData(1920, 1080)]
     [InlineData(3440, 1440)]
@@ -34,24 +33,22 @@ public sealed class DesktopPageTitleViewModelTests
     public void LayoutPreviewsMatchDisplayAspectRatio(double width, double height)
     {
         viewModel.ConfigureDisplay(width, height, 1);
-        Assert.NotEmpty(viewModel.AvailableLayouts);
-        foreach (DesktopSnapLayoutOptionViewModel option in viewModel.AvailableLayouts)
+        Assert.NotEmpty(viewModel);
+        foreach (DesktopSnapLayoutOptionViewModel option in viewModel)
         {
             Assert.Equal(width / height, option.PreviewWidth / option.PreviewHeight, 10);
         }
     }
-
 
     [Fact]
     public void SelectedLayoutSelectsMatchingOption()
     {
         viewModel.ConfigureDisplay(1920, 1080, 1);
         viewModel.Bind(0, string.Empty, DesktopSnapLayoutKind.Thirds);
-        DesktopSnapLayoutOptionViewModel selected = Assert.Single(viewModel.AvailableLayouts, option => option.IsSelected);
+        DesktopSnapLayoutOptionViewModel selected = Assert.Single(viewModel, option => option.IsSelected);
         Assert.Equal(DesktopSnapLayoutKind.Thirds, selected.Kind);
-        Assert.All(selected.Slots, slot => Assert.True(slot.IsSelected));
+        Assert.All(selected, slot => Assert.True(slot.IsSelected));
     }
-
 
     [Fact]
     public void ClearLayoutSubmitsNoneAndRemovesSelection()
@@ -64,9 +61,8 @@ public sealed class DesktopPageTitleViewModelTests
         Assert.Equal(DesktopSnapLayoutKind.None, viewModel.Layout);
         Assert.Equal(DesktopSnapLayoutKind.None, submittedLayout);
         Assert.False(viewModel.HasLayout);
-        Assert.DoesNotContain(viewModel.AvailableLayouts, option => option.IsSelected);
+        Assert.DoesNotContain(viewModel, option => option.IsSelected);
     }
-
 
     [Fact]
     public void SelectingCurrentLayoutArrangesAgainWithoutRewritingSettings()
@@ -80,7 +76,6 @@ public sealed class DesktopPageTitleViewModelTests
         Assert.Equal(1, arrangements);
         Assert.Equal(0, submissions);
     }
-
 
     [Fact]
     public void ChangingLayoutSubmitsNewChoiceWithoutADuplicateArrangeRequest()

@@ -22,7 +22,6 @@ public sealed class GlanceBridgeProtocolTests
         Assert.False(document.RootElement.TryGetProperty("payload", out _));
     }
 
-
     [Fact]
     public void DuplicatePageStateIsDiscarded()
     {
@@ -38,7 +37,6 @@ public sealed class GlanceBridgeProtocolTests
         }));
     }
 
-
     [Fact]
     public void NavigationVisibilityTracksDesktopOverviewSurface()
     {
@@ -47,7 +45,6 @@ public sealed class GlanceBridgeProtocolTests
         Assert.True(bridge.TrySetPageNavigationSurfaceVisibility(InfinityPageNavigationSurface.DesktopOverview, false));
         Assert.False(bridge.TrySetPageNavigationSurfaceVisibility(InfinityPageNavigationSurface.DesktopOverview, false));
     }
-
 
     [Fact]
     public void OpeningFirstNavigationSurfaceRepublishesCurrentPage()
@@ -61,7 +58,6 @@ public sealed class GlanceBridgeProtocolTests
         Assert.Equal(state, page);
         Assert.True(visibility);
     }
-
 
     [Fact]
     public void ConcurrentUpdatesAreSafelyCoalesced()

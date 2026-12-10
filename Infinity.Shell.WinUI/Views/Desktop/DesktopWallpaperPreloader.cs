@@ -6,13 +6,13 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWallpaperPreloader(
-    IDesktopBackgroundSource backgroundSource,
+public sealed class DesktopWallpaperPreloader(IDesktopBackgroundSource backgroundSource,
     DesktopWallpaperSurfaceProvider surfaceProvider,
     IDispatcher dispatcher,
     ILogger<DesktopWallpaperPreloader> logger)
 {
     private volatile bool started;
+
     private int refreshQueued;
 
     public void Start()
@@ -27,13 +27,11 @@ public sealed class DesktopWallpaperPreloader(
         QueueRefresh();
     }
 
-
     public void Stop()
     {
         started = false;
         backgroundSource.BackgroundChanged -= HandleBackgroundChanged;
     }
-
 
     private void HandleBackgroundChanged(object? sender, EventArgs args) => QueueRefresh();
 
@@ -54,7 +52,6 @@ public sealed class DesktopWallpaperPreloader(
             logger.LogWarning(exception, "Could not queue wallpaper preloading");
         }
     }
-
 
     private void Refresh()
     {

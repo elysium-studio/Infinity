@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Infinity.Shell;
 using Windows.Foundation;
 using Windows.Graphics.Imaging;
 using Windows.Storage;
@@ -15,7 +14,9 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopWallpaperColorSampler
 {
     private const int MaximumSampleDimension = 256;
+
     private readonly Lock cacheGate = new();
+
     private readonly Dictionary<(string Path, long Length, long Modified), Task<DesktopWallpaperSample?>> samples = [];
 
     public async Task<Color?> SampleAsync(string wallpaperPath, int monitorWidth, int monitorHeight, Point monitorPoint)
@@ -68,7 +69,6 @@ public sealed class DesktopWallpaperColorSampler
         uint? color = sample?.Sample(monitorWidth, monitorHeight, monitorPoint.X, monitorPoint.Y, DesktopWallpaperBrushFactory.WindowsFillVerticalAlignment);
         return color is uint argb ? Color.FromArgb((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb) : null;
     }
-
 
     private static async Task<DesktopWallpaperSample?> DecodeAsync(string path)
     {

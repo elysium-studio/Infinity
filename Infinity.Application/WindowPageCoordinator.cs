@@ -7,29 +7,47 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowPageCoordinator(
-    IWindowStore store,
+public sealed class WindowPageCoordinator(IWindowStore store,
     IScroller scroller,
     IWorkspace workspace,
     IWindowActivator activator,
     IDispatcher dispatcher,
-    WindowPageGeometry geometry) : IWindowNavigationCoordinator, IForegroundWindowCoordinator, ITrackedForegroundWindowSource, ITrackedForegroundWindowTarget
+    WindowPageGeometry geometry) :
+    IWindowNavigationCoordinator,
+    IForegroundWindowCoordinator,
+    ITrackedForegroundWindowSource,
+    ITrackedForegroundWindowTarget
 {
     private static readonly TimeSpan ProgrammaticForegroundWindow = TimeSpan.FromMilliseconds(600);
+
     private static readonly TimeSpan ForegroundFollowDeferDelay = TimeSpan.FromMilliseconds(80);
+
     private static readonly TimeSpan ForegroundFollowSuppressionWindow = TimeSpan.FromMilliseconds(900);
+
     private readonly Lock syncRoot = new();
+
     private CancellationTokenSource? foregroundFollowCancellationTokenSource;
+
     private IntPtr expectedProgrammaticHandle;
+
     private IntPtr foregroundWindowHandle;
+
     private IntPtr trackedForegroundWindowHandle;
+
     private IntPtr suppressedForegroundWindowHandle;
+
     private long expectedProgrammaticAtTimestamp;
+
     private long foregroundFollowSuppressedAtTimestamp;
+
     private long foregroundFollowGeneration;
+
     private bool suppressAllForegroundFollow;
+
     private int navigationTargetPage = -1;
+
     private double navigationTargetOffset = -1;
+
     private IntPtr pendingActivation;
 
     public event EventHandler<NavigationStartedEventArgs>? NavigationStarted;
@@ -57,7 +75,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public double NavigationTargetOffset
     {
         get
@@ -77,7 +94,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public IntPtr PendingActivation
     {
         get
@@ -96,7 +112,6 @@ public sealed class WindowPageCoordinator(
             }
         }
     }
-
 
     public void NavigateTo(IntPtr handle)
     {
@@ -129,7 +144,6 @@ public sealed class WindowPageCoordinator(
         NavigationStarted?.Invoke(this, new NavigationStartedEventArgs(windowPage));
         scroller.ScrollTo(targetOffset);
     }
-
 
     public void NavigateToPage(IntPtr handle)
     {
@@ -164,7 +178,6 @@ public sealed class WindowPageCoordinator(
         scroller.ScrollTo(targetOffset);
     }
 
-
     public void HandleForegroundWindowChanged(IntPtr handle)
     {
         if (handle == default)
@@ -197,7 +210,6 @@ public sealed class WindowPageCoordinator(
         QueueForegroundFollow(handle);
     }
 
-
     public void HandleWindowMinimizeStarted(IntPtr handle)
     {
         if (handle == default)
@@ -220,7 +232,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public void HandleWindowMinimizeEnded(IntPtr handle)
     {
         if (handle == default)
@@ -237,7 +248,6 @@ public sealed class WindowPageCoordinator(
 
         NavigateToPage(handle);
     }
-
 
     public void NotifyWindowClosed(IntPtr handle)
     {
@@ -261,7 +271,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public void ExpectProgrammaticActivation(IntPtr handle)
     {
         lock (syncRoot)
@@ -280,7 +289,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public void Activate(IntPtr handle)
     {
         if (handle == default)
@@ -292,7 +300,6 @@ public sealed class WindowPageCoordinator(
         activator.Activate(handle);
     }
 
-
     public void CancelNavigation()
     {
         lock (syncRoot)
@@ -302,7 +309,6 @@ public sealed class WindowPageCoordinator(
             pendingActivation = default;
         }
     }
-
 
     public void CompleteNavigation()
     {
@@ -327,14 +333,12 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     private void RequestActivation(IntPtr handle)
     {
         WindowActivationRequested?.Invoke(this, EventArgs.Empty);
         ExpectProgrammaticActivation(handle);
         activator.Activate(handle);
     }
-
 
     private void QueueForegroundFollow(IntPtr handle)
     {
@@ -351,8 +355,9 @@ public sealed class WindowPageCoordinator(
         _ = DelayAndCommitForegroundFollowAsync(generation, handle, cancellationTokenSource);
     }
 
-
-    private async Task DelayAndCommitForegroundFollowAsync(long generation, IntPtr handle, CancellationTokenSource cancellationTokenSource)
+    private async Task DelayAndCommitForegroundFollowAsync(long generation,
+        IntPtr handle,
+        CancellationTokenSource cancellationTokenSource)
     {
         try
         {
@@ -377,7 +382,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     private void RunCommitForegroundFollow(long generation, IntPtr handle)
     {
         try
@@ -394,7 +398,6 @@ public sealed class WindowPageCoordinator(
         {
         }
     }
-
 
     private void CommitForegroundFollow(long generation, IntPtr handle)
     {
@@ -436,7 +439,6 @@ public sealed class WindowPageCoordinator(
         scroller.ScrollTo(targetOffset);
     }
 
-
     private bool ShouldCommitForegroundFollow(long generation, IntPtr handle)
     {
         lock (syncRoot)
@@ -454,7 +456,6 @@ public sealed class WindowPageCoordinator(
             return true;
         }
     }
-
 
     private bool ShouldIgnoreForegroundWindowChanged(IntPtr handle)
     {
@@ -487,7 +488,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public IntPtr GetTrackedForegroundWindow()
     {
         lock (syncRoot)
@@ -495,7 +495,6 @@ public sealed class WindowPageCoordinator(
             return trackedForegroundWindowHandle;
         }
     }
-
 
     public void SetTrackedForegroundWindow(nint windowHandle)
     {
@@ -511,7 +510,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     private void RecordForegroundWindow(IntPtr handle, bool isTracked)
     {
         lock (syncRoot)
@@ -524,7 +522,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     public void SuppressForegroundFollow()
     {
         lock (syncRoot)
@@ -532,7 +529,6 @@ public sealed class WindowPageCoordinator(
             StartForegroundFollowSuppressionCore(false);
         }
     }
-
 
     private void SuppressAllForegroundFollow()
     {
@@ -542,7 +538,6 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     private void StartForegroundFollowSuppressionCore(bool suppressAll)
     {
         foregroundFollowSuppressedAtTimestamp = Stopwatch.GetTimestamp();
@@ -550,7 +545,6 @@ public sealed class WindowPageCoordinator(
         suppressAllForegroundFollow = suppressAll;
         CancelPendingForegroundFollowCore();
     }
-
 
     private bool IsForegroundFollowSuppressedCore(IntPtr handle)
     {
@@ -570,7 +564,6 @@ public sealed class WindowPageCoordinator(
         return false;
     }
 
-
     private void CancelPendingForegroundFollowCore()
     {
         foregroundFollowGeneration++;
@@ -582,7 +575,6 @@ public sealed class WindowPageCoordinator(
         TryCancel(foregroundFollowCancellationTokenSource);
         foregroundFollowCancellationTokenSource = null;
     }
-
 
     private void CleanupForegroundFollowDelay(long generation, CancellationTokenSource cancellationTokenSource)
     {
@@ -597,13 +589,11 @@ public sealed class WindowPageCoordinator(
         cancellationTokenSource.Dispose();
     }
 
-
     private void ClearExpectedProgrammaticActivationCore()
     {
         expectedProgrammaticHandle = default;
         expectedProgrammaticAtTimestamp = 0;
     }
-
 
     private void SetNavigationTarget(int page, double offset)
     {
@@ -613,7 +603,6 @@ public sealed class WindowPageCoordinator(
             navigationTargetOffset = offset;
         }
     }
-
 
     private bool IsNavigationSettled(int page, double offset)
     {
@@ -629,13 +618,11 @@ public sealed class WindowPageCoordinator(
         }
     }
 
-
     private bool TryGetWorkspaceWidth(out int workspaceWidth)
     {
         workspaceWidth = workspace.Width;
         return workspaceWidth > 0;
     }
-
 
     private static void TryCancel(CancellationTokenSource cancellationTokenSource)
     {

@@ -13,37 +13,62 @@ using Windows.Graphics.DirectX.Direct3D11;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class WindowCapturePreview : IDisposable
+public sealed class WindowCapturePreview :
+    IDisposable
 {
     private readonly Lock gate = new();
+
     private readonly GraphicsCaptureItem item;
+
     private readonly ILogger logger;
+
     private readonly Action<WindowCapturePreview> onDisposed;
+
     private readonly WindowCaptureWorkQueue work;
+
     private readonly DispatcherQueue dispatcher;
+
     private readonly WindowCaptureFrameState frameState = new();
+
     private readonly Action processPendingFrame;
+
     private Direct3D11CaptureFramePool? pendingFramePool;
+
     private long sessionGeneration;
+
     private int requestedVisibility;
+
     private int requestedActive;
+
     private int disposeRequested;
+
     private int framePending;
+
     private WindowCaptureFrameRenderer renderer;
+
     private Direct3D11CaptureFramePool? framePool;
+
     private GraphicsCaptureSession? session;
+
     private SizeInt32 poolSize;
+
     private bool active;
+
     private bool visible;
+
     private bool borderless;
+
     private bool closed;
+
     private bool disposed;
+
     private bool failed;
+
     private bool deviceLost;
+
     private TaskCompletionSource<WindowContentSnapshot?>? snapshotRequest;
 
-    internal WindowCapturePreview(
-        nint windowHandle,
+    internal WindowCapturePreview(nint windowHandle,
         ILogger logger,
         Action<WindowCapturePreview> onDisposed)
     {
@@ -58,12 +83,7 @@ public sealed class WindowCapturePreview : IDisposable
         item.Closed += HandleClosed;
     }
 
-
-    public nint WindowHandle
-    {
-        get;
-    }
-
+    public nint WindowHandle { get; }
 
     public event Action? SurfaceChanged;
 
@@ -129,7 +149,6 @@ public sealed class WindowCapturePreview : IDisposable
         NotifyFrameAvailabilityChanged();
     }
 
-
     private void NotifyFrameAvailabilityChanged()
     {
         void Notify()
@@ -150,7 +169,6 @@ public sealed class WindowCapturePreview : IDisposable
         }
     }
 
-
     public ICompositionSurface CreateSurface(Compositor compositor)
     {
         lock (gate)
@@ -158,7 +176,6 @@ public sealed class WindowCapturePreview : IDisposable
             return renderer.CreateSurface(compositor);
         }
     }
-
 
     public void SetVisible(bool value)
     {
@@ -178,7 +195,6 @@ public sealed class WindowCapturePreview : IDisposable
         });
     }
 
-
     private void SetVisibleCore(bool value)
     {
         lock (gate)
@@ -193,7 +209,6 @@ public sealed class WindowCapturePreview : IDisposable
 
         UpdateSession();
     }
-
 
     internal void SetActive(bool value)
     {
@@ -213,7 +228,6 @@ public sealed class WindowCapturePreview : IDisposable
             }
         });
     }
-
 
     private void SetActiveCore(bool value)
     {
@@ -277,7 +291,6 @@ public sealed class WindowCapturePreview : IDisposable
         UpdateSession();
     }
 
-
     internal void SetBorderless(bool value)
     {
         if (Volatile.Read(ref disposeRequested) != 0)
@@ -287,7 +300,6 @@ public sealed class WindowCapturePreview : IDisposable
 
         work.Enqueue(() => SetBorderlessCore(value));
     }
-
 
     private void SetBorderlessCore(bool value)
     {
@@ -307,7 +319,6 @@ public sealed class WindowCapturePreview : IDisposable
             }
         }
     }
-
 
     private void UpdateSession()
     {
@@ -352,7 +363,6 @@ public sealed class WindowCapturePreview : IDisposable
         StopSession();
     }
 
-
     private void HandleFrameArrived(Direct3D11CaptureFramePool sender, object args)
     {
         if (Volatile.Read(ref disposeRequested) != 0 || Interlocked.CompareExchange(ref framePending, 1, 0) != 0)
@@ -377,7 +387,6 @@ public sealed class WindowCapturePreview : IDisposable
             ProcessFrame(sender);
         }
     }
-
 
     private void ProcessFrame(Direct3D11CaptureFramePool sender)
     {
@@ -447,7 +456,6 @@ public sealed class WindowCapturePreview : IDisposable
         }
     }
 
-
     private void RecordFailure(Exception exception)
     {
         if (!failed)
@@ -459,7 +467,6 @@ public sealed class WindowCapturePreview : IDisposable
         failed = true;
         deviceLost |= exception.HResult is unchecked((int)0x887A0005) or unchecked((int)0x887A0007) or unchecked((int)0x8899000C);
     }
-
 
     private void HandleClosed(GraphicsCaptureItem sender, object args)
     {
@@ -474,7 +481,6 @@ public sealed class WindowCapturePreview : IDisposable
             StopSession();
         });
     }
-
 
     private void StopSession()
     {
@@ -514,7 +520,6 @@ public sealed class WindowCapturePreview : IDisposable
         }
     }
 
-
     public void Dispose()
     {
         if (Interlocked.Exchange(ref disposeRequested, 1) != 0)
@@ -529,7 +534,6 @@ public sealed class WindowCapturePreview : IDisposable
         work.Complete(DisposeCore);
         GC.SuppressFinalize(this);
     }
-
 
     private void DisposeCore()
     {

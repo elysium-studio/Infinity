@@ -10,16 +10,21 @@ using Windows.Graphics.Imaging;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopWindowSearchImage : UserControl
+public sealed partial class DesktopWindowSearchImage :
+    UserControl
 {
     private DesktopWindowSearchSnapshot? snapshot;
+
     private DesktopWindowSearchSnapshot? requestedSnapshot;
+
     private string query = string.Empty;
+
     private int generation;
 
     public DesktopWindowSearchImage() => InitializeComponent();
 
     public event Action<Exception>? Failed;
+
     public event Action? Ready;
 
     public void Clear()

@@ -3,8 +3,7 @@ using Microsoft.Extensions.Options;
 
 namespace Infinity.Shell;
 
-public sealed class PageLayoutStore(
-    IOptionsMonitor<Settings> settings,
+public sealed class PageLayoutStore(IOptionsMonitor<Settings> settings,
     IWritableOptions<Settings> writer)
 {
     public event Action<int, DesktopSnapLayoutKind>? LayoutChanged;
@@ -28,7 +27,6 @@ public sealed class PageLayoutStore(
         LayoutChanged?.Invoke(page, layout);
         return layout;
     }
-
 
     public async Task ReorderAsync(int sourcePage, int targetPage)
     {

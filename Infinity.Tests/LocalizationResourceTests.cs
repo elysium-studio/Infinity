@@ -29,12 +29,10 @@ public sealed class LocalizationResourceTests
         }
     }
 
-
     private static IReadOnlyList<ResourceEntry> ReadResources(string path) => XDocument.Load(path).Root!.Elements("data").Select(element => new ResourceEntry(element.Attribute("name")!.Value, element.Element("value")!.Value)).ToArray();
 
     private static string[] GetPlaceholders(string value) => [..Regex.Matches(value, "\\{\\d+\\}").Select(match => match.Value)];
 
-    private sealed record ResourceEntry(
-        string Name,
+    private sealed record ResourceEntry(string Name,
         string Value);
 }

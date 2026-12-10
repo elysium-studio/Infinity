@@ -7,13 +7,16 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe class WindowConcealmentRecovery(
-    IWindowEnumerator enumerator,
-    ILogger<WindowConcealmentRecovery> logger) : IWindowConcealmentRecovery
+public sealed unsafe class WindowConcealmentRecovery(IWindowEnumerator enumerator,
+    ILogger<WindowConcealmentRecovery> logger) :
+    IWindowConcealmentRecovery
 {
     private const string RecoveryMarkerProperty = "Elysium.Infinity.WindowConcealer.Recovery";
+
     private const string RecoveryXProperty = "Elysium.Infinity.WindowConcealer.OriginX";
+
     private const string RecoveryYProperty = "Elysium.Infinity.WindowConcealer.OriginY";
+
     private const SET_WINDOW_POS_FLAGS MoveFlags = SET_WINDOW_POS_FLAGS.SWP_NOSIZE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOOWNERZORDER | SET_WINDOW_POS_FLAGS.SWP_NOSENDCHANGING | SET_WINDOW_POS_FLAGS.SWP_NOCOPYBITS;
 
     public void RecoverStrandedWindows() => enumerator.EnumerateVisible(RecoverWindow);

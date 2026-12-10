@@ -3,8 +3,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopWindowFrameGeometry(
-    IWindowGeometryReader reader)
+public sealed class DesktopWindowFrameGeometry(IWindowGeometryReader reader)
 {
     public DesktopSnapPlacement GetVisiblePlacement(TrackedWindow window) => ToVisible(window.Handle, new(window.CanvasX, window.CanvasY, window.Width, window.Height));
 
@@ -14,13 +13,11 @@ public sealed class DesktopWindowFrameGeometry(
         return new(outer.CanvasX + inset.Left, outer.CanvasY + inset.Top, Math.Max(1, outer.Width - inset.Left - inset.Right), Math.Max(1, outer.Height - inset.Top - inset.Bottom));
     }
 
-
     public DesktopSnapPlacement ToOuter(nint handle, DesktopSnapPlacement visible)
     {
         (double Left, double Top, double Right, double Bottom) inset = ReadInsets(handle);
         return new(visible.CanvasX - inset.Left, visible.CanvasY - inset.Top, visible.Width + inset.Left + inset.Right, visible.Height + inset.Top + inset.Bottom);
     }
-
 
     private (double Left, double Top, double Right, double Bottom) ReadInsets(nint handle)
     {

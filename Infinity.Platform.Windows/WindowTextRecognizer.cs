@@ -6,14 +6,17 @@ using Windows.Media.Ocr;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowTextRecognizer(
-    ILogger<WindowTextRecognizer> logger) : IWindowTextRecognizer
+public sealed class WindowTextRecognizer(ILogger<WindowTextRecognizer> logger) :
+    IWindowTextRecognizer
 {
     private readonly SemaphoreSlim gate = new(1, 1);
+
     private OcrEngine? engine;
+
     private bool initialized;
 
-    public async Task<WindowTextRecognition> RecognizeAsync(WindowContentSnapshot snapshot, CancellationToken cancellationToken)
+    public async Task<WindowTextRecognition> RecognizeAsync(WindowContentSnapshot snapshot,
+        CancellationToken cancellationToken)
     {
         await gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try

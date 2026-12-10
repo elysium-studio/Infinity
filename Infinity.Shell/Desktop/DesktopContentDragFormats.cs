@@ -21,5 +21,4 @@ public static class DesktopContentDragFormats
         }
         return kinds == ContentDragKind.None ? ContentDragKind.Other : kinds;
     }
-
 }

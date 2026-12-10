@@ -40,12 +40,14 @@ public sealed class TourViewModelTests
         Assert.Equal("Key 160", viewModel.SecondModifier);
     }
 
-    private sealed class TestDispatcher : IDispatcher
+    private sealed class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }
 
-    private sealed class TestKeyLabelProvider : IKeyLabelProvider
+    private sealed class TestKeyLabelProvider :
+        IKeyLabelProvider
     {
         public string GetFullLabel(int keyCode) => $"Key {keyCode}";
 
@@ -69,7 +71,6 @@ public sealed class TourViewModelTests
         await finished.Task.WaitAsync(TimeSpan.FromSeconds(1));
     }
 
-
     [Fact]
     public async Task FinishContainsPersistenceFailureAndRunsOnlyOnce()
     {
@@ -90,20 +91,16 @@ public sealed class TourViewModelTests
         Assert.Equal(1, finishedCount);
     }
 
-
     private static TourViewModel CreateViewModel(IWritableOptions<Settings> writer) => new(new TestServiceProvider(), new TestServiceFactory(), new WeakReferenceMessenger(), new TestDisposer(), writer, NullLogger<TourViewModel>.Instance, Array.Empty<ITourViewModel>());
 
-    private sealed class TestWritableOptions : IWritableOptions<Settings>
+    private sealed class TestWritableOptions :
+        IWritableOptions<Settings>
     {
         private readonly TaskCompletionSource<bool> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         public Settings Value { get; } = new();
 
-        public int WriteCount
-        {
-            get; private set;
-        }
-
+        public int WriteCount { get; private set; }
 
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(Value);
 
@@ -114,7 +111,6 @@ public sealed class TourViewModelTests
             return completion.Task;
         }
 
-
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => throw new NotSupportedException();
 
         public void Complete() => completion.TrySetResult(true);
@@ -122,14 +118,14 @@ public sealed class TourViewModelTests
         public void Fail(Exception exception) => completion.TrySetException(exception);
     }
 
-
-    private sealed class TestServiceProvider : IServiceProvider
+    private sealed class TestServiceProvider :
+        IServiceProvider
     {
         public object? GetService(Type serviceType) => null;
     }
 
-
-    private sealed class TestServiceFactory : IServiceFactory
+    private sealed class TestServiceFactory :
+        IServiceFactory
     {
         public object Create(Type type, Action<object> serviceDelegate, params object?[]? parameters) => throw new NotSupportedException();
 
@@ -140,13 +136,12 @@ public sealed class TourViewModelTests
         public TService Create<TService>(params object?[]? parameters) => throw new NotSupportedException();
     }
 
-
-    private sealed class TestDisposer : IDisposer
+    private sealed class TestDisposer :
+        IDisposer
     {
         public void Add(object subject, params object[] objects)
         {
         }
-
 
         public TDisposable Replace<TDisposable>(object subject, IDisposable disposer, TDisposable replacement)
             where TDisposable : IDisposable => replacement;
@@ -154,7 +149,6 @@ public sealed class TourViewModelTests
         public void Remove(object subject, IDisposable disposer)
         {
         }
-
 
         public void Dispose(object subject)
         {

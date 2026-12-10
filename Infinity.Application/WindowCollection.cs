@@ -6,8 +6,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class WindowCollection(
-    IWindowStore store,
+public sealed class WindowCollection(IWindowStore store,
     IScrollTimer timer,
     IScroller scroller,
     IWindowStack windowStack,
@@ -17,12 +16,17 @@ public sealed class WindowCollection(
     IForegroundWindowCoordinator foregroundCoordinator,
     IWindowNavigationCoordinator navigationCoordinator,
     IDispatcher dispatcher,
-    ILogger<WindowCollection> logger) : IWindowCollection
+    ILogger<WindowCollection> logger) :
+    IWindowCollection
 {
     private readonly Lock refreshSyncRoot = new();
+
     private readonly Lock reorderSyncRoot = new();
+
     private bool refreshQueued;
+
     private bool reorderQueued;
+
     private bool queuedRefreshShouldRefreshWindowStack;
 
     public event EventHandler<TrackedWindow>? WindowAdded;
@@ -60,7 +64,6 @@ public sealed class WindowCollection(
         Queue(false);
     }
 
-
     public void Stop()
     {
         logger.LogInformation("Window collection stopping");
@@ -86,7 +89,6 @@ public sealed class WindowCollection(
         }
     }
 
-
     public void Queue(bool refreshWindowStack)
     {
         bool shouldQueue;
@@ -105,7 +107,6 @@ public sealed class WindowCollection(
         dispatcher.Dispatch(ProcessQueuedRefresh);
     }
 
-
     public void QueueReorder()
     {
         bool shouldQueue;
@@ -123,14 +124,12 @@ public sealed class WindowCollection(
         dispatcher.Dispatch(ProcessQueuedReorder);
     }
 
-
     private void HandleWindowAdded(object? sender, TrackedWindow trackedWindow)
     {
         logger.LogInformation("Window added: {Title} ({Handle})", trackedWindow.Title, trackedWindow.Handle);
         WindowAdded?.Invoke(this, trackedWindow);
         Queue(true);
     }
-
 
     private void HandleWindowRemoved(object? sender, IntPtr handle)
     {
@@ -142,7 +141,6 @@ public sealed class WindowCollection(
             Queue(true);
         });
     }
-
 
     private void HandleWindowChanged(object? sender, TrackedWindow trackedWindow) => dispatcher.Dispatch(() => WindowChanged?.Invoke(this, trackedWindow));
 
@@ -169,7 +167,6 @@ public sealed class WindowCollection(
         WorkspaceLayoutChanged?.Invoke(this, EventArgs.Empty);
     }
 
-
     private void ProcessQueuedRefresh()
     {
         bool shouldRefreshWindowStack;
@@ -187,7 +184,6 @@ public sealed class WindowCollection(
 
         RefreshRequested?.Invoke(this, EventArgs.Empty);
     }
-
 
     private void ProcessQueuedReorder()
     {

@@ -4,13 +4,14 @@ using Elysium.Presentation;
 
 namespace Infinity.Shell;
 
-public abstract class DesktopSettingsSectionViewModel<TItem>(
-    IServiceProvider provider,
+public abstract class DesktopSettingsSectionViewModel<TItem>(IServiceProvider provider,
     IServiceFactory factory,
     IMessenger messenger,
     IDisposer disposer,
     string title,
-    IEnumerable<TItem> items) : ObservableCollectionViewModel<TItem>(provider, factory, messenger, disposer, items), IDesktopSettingsSectionViewModel where TItem : IDisposable
+    IEnumerable<TItem> items) :
+    ObservableCollectionViewModel<TItem>(provider, factory, messenger, disposer, items),
+    IDesktopSettingsSectionViewModel where TItem : IDisposable
 {
     public string Title { get; } = title;
 }

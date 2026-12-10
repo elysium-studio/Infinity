@@ -6,18 +6,27 @@ namespace Infinity.Shell;
 public sealed class DesktopWindowContentIndex
 {
     private readonly ConcurrentDictionary<nint, Entry> entries = new();
+
     private readonly Dictionary<nint, DesktopWindowSearchSnapshot> snapshots = [];
+
     private readonly Queue<nint> snapshotOrder = new();
+
     private readonly Lock snapshotGate = new();
+
     private const long SnapshotBudget = 64 * 1024 * 1024;
+
     private long snapshotBytes;
+
     private volatile bool isSearchActive;
 
     public void SetSearchQuery(string query) => isSearchActive = !string.IsNullOrWhiteSpace(query);
 
     public bool CanRefresh(nint handle) => !isSearchActive || !entries.ContainsKey(handle);
 
-    public bool TryUpdateSnapshot(nint handle, string? fingerprint, WindowContentSnapshot? image, WindowTextRecognition? recognition)
+    public bool TryUpdateSnapshot(nint handle,
+        string? fingerprint,
+        WindowContentSnapshot? image,
+        WindowTextRecognition? recognition)
     {
         if (fingerprint is null || image is null || recognition is null || !CanRefresh(handle))
         {
@@ -138,11 +147,10 @@ public sealed class DesktopWindowContentIndex
 
         int start = Math.Max(0, match - 50);
         int length = Math.Min(180, entry.Text.Length - start);
-        return (start > 0 ? "…" : string.Empty) + entry.Text.Substring(start, length).Replace('\r', ' ').Replace('\n', ' ') + (start + length < entry.Text.Length ? "…" : string.Empty);
+        return entry.Text.Substring(start, length).Replace('\r', ' ').Replace('\n', ' ');
     }
 
-    private sealed record Entry(
-        string Fingerprint,
+    private sealed record Entry(string Fingerprint,
         int Width,
         int Height,
         string Text,

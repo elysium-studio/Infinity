@@ -16,7 +16,6 @@ public sealed class DesktopWindowFrameGeometryTests
         Assert.Equal(visible, geometry.ToVisible(1, outer));
     }
 
-
     [Fact]
     public void UnavailableOrInconsistentFrameBoundsLeaveGeometryUntouched()
     {
@@ -27,7 +26,6 @@ public sealed class DesktopWindowFrameGeometryTests
         reader.Insets[1] = (-8, 0, 8, 8);
         Assert.Equal(bounds, geometry.ToOuter(1, bounds));
     }
-
 
     [Fact]
     public void InsetsAreReadAgainAfterNativeFrameChanges()

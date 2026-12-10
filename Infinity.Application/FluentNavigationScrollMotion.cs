@@ -2,19 +2,29 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class FluentNavigationScrollMotion(
-    TimeProvider timeProvider) : IDeltaScrollMotion
+public sealed class FluentNavigationScrollMotion(TimeProvider timeProvider) :
+    IDeltaScrollMotion
 {
     private const double FirstControlPointX = 0.55;
+
     private const double FirstControlPointY = 0.55;
+
     private const double SecondControlPointX = 0;
+
     private const double SecondControlPointY = 1;
+
     private const int SolverIterations = 8;
+
     private static readonly TimeSpan Duration = TimeSpan.FromMilliseconds(250);
+
     private readonly Lock syncLock = new();
+
     private long startedAt;
+
     private double distance;
+
     private double emittedDistance;
+
     private bool isActive;
 
     public bool IsActive
@@ -27,7 +37,6 @@ public sealed class FluentNavigationScrollMotion(
             }
         }
     }
-
 
     public void AddDelta(double pixels)
     {
@@ -49,7 +58,6 @@ public sealed class FluentNavigationScrollMotion(
             distance += pixels;
         }
     }
-
 
     public double Drain()
     {
@@ -75,7 +83,6 @@ public sealed class FluentNavigationScrollMotion(
         }
     }
 
-
     public void Reset()
     {
         lock (syncLock)
@@ -84,7 +91,6 @@ public sealed class FluentNavigationScrollMotion(
         }
     }
 
-
     private void ResetCore()
     {
         startedAt = 0;
@@ -92,7 +98,6 @@ public sealed class FluentNavigationScrollMotion(
         emittedDistance = 0;
         isActive = false;
     }
-
 
     private static double EvaluateCubicBezier(double progress)
     {
@@ -117,13 +122,11 @@ public sealed class FluentNavigationScrollMotion(
         return EvaluateCurve(parameter, FirstControlPointY, SecondControlPointY);
     }
 
-
     private static double EvaluateCurve(double parameter, double firstControlPoint, double secondControlPoint)
     {
         double inverse = 1 - parameter;
         return (3 * inverse * inverse * parameter * firstControlPoint) + (3 * inverse * parameter * parameter * secondControlPoint) + (parameter * parameter * parameter);
     }
-
 
     private static double EvaluateCurveDerivative(double parameter, double firstControlPoint, double secondControlPoint)
     {

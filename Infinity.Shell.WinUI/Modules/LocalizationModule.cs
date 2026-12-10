@@ -5,7 +5,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class LocalizationModule : IModule
+public sealed class LocalizationModule :
+    IModule
 {
     public void Register(IServiceCollection services)
     {

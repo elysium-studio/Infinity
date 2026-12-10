@@ -13,7 +13,6 @@ public static class WindowTitleFilter
         return filterWords.All(word => MatchesWord(title, word));
     }
 
-
     private static bool MatchesWord(string title, string word)
     {
         if (title.Contains(word, StringComparison.OrdinalIgnoreCase))
@@ -23,7 +22,6 @@ public static class WindowTitleFilter
 
         return MatchesAcronym(title, word);
     }
-
 
     private static bool MatchesAcronym(string title, string acronym)
     {

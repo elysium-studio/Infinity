@@ -145,7 +145,7 @@
     <value>編集</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>ショートカットキーを押して…</value>
+    <value>ショートカットキーを押して</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>{0} キーを押してこのショートカットを保存します。</value>
@@ -295,7 +295,7 @@
     <value>無制限</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>デスクトップウィンドウを探します...</value>
+    <value>デスクトップウィンドウを探します</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>窓</value>

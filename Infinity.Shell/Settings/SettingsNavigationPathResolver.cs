@@ -13,8 +13,8 @@ public sealed class SettingsNavigationPathResolver
         return AppendDefaultChild([initial]);
     }
 
-
-    public IReadOnlyList<ISettingViewModel> GetSelectionPath(IEnumerable<ISettingViewModel> roots, ISettingViewModel target)
+    public IReadOnlyList<ISettingViewModel> GetSelectionPath(IEnumerable<ISettingViewModel> roots,
+        ISettingViewModel target)
     {
         ArgumentNullException.ThrowIfNull(target);
         foreach (ISettingViewModel root in roots)
@@ -29,8 +29,8 @@ public sealed class SettingsNavigationPathResolver
         return[];
     }
 
-
-    public IReadOnlyList<ISettingViewModel> GetBreadcrumbPath(IReadOnlyList<ISettingViewModel> currentPath, int breadcrumbIndex)
+    public IReadOnlyList<ISettingViewModel> GetBreadcrumbPath(IReadOnlyList<ISettingViewModel> currentPath,
+        int breadcrumbIndex)
     {
         if (breadcrumbIndex < 0 || breadcrumbIndex >= currentPath.Count - 1)
         {
@@ -39,7 +39,6 @@ public sealed class SettingsNavigationPathResolver
 
         return AppendDefaultChild([..currentPath.Take(breadcrumbIndex + 1)]);
     }
-
 
     public IReadOnlyList<ISettingViewModel> GetBackPath(IReadOnlyList<ISettingViewModel> currentPath) => currentPath.Count < 2 ? currentPath : [..currentPath.Take(currentPath.Count - 1)];
 
@@ -52,7 +51,6 @@ public sealed class SettingsNavigationPathResolver
 
         return path;
     }
-
 
     private static bool TryFindPath(ISettingViewModel current, ISettingViewModel target, List<ISettingViewModel> path)
     {

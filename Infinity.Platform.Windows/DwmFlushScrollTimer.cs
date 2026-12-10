@@ -5,20 +5,27 @@ using Windows.Win32;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DwmFlushScrollTimer : IScrollTimer, IDisposable
+public sealed class DwmFlushScrollTimer :
+    IScrollTimer,
+    IDisposable
 {
     private const int ShutdownTimeoutMilliseconds = 2000;
+
     private readonly ILogger<DwmFlushScrollTimer> logger;
+
     private readonly Lock lifecycleLock = new();
+
     private readonly Thread thread;
+
     private readonly ManualResetEventSlim activeEvent = new(false);
+
     private volatile bool running = true;
+
     private bool disposed;
 
     public event EventHandler? Tick;
 
-    public DwmFlushScrollTimer(
-        ILogger<DwmFlushScrollTimer> logger)
+    public DwmFlushScrollTimer(ILogger<DwmFlushScrollTimer> logger)
     {
         this.logger = logger;
         thread = new(Run)
@@ -29,7 +36,6 @@ public sealed class DwmFlushScrollTimer : IScrollTimer, IDisposable
         thread.Start();
     }
 
-
     public void Start()
     {
         lock (lifecycleLock)
@@ -38,7 +44,6 @@ public sealed class DwmFlushScrollTimer : IScrollTimer, IDisposable
             activeEvent.Set();
         }
     }
-
 
     public void Stop()
     {
@@ -50,7 +55,6 @@ public sealed class DwmFlushScrollTimer : IScrollTimer, IDisposable
             }
         }
     }
-
 
     public void Dispose()
     {
@@ -78,7 +82,6 @@ public sealed class DwmFlushScrollTimer : IScrollTimer, IDisposable
 
         GC.SuppressFinalize(this);
     }
-
 
     private void Run()
     {

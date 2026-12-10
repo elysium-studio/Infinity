@@ -2,10 +2,11 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationPickerCatalog(
-    IApplicationCatalog applicationCatalog) : IDesktopApplicationPickerCatalog
+public sealed class DesktopApplicationPickerCatalog(IApplicationCatalog applicationCatalog) :
+    IDesktopApplicationPickerCatalog
 {
     private readonly SemaphoreSlim loadGate = new(1, 1);
+
     private IReadOnlyList<LaunchableApplication>? applications;
 
     public async Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default)
@@ -27,6 +28,6 @@ public sealed class DesktopApplicationPickerCatalog(
         }
     }
 
-
-    public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application, CancellationToken cancellationToken = default) => applicationCatalog.GetIconAsync(application, cancellationToken);
+    public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,
+        CancellationToken cancellationToken = default) => applicationCatalog.GetIconAsync(application, cancellationToken);
 }

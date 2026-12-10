@@ -9,12 +9,19 @@ namespace Infinity.Tests;
 public sealed class DesktopWindowPlacementCoordinatorTests
 {
     private readonly WindowStore store = new();
+
     private readonly TestScroller scroller = new();
+
     private readonly TestWorkspace workspace = new();
+
     private readonly TestWindowResizeSynchronizer resizeSynchronizer = new();
+
     private readonly TestWindowCloser windowCloser = new();
+
     private readonly TestWindowStateController windowStateController = new();
+
     private readonly TestWindowPageTransitionGuard pageTransitionGuard = new();
+
     private readonly TestWindowFrameGeometryReader geometryReader = new();
 
     [Theory]
@@ -122,7 +129,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(1080, right.CanvasY + right.Height);
     }
 
-
     [Fact]
     public void SwapUsesEachRecipientsOwnInvisibleBorders()
     {
@@ -136,7 +142,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal((100, 40, 960, 1040), (second.CanvasX, second.CanvasY, second.Width, second.Height));
     }
 
-
     [Fact]
     public void SendingBetweenPagesDoesNotApplyFrameInsetsAgain()
     {
@@ -145,7 +150,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.True(CreateCoordinator().TryMoveToPage(1, 1, false));
         Assert.Equal((2220, 140, 800, 600), (window.CanvasX, window.CanvasY, window.Width, window.Height));
     }
-
 
     [Theory]
     [InlineData(92, 2012)]
@@ -157,7 +161,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.True(CreateCoordinator().TryMoveToPage(1, 1, false));
         Assert.Equal((destinationX, 40, 976, 1048), (window.CanvasX, window.CanvasY, window.Width, window.Height));
     }
-
 
     [Fact]
     public void SwapIntoSlotMovesOccupantToDraggedWindowsPreviousBounds()
@@ -171,7 +174,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal((120, 80, 700, 500), (occupant.CanvasX, occupant.CanvasY, occupant.Width, occupant.Height));
         Assert.Equal(1, scroller.RepositionCount);
     }
-
 
     [Fact]
     public void SlotSwapBracketsBothWindowsWithOneAnimationBatch()
@@ -198,7 +200,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(new[] { "start", "complete" }, events);
     }
 
-
     [Fact]
     public void FailedAnimatedPlacementStillEndsTheBatch()
     {
@@ -212,7 +213,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.False(coordinator.ApplyPlacements([(window, new(1000, 0, 960, 1040))], animate: true));
         Assert.Equal(new[] { "start", "complete" }, events);
     }
-
 
     [Fact]
     public void SendingToAnotherPageAnimatesFromSourceToDestination()
@@ -236,7 +236,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(new[] { "start", "complete" }, events);
     }
 
-
     [Fact]
     public void EmptyArrangementDoesNotStartAnAnimationBatch()
     {
@@ -246,7 +245,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.True(coordinator.ApplyPlacements([], animate: true));
         Assert.Equal(0, starts);
     }
-
 
     [Fact]
     public void MoveToOccupiedSlotSwapsInsteadOfOverlapping()
@@ -259,7 +257,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal((100, 100, 600, 400), (occupant.CanvasX, occupant.CanvasY, occupant.Width, occupant.Height));
     }
 
-
     [Fact]
     public void MoveToPagePreservesRelativePositionWithinWorkArea()
     {
@@ -270,7 +267,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(140, window.CanvasY);
     }
 
-
     [Fact]
     public void CloseDelegatesToPlatformWindowCloser()
     {
@@ -278,7 +274,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.True(coordinator.TryClose(42));
         Assert.Equal((nint)42, windowCloser.ClosedHandle);
     }
-
 
     [Fact]
     public void PreparingMaximisedWindowRestoresNormalBoundsOnItsExistingPage()
@@ -294,7 +289,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(((nint)1, "RestoreForMove"), Assert.Single(windowStateController.Commands));
     }
 
-
     [Fact]
     public void PreparingNormalWindowDoesNotRestoreOrRepositionIt()
     {
@@ -305,7 +299,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Empty(windowStateController.Commands);
         Assert.Equal(0, scroller.RepositionCount);
     }
-
 
     [Fact]
     public void SnappingMaximisedWindowRestoresThenAppliesSlotBounds()
@@ -319,7 +312,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(2, pageTransitionGuard.Page);
     }
 
-
     [Fact]
     public void FailedRestoreDoesNotApplySnapBounds()
     {
@@ -332,7 +324,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(0, scroller.RepositionCount);
     }
 
-
     [Fact]
     public void RepeatedMovePreparationRestoresOnlyOnce()
     {
@@ -343,7 +334,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.True(coordinator.TryPrepareForMove(1, out _));
         Assert.Single(windowStateController.Commands);
     }
-
 
     [Fact]
     public void WindowStateCommandsDelegateToPlatformController()
@@ -360,7 +350,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal((nint)42, pageTransitionGuard.WindowHandle);
         Assert.Equal(0, pageTransitionGuard.Page);
     }
-
 
     [Fact]
     public void MoveByPagesMovesSelectedWindowsAsOneBatch()
@@ -381,7 +370,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(1, completedBatches);
     }
 
-
     [Fact]
     public void MoveByPagesHonoursFixedPageBoundary()
     {
@@ -392,14 +380,12 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         Assert.Equal(120, window.CanvasX);
     }
 
-
     private DesktopWindowPlacementCoordinator CreateCoordinator()
     {
         DesktopSnapSlotOccupancyResolver occupancyResolver = new(new(geometryReader));
         DesktopSnapPlacementResolver placementResolver = new(workspace, new DesktopSnapLayoutCatalog());
         return new(store, scroller, workspace, resizeSynchronizer, windowCloser, windowStateController, pageTransitionGuard, placementResolver, occupancyResolver, new(geometryReader));
     }
-
 
     private TrackedWindow AddWindow(nint handle, int x, int y, int width, int height)
     {
@@ -415,8 +401,8 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         return window;
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 
@@ -435,20 +421,20 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         }
     }
 
-
-    private sealed class TestScroller : IScroller
+    private sealed class TestScroller :
+        IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event EventHandler? ScrollStarted
+        {
+            add { }
+            remove { }
+        }
 
         public event EventHandler? ScrollStopped;
 
         public double VisualOffset => 0;
 
-        public int RepositionCount
-        {
-            get; private set;
-        }
-
+        public int RepositionCount { get; private set; }
 
         public void Reposition() => RepositionCount++;
 
@@ -456,26 +442,21 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void Dispose()
         {
         }
 
-
         public void OnTick()
         {
         }
 
-
         public void Reset()
         {
         }
-
 
         public void ScrollTo(double offset, bool animate = true) => ScrollStopped?.Invoke(this, EventArgs.Empty);
 
@@ -483,26 +464,21 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWindowResizeSynchronizer : IWindowResizeSynchronizer
+    private sealed class TestWindowResizeSynchronizer :
+        IWindowResizeSynchronizer
     {
         public bool TrySynchronize(nint windowHandle, int width, int height) => true;
     }
 
-
-    private sealed class TestWindowCloser : IWindowCloser
+    private sealed class TestWindowCloser :
+        IWindowCloser
     {
-        public nint ClosedHandle
-        {
-            get; private set;
-        }
-
+        public nint ClosedHandle { get; private set; }
 
         public bool TryClose(nint windowHandle)
         {
@@ -511,8 +487,8 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         }
     }
 
-
-    private sealed class TestWindowStateController : IWindowStateController
+    private sealed class TestWindowStateController :
+        IWindowStateController
     {
         public WindowCommandState State { get; set; } = new(true, true, false);
 
@@ -532,7 +508,6 @@ public sealed class DesktopWindowPlacementCoordinatorTests
             return RestoreSucceeds;
         }
 
-
         public List<(nint Handle, string Command)> Commands { get; } = [];
 
         public WindowCommandState GetState(nint windowHandle) => State;
@@ -543,13 +518,11 @@ public sealed class DesktopWindowPlacementCoordinatorTests
             return true;
         }
 
-
         public bool TryMinimize(nint windowHandle)
         {
             Commands.Add((windowHandle, "Minimize"));
             return true;
         }
-
 
         public bool TryRestore(nint windowHandle)
         {
@@ -558,19 +531,12 @@ public sealed class DesktopWindowPlacementCoordinatorTests
         }
     }
 
-
-    private sealed class TestWindowPageTransitionGuard : IWindowPageTransitionGuard
+    private sealed class TestWindowPageTransitionGuard :
+        IWindowPageTransitionGuard
     {
-        public nint WindowHandle
-        {
-            get; private set;
-        }
+        public nint WindowHandle { get; private set; }
 
-        public int Page
-        {
-            get; private set;
-        }
-
+        public int Page { get; private set; }
 
         public void PreservePage(nint windowHandle, int page, int workspaceWidth, int workAreaX)
         {
@@ -578,13 +544,14 @@ public sealed class DesktopWindowPlacementCoordinatorTests
             Page = page;
         }
 
-
-        public bool TryMapToPreservedPage(nint windowHandle, int candidateCanvasX, int windowWidth, out int mappedCanvasX)
+        public bool TryMapToPreservedPage(nint windowHandle,
+            int candidateCanvasX,
+            int windowWidth,
+            out int mappedCanvasX)
         {
             mappedCanvasX = candidateCanvasX;
             return false;
         }
-
 
         public void Clear(nint windowHandle)
         {

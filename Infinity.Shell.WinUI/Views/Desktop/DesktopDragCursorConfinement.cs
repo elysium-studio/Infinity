@@ -4,22 +4,32 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopDragCursorConfinement : IDisposable
+public sealed class DesktopDragCursorConfinement :
+    IDisposable
 {
     private readonly IPointerConfinement pointerConfinement;
+
     private readonly IPanState panState;
+
     private readonly DesktopDragBoundaryCalculator boundaryCalculator;
+
     private nint ownerWindowHandle;
+
     private double viewportWidth;
+
     private double viewportHeight;
+
     private double overviewScale;
+
     private double rasterizationScale;
+
     private bool constrainVertically;
+
     private bool active;
+
     private bool disposed;
 
-    public DesktopDragCursorConfinement(
-        IPointerConfinement pointerConfinement,
+    public DesktopDragCursorConfinement(IPointerConfinement pointerConfinement,
         IPanState panState,
         DesktopDragBoundaryCalculator boundaryCalculator)
     {
@@ -28,7 +38,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         this.boundaryCalculator = boundaryCalculator;
         panState.OffsetChanged += HandleOffsetChanged;
     }
-
 
     public void SetOwner(nint windowHandle) => ownerWindowHandle = windowHandle;
 
@@ -41,7 +50,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         }
     }
 
-
     public void Begin(double width, double height, double scale, double rasterScale, bool constrainVertical)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -53,7 +61,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         active = true;
         Apply();
     }
-
 
     public void Update(double width, double height, double scale, double rasterScale)
     {
@@ -69,7 +76,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         Apply();
     }
 
-
     public void Release()
     {
         if (!active)
@@ -80,7 +86,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         active = false;
         pointerConfinement.Release();
     }
-
 
     public void Dispose()
     {
@@ -94,7 +99,6 @@ public sealed class DesktopDragCursorConfinement : IDisposable
         Release();
         GC.SuppressFinalize(this);
     }
-
 
     private void HandleOffsetChanged() => Apply();
 

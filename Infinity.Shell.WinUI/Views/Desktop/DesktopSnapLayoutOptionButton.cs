@@ -5,7 +5,8 @@ using Windows.System;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopSnapLayoutOptionButton : ToggleButton
+public sealed partial class DesktopSnapLayoutOptionButton :
+    ToggleButton
 {
     private bool isPressed;
 
@@ -23,7 +24,6 @@ public sealed partial class DesktopSnapLayoutOptionButton : ToggleButton
         KeyUp += HandleKeyUp;
     }
 
-
     public event RoutedEventHandler? InteractionStateChanged;
 
     public DesktopSnapLayoutOptionInteractionState InteractionState => IsChecked == true ? isPressed ? DesktopSnapLayoutOptionInteractionState.SelectedPressed : IsPointerOver ? DesktopSnapLayoutOptionInteractionState.SelectedPointerOver : DesktopSnapLayoutOptionInteractionState.Selected : isPressed ? DesktopSnapLayoutOptionInteractionState.Pressed : IsPointerOver ? DesktopSnapLayoutOptionInteractionState.PointerOver : DesktopSnapLayoutOptionInteractionState.Normal;
@@ -36,13 +36,11 @@ public sealed partial class DesktopSnapLayoutOptionButton : ToggleButton
         NotifyInteractionStateChanged();
     }
 
-
     private void HandlePointerReleased(object sender, PointerRoutedEventArgs args)
     {
         isPressed = false;
         NotifyInteractionStateChanged();
     }
-
 
     private void HandlePointerInteractionChanged(object sender, PointerRoutedEventArgs args) => NotifyInteractionStateChanged();
 
@@ -51,7 +49,6 @@ public sealed partial class DesktopSnapLayoutOptionButton : ToggleButton
         isPressed = false;
         NotifyInteractionStateChanged();
     }
-
 
     private void HandleSelectionChanged(object sender, RoutedEventArgs args) => NotifyInteractionStateChanged();
 
@@ -63,7 +60,6 @@ public sealed partial class DesktopSnapLayoutOptionButton : ToggleButton
             NotifyInteractionStateChanged();
         }
     }
-
 
     private void HandleKeyUp(object sender, KeyRoutedEventArgs args)
     {

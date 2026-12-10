@@ -2,7 +2,8 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Tests;
 
-internal sealed class TestWindowFrameGeometryReader : IWindowGeometryReader
+internal sealed class TestWindowFrameGeometryReader :
+    IWindowGeometryReader
 {
     public Dictionary<nint, (int Left, int Top, int Right, int Bottom)> Insets { get; } = [];
 
@@ -18,7 +19,6 @@ internal sealed class TestWindowFrameGeometryReader : IWindowGeometryReader
         height = 800;
         return Insets.ContainsKey(handle);
     }
-
 
     public bool TryReadVisibleGeometry(nint handle, out int x, out int y, out int width, out int height)
     {

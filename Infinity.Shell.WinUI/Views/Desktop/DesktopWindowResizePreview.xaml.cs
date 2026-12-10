@@ -9,18 +9,24 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopWindowResizePreview : UserControl
+public sealed partial class DesktopWindowResizePreview :
+    UserControl
 {
     private readonly nint windowHandle;
+
     private readonly IWindowIconSource icons;
+
     private readonly ILogger logger;
+
     private readonly DispatcherQueue dispatcher;
+
     private bool iconRequested;
+
     private bool iconLoaded;
+
     private bool isShown;
 
-    public DesktopWindowResizePreview(
-        nint windowHandle,
+    public DesktopWindowResizePreview(nint windowHandle,
         IWindowIconSource icons,
         double scale,
         ILogger logger)

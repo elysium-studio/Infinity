@@ -3,10 +3,13 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowRestoreGuard : IWindowRestoreGuard
+public sealed class WindowRestoreGuard :
+    IWindowRestoreGuard
 {
     private static readonly long RestoreWindowDurationTicks = Stopwatch.Frequency / 2;
+
     private readonly Lock syncRoot = new();
+
     private readonly Dictionary<IntPtr, long> restoringWindows = [];
 
     public bool IsRestoring(IntPtr windowHandle)
@@ -27,7 +30,6 @@ public sealed class WindowRestoreGuard : IWindowRestoreGuard
             return false;
         }
     }
-
 
     public void MarkRestoring(IntPtr windowHandle)
     {

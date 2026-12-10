@@ -1,11 +1,13 @@
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowCaptureWorkQueue(
-    Action<Exception> reportFailure)
+public sealed class WindowCaptureWorkQueue(Action<Exception> reportFailure)
 {
     private readonly Lock gate = new();
+
     private readonly Queue<Action> pending = new();
+
     private bool running;
+
     private bool completed;
 
     public bool Enqueue(Action action)
@@ -23,7 +25,6 @@ public sealed class WindowCaptureWorkQueue(
         }
     }
 
-
     public void Complete(Action cleanup)
     {
         lock (gate)
@@ -39,7 +40,6 @@ public sealed class WindowCaptureWorkQueue(
         }
     }
 
-
     private void StartWorker()
     {
         if (running)
@@ -50,7 +50,6 @@ public sealed class WindowCaptureWorkQueue(
         running = true;
         ThreadPool.QueueUserWorkItem(static queue => queue.Drain(), this, false);
     }
-
 
     private void Drain()
     {

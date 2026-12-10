@@ -5,11 +5,17 @@ namespace Infinity.Shell;
 public sealed class DesktopDragScrollMotion
 {
     private double pointerX;
+
     private double targetVelocity;
+
     private double edgeVelocity;
+
     private double velocity;
+
     private TimeSpan lastPointerTime;
+
     private TimeSpan lastTickTime;
+
     private bool hasPointer;
 
     public bool IsMoving => Math.Abs(velocity) >= 1 || Math.Abs(targetVelocity) >= 1 || Math.Abs(edgeVelocity) >= 1;

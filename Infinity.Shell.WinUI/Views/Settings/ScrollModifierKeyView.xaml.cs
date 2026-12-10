@@ -3,7 +3,8 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class ScrollModifierKeyView : UserControl
+public sealed partial class ScrollModifierKeyView :
+    UserControl
 {
     public ScrollModifierKeyView() => InitializeComponent();
 

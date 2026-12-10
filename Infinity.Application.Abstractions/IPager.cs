@@ -6,12 +6,9 @@ public interface IPager
 
     int CurrentPage { get; }
 
-
     int PageCount { get; }
 
-
     int? MaxPages { get; }
-
 
     bool IsPageCentered(int page);
 

@@ -3,11 +3,13 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowDragGuard(
-    IWindowEventListener listener) : IWindowDragGuard
+public sealed class WindowDragGuard(IWindowEventListener listener) :
+    IWindowDragGuard
 {
     private readonly Lock syncRoot = new();
+
     private readonly HashSet<nint> draggingWindows = [];
+
     private bool isStarted;
 
     public event Action? HoldStarted;
@@ -20,7 +22,6 @@ public sealed class WindowDragGuard(
         }
     }
 
-
     public bool IsAnyDragging
     {
         get
@@ -32,7 +33,6 @@ public sealed class WindowDragGuard(
         }
     }
 
-
     public nint DraggingWindow
     {
         get
@@ -43,7 +43,6 @@ public sealed class WindowDragGuard(
             }
         }
     }
-
 
     public void Start()
     {
@@ -60,7 +59,6 @@ public sealed class WindowDragGuard(
         listener.DragStarted += HandleDragStarted;
         listener.DragEnded += HandleDragEnded;
     }
-
 
     public void Stop()
     {
@@ -79,7 +77,6 @@ public sealed class WindowDragGuard(
         listener.DragEnded -= HandleDragEnded;
     }
 
-
     private void HandleDragStarted(nint windowHandle)
     {
         bool started;
@@ -93,7 +90,6 @@ public sealed class WindowDragGuard(
             HoldStarted?.Invoke();
         }
     }
-
 
     private void HandleDragEnded(nint windowHandle)
     {

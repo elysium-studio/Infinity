@@ -3,10 +3,13 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowPageTransitionGuard : IWindowPageTransitionGuard
+public sealed class WindowPageTransitionGuard :
+    IWindowPageTransitionGuard
 {
     private static readonly long TransitionDurationTicks = Stopwatch.Frequency;
+
     private readonly Lock syncRoot = new();
+
     private readonly Dictionary<nint, PreservedPage> preservedPages = [];
 
     public void PreservePage(nint windowHandle, int page, int workspaceWidth, int workAreaX)
@@ -22,7 +25,6 @@ public sealed class WindowPageTransitionGuard : IWindowPageTransitionGuard
             preservedPages[windowHandle] = preservedPage;
         }
     }
-
 
     public bool TryMapToPreservedPage(nint windowHandle, int candidateCanvasX, int windowWidth, out int mappedCanvasX)
     {
@@ -49,7 +51,6 @@ public sealed class WindowPageTransitionGuard : IWindowPageTransitionGuard
         }
     }
 
-
     public void Clear(nint windowHandle)
     {
         lock (syncRoot)
@@ -58,9 +59,7 @@ public sealed class WindowPageTransitionGuard : IWindowPageTransitionGuard
         }
     }
 
-
-    private readonly record struct PreservedPage(
-        int Page,
+    private readonly record struct PreservedPage(int Page,
         int WorkspaceWidth,
         int WorkAreaX,
         long ExpiresAt);

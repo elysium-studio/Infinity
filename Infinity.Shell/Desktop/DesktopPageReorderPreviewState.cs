@@ -1,7 +1,6 @@
 namespace Infinity.Shell;
 
-public sealed record DesktopPageReorderPreviewState(
-    int SourcePage,
+public sealed record DesktopPageReorderPreviewState(int SourcePage,
     int TargetPage,
     double HorizontalDelta,
     bool IsGapOpen = true)

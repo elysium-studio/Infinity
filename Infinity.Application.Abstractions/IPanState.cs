@@ -6,12 +6,9 @@ public interface IPanState
 
     double Offset { get; }
 
-
     double MinOffset { get; }
 
-
     double MaxOffset { get; }
-
 
     void SetMaxOffset(double value);
 

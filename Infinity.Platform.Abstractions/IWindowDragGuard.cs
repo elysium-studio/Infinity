@@ -8,9 +8,7 @@ public interface IWindowDragGuard
 
     bool IsAnyDragging { get; }
 
-
     IntPtr DraggingWindow { get; }
-
 
     void Start();
 

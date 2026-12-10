@@ -4,7 +4,8 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class ResetPageCustomizationsView : UserControl
+public sealed partial class ResetPageCustomizationsView :
+    UserControl
 {
     private bool isConfirmationOpen;
 

@@ -6,6 +6,7 @@ namespace Infinity.Shell.WinUI;
 public sealed partial class DesktopScrollPreviewView
 {
     private ExpressionAnimation? thumbnailScale;
+
     private ExpressionAnimation? thumbnailCenterPoint;
 
     private void StartThumbnailSurface()

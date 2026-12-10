@@ -4,26 +4,38 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class PointerInputSource : IPointerInputSource
+public sealed class PointerInputSource :
+    IPointerInputSource
 {
     private const int IdleTimeoutMs = 120;
+
     private const int VelocitySampleCount = 5;
+
     private const int WheelDelta = 120;
 
-    private readonly record struct DeltaSample(
-        int Delta,
+    private readonly record struct DeltaSample(int Delta,
         long TimestampMs);
 
     private readonly IMouseInputSource mouseInputSource;
+
     private readonly IModifierKeyState modifierKeyState;
+
     private readonly IScrollPresentationSession scrollPresentationSession;
+
     private readonly IScrollInputSuppression scrollInputSuppression;
+
     private readonly Lock scrollGate = new();
+
     private readonly DeltaSample[] velocitySamples = new DeltaSample[VelocitySampleCount];
+
     private Timer? idleTimer;
+
     private int velocitySampleIndex;
+
     private int velocitySampleCount;
+
     private bool isPrecisionGesture;
+
     private bool isDisposed;
 
     public event Action<int, int>? CursorMoved;
@@ -38,8 +50,7 @@ public sealed class PointerInputSource : IPointerInputSource
 
     public event Action<double>? ScrollVelocityIdle;
 
-    public PointerInputSource(
-        IMouseInputSource mouseInputSource,
+    public PointerInputSource(IMouseInputSource mouseInputSource,
         IModifierKeyState modifierKeyState,
         IScrollPresentationSession scrollPresentationSession,
         IScrollInputSuppression scrollInputSuppression)
@@ -55,7 +66,6 @@ public sealed class PointerInputSource : IPointerInputSource
         this.mouseInputSource.WheelScrolled += HandleWheelScrolled;
     }
 
-
     private void HandleLeftButtonDown() => LeftButtonClicked?.Invoke();
 
     private void HandleMiddleButtonPressed(object? sender, MouseButtonEventArgs args)
@@ -69,7 +79,6 @@ public sealed class PointerInputSource : IPointerInputSource
         MiddleButtonClicked?.Invoke();
     }
 
-
     private void HandleRightButtonDown() => RightButtonClicked?.Invoke();
 
     private void HandleMouseMoved(object? sender, MouseMoveEventArgs args)
@@ -81,7 +90,6 @@ public sealed class PointerInputSource : IPointerInputSource
 
         CursorMoved?.Invoke(args.X, args.Y);
     }
-
 
     private void HandleWheelScrolled(object? sender, MouseWheelEventArgs args)
     {
@@ -104,7 +112,6 @@ public sealed class PointerInputSource : IPointerInputSource
         ScrollDeltaReceived?.Invoke(args.Delta);
         RecordVelocitySample(args.Delta);
     }
-
 
     private void RecordVelocitySample(int delta)
     {
@@ -138,7 +145,6 @@ public sealed class PointerInputSource : IPointerInputSource
         }
     }
 
-
     private void HandleIdleTimer(object? state)
     {
         bool shouldFire;
@@ -167,7 +173,6 @@ public sealed class PointerInputSource : IPointerInputSource
         }
     }
 
-
     private double ComputeVelocity()
     {
         if (velocitySampleCount < 2)
@@ -192,7 +197,6 @@ public sealed class PointerInputSource : IPointerInputSource
 
         return totalDelta / elapsedMs;
     }
-
 
     public void Dispose()
     {

@@ -145,7 +145,7 @@
     <value>Modifier</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Appuyez sur les touches de raccourci...</value>
+    <value>Appuyez sur les touches de raccourci</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Appuyez sur les touches {0} pour enregistrer ce raccourci.</value>
@@ -295,7 +295,7 @@
     <value>Illimité</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Trouver une fenêtre de bureau...</value>
+    <value>Trouver une fenêtre de bureau</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Fenêtres</value>

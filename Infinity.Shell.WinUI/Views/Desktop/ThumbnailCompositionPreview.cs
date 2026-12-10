@@ -8,35 +8,56 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class ThumbnailCompositionPreview : IDisposable
+public sealed class ThumbnailCompositionPreview :
+    IDisposable
 {
     private const float CornerRadius = 8.0f;
+
     private readonly FrameworkElement host;
+
     private readonly WindowCapturePreview preview;
+
     private readonly SpriteVisual imageVisual;
+
     private readonly CompositionSurfaceBrush imageBrush;
+
     private readonly ContainerVisual rootVisual;
+
     private readonly SpriteVisual shadowVisual;
+
     private readonly CompositionColorBrush shadowSurfaceBrush;
+
     private readonly ShapeVisual shadowMaskVisual;
+
     private readonly CompositionSpriteShape shadowMaskShape;
+
     private readonly CompositionVisualSurface shadowMaskSurface;
+
     private readonly CompositionSurfaceBrush shadowMaskBrush;
+
     private readonly DropShadow shadow;
+
     private readonly CompositionRoundedRectangleGeometry shadowGeometry;
+
     private readonly CompositionRoundedRectangleGeometry roundedGeometry;
+
     private readonly CompositionGeometricClip roundedClip;
+
     private readonly ILogger logger;
+
     private bool isDisposed;
+
     private bool isVisible;
+
     private float width;
+
     private float height;
+
     private bool squareCorners;
 
     public bool HasCurrentFrame => !isDisposed && preview.HasCurrentFrame;
 
-    private ThumbnailCompositionPreview(
-        FrameworkElement host,
+    private ThumbnailCompositionPreview(FrameworkElement host,
         WindowCapturePreview preview,
         SpriteVisual imageVisual,
         CompositionSurfaceBrush imageBrush,
@@ -73,8 +94,10 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         preview.FrameAvailabilityChanged += HandleFrameAvailabilityChanged;
     }
 
-
-    public static ThumbnailCompositionPreview? Create(WindowCapturePreviewSurface previewSurface, nint windowHandle, FrameworkElement host, ILogger logger)
+    public static ThumbnailCompositionPreview? Create(WindowCapturePreviewSurface previewSurface,
+        nint windowHandle,
+        FrameworkElement host,
+        ILogger logger)
     {
         if (!previewSurface.IsAvailable)
         {
@@ -161,7 +184,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         }
     }
 
-
     public void SetSquareCorners(bool value)
     {
         if (isDisposed || squareCorners == value)
@@ -172,7 +194,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         squareCorners = value;
         ApplyPresentation();
     }
-
 
     public void Update(double width, double height, bool isVisible)
     {
@@ -195,7 +216,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         ApplyPresentation();
     }
 
-
     private void HandleSurfaceChanged()
     {
         if (isDisposed)
@@ -214,7 +234,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         }
     }
 
-
     private void HandleFrameAvailabilityChanged()
     {
         if (isDisposed)
@@ -224,7 +243,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
 
         imageVisual.IsVisible = isVisible && width > 0 && height > 0 && preview.HasCurrentFrame;
     }
-
 
     public void Dispose()
     {
@@ -265,7 +283,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     private void ApplyPresentation()
     {
         if (width <= 0.0f || height <= 0.0f)
@@ -288,7 +305,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         UpdateClip(width, height);
     }
 
-
     private void UpdateClip(float width, float height)
     {
         float radius = squareCorners ? 0 : CornerRadius;
@@ -297,7 +313,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         roundedGeometry.Size = new(width, height);
         roundedGeometry.CornerRadius = new(horizontalRadius, verticalRadius);
     }
-
 
     private static void TryDetach(FrameworkElement host, Visual? visual, ILogger logger)
     {
@@ -319,7 +334,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
         }
     }
 
-
     private static void TryRemove(Visual? visual, ILogger logger)
     {
         if (visual is null)
@@ -339,7 +353,6 @@ public sealed class ThumbnailCompositionPreview : IDisposable
             logger.LogWarning(exception, "Failed to remove the composition thumbnail visual");
         }
     }
-
 
     private static float NormalizeLength(double value)
     {

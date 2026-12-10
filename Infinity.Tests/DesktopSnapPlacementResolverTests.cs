@@ -19,7 +19,6 @@ public sealed class DesktopSnapPlacementResolverTests
         Assert.Equal(1120, left.CanvasY + left.Height);
     }
 
-
     [Fact]
     public void ResolveMapsPageAndSlotToCanvasCoordinates()
     {
@@ -30,7 +29,6 @@ public sealed class DesktopSnapPlacementResolverTests
         Assert.Equal(960, placement.Width);
         Assert.Equal(1080, placement.Height);
     }
-
 
     [Theory]
     [InlineData(-1, DesktopSnapLayoutKind.Halves, 0)]
@@ -47,8 +45,8 @@ public sealed class DesktopSnapPlacementResolverTests
         Assert.Equal(1040, placement.Height);
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

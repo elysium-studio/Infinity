@@ -4,8 +4,7 @@ using Windows.Win32.Graphics.Gdi;
 
 namespace Infinity.UI.WinUI;
 
-internal sealed class DesktopOverlayMonitorSpan(
-    RectInt32 bounds,
+internal sealed class DesktopOverlayMonitorSpan(RectInt32 bounds,
     IReadOnlySet<nint> monitorHandles)
 {
     public RectInt32 Bounds { get; } = bounds;

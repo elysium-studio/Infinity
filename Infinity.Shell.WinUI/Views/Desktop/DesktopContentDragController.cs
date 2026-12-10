@@ -12,22 +12,34 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopContentDragController
 {
     private readonly ContentDragProbe probe = new();
+
     private readonly DesktopContentDragNavigation navigation = new();
+
     private readonly DesktopScrollPreviewView preview;
+
     private readonly DesktopOverviewView overlay;
+
     private readonly IModifierKeyState modifiers;
+
     private readonly IWindowDragGuard dragGuard;
+
     private readonly ILogger<DesktopContentDragController> logger;
+
     private readonly DispatcherQueueTimer timer;
+
     private readonly DispatcherQueue dispatcher;
+
     private long startedAt;
+
     private volatile bool probing;
+
     private int probeStartQueued;
+
     private bool handingOff;
+
     private volatile bool isActive;
 
-    public DesktopContentDragController(
-        DesktopOverviewView overlay,
+    public DesktopContentDragController(DesktopOverviewView overlay,
         DesktopScrollPreviewView preview,
         IModifierKeyState modifiers,
         IPointerInputSource pointer,

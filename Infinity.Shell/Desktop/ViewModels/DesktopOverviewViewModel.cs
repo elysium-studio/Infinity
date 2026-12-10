@@ -6,23 +6,31 @@ using NavigationCompletedEventArgs = Infinity.Application.Abstractions.Navigatio
 
 namespace Infinity.Shell;
 
-public sealed partial class DesktopOverviewViewModel : ObservableViewModel, IRecipient<NavigationCompletedEventArgs>, IRecipient<WindowActivationRequestedEventArgs>
+public sealed partial class DesktopOverviewViewModel :
+    ObservableViewModel,
+    IRecipient<NavigationCompletedEventArgs>,
+    IRecipient<WindowActivationRequestedEventArgs>
 {
     private readonly DesktopOverviewSessionController sessionController;
+
     private bool isApplyingSessionState;
+
     [ObservableProperty]
     private bool isOpen;
+
     [ObservableProperty]
     private bool staysOpen;
+
     [ObservableProperty]
     private bool isDesktopPreviewActive;
+
     [ObservableProperty]
     private bool isDesktopPreviewCompletionRequested;
+
     [ObservableProperty]
     private bool isDesktopPreviewReadyToClose;
 
-    public DesktopOverviewViewModel(
-        IServiceProvider provider,
+    public DesktopOverviewViewModel(IServiceProvider provider,
         IServiceFactory factory,
         IMessenger messenger,
         IDisposer disposer,
@@ -34,7 +42,6 @@ public sealed partial class DesktopOverviewViewModel : ObservableViewModel, IRec
         Activate();
     }
 
-
     partial void OnIsOpenChanged(bool value)
     {
         if (!isApplyingSessionState)
@@ -42,7 +49,6 @@ public sealed partial class DesktopOverviewViewModel : ObservableViewModel, IRec
             sessionController.SetOpen(value);
         }
     }
-
 
     partial void OnStaysOpenChanged(bool value)
     {
@@ -52,13 +58,11 @@ public sealed partial class DesktopOverviewViewModel : ObservableViewModel, IRec
         }
     }
 
-
     protected override void RegisterMessages()
     {
         Messenger.Register<NavigationCompletedEventArgs>(this);
         Messenger.Register<WindowActivationRequestedEventArgs>(this);
     }
-
 
     public void CompleteDesktopPreview() => sessionController.CompletePreview();
 

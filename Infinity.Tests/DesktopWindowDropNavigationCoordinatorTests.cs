@@ -19,7 +19,6 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
         Assert.Equal(1, pager.NavigatedPage);
     }
 
-
     [Fact]
     public void DoesNotNavigateWhenTheDroppedPageIsAlreadyCentered()
     {
@@ -35,7 +34,6 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
         Assert.Null(pager.NavigatedPage);
     }
 
-
     [Fact]
     public void MissingWindowDoesNotNavigate()
     {
@@ -46,8 +44,8 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
         Assert.Null(pager.NavigatedPage);
     }
 
-
-    private sealed class TestPager : IPager
+    private sealed class TestPager :
+        IPager
     {
         public event Action<int>? PageChanged;
 
@@ -61,7 +59,6 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
 
         public int? NavigatedPage { get; private set; }
 
-
         public bool IsPageCentered(int page) => page == CenteredPage;
 
         public void NavigateToPage(int page)
@@ -70,24 +67,21 @@ public sealed class DesktopWindowDropNavigationCoordinatorTests
             PageChanged?.Invoke(page);
         }
 
-
         public void SetMaxPages(int? maxPages)
         {
         }
 
-
         public void Start()
         {
         }
-
 
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

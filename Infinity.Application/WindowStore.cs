@@ -3,11 +3,15 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowStore : IWindowStore
+public sealed class WindowStore :
+    IWindowStore
 {
     private readonly Lock syncRoot = new();
+
     private readonly Dictionary<IntPtr, TrackedWindow> lookup = [];
+
     private readonly List<TrackedWindow> ordered = [];
+
     private TrackedWindow[]? cachedAll;
 
     public event EventHandler<TrackedWindow>? WindowAdded;
@@ -27,7 +31,6 @@ public sealed class WindowStore : IWindowStore
         }
     }
 
-
     public bool TryGet(IntPtr windowHandle, out TrackedWindow window)
     {
         lock (syncRoot)
@@ -35,7 +38,6 @@ public sealed class WindowStore : IWindowStore
             return lookup.TryGetValue(windowHandle, out window!);
         }
     }
-
 
     public void Add(TrackedWindow window)
     {
@@ -74,7 +76,6 @@ public sealed class WindowStore : IWindowStore
         }
     }
 
-
     public void Remove(IntPtr windowHandle)
     {
         TrackedWindow? window;
@@ -92,7 +93,6 @@ public sealed class WindowStore : IWindowStore
         WindowRemoved?.Invoke(this, windowHandle);
     }
 
-
     public void NotifyChanged(IntPtr windowHandle)
     {
         TrackedWindow? window;
@@ -107,7 +107,6 @@ public sealed class WindowStore : IWindowStore
         WindowChanged?.Invoke(this, window);
     }
 
-
     public WindowStoreEnumerator GetEnumerator()
     {
         lock (syncRoot)
@@ -115,7 +114,6 @@ public sealed class WindowStore : IWindowStore
             return new(cachedAll ??= [..ordered]);
         }
     }
-
 
     IEnumerator<TrackedWindow> IEnumerable<TrackedWindow>.GetEnumerator() => GetEnumerator();
 

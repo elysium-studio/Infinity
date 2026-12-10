@@ -4,13 +4,13 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class ScrollModifierKeyRecorder(
-    IHotKeysBuilder builder,
+public sealed class ScrollModifierKeyRecorder(IHotKeysBuilder builder,
     HotKeysBuilderOptions builderOptions,
     IKeyLabelProvider labelProvider,
     ITextLocalizer localizer)
 {
     private static readonly ScrollModifierKeyRecordingState IdleState = new(false, false, false, string.Empty, []);
+
     private bool isActive;
 
     public event Action<ScrollModifierKeyRecordingState>? StateChanged;
@@ -31,7 +31,6 @@ public sealed class ScrollModifierKeyRecorder(
         Show(combinations);
     }
 
-
     public void Deactivate()
     {
         if (isActive)
@@ -45,7 +44,6 @@ public sealed class ScrollModifierKeyRecorder(
         Publish(IdleState);
     }
 
-
     public void Start()
     {
         Publish(new ScrollModifierKeyRecordingState(true, false, true, localizer.GetText("ScrollShortcutStartWithModifier"), []));
@@ -55,13 +53,11 @@ public sealed class ScrollModifierKeyRecorder(
         }
     }
 
-
     public void Cancel()
     {
         builder.Stop();
         Publish(IdleState);
     }
-
 
     public bool TrySave(out List<List<int>> combinations)
     {
@@ -78,7 +74,6 @@ public sealed class ScrollModifierKeyRecorder(
         Show(combinations);
         return true;
     }
-
 
     public void Show(List<List<int>>? combinations)
     {
@@ -105,7 +100,6 @@ public sealed class ScrollModifierKeyRecorder(
 
         Publish(IdleState with { Labels = labels });
     }
-
 
     private void HandleBuilderChanged(object? sender, HotKeysBuilderSnapshot snapshot)
     {
@@ -139,7 +133,6 @@ public sealed class ScrollModifierKeyRecorder(
         Publish(new ScrollModifierKeyRecordingState(true, canSave, isValidationOpen, validationMessage, labels));
     }
 
-
     private void HandleBuilderUnavailable(object? sender, EventArgs args)
     {
         if (State.IsRecording)
@@ -148,13 +141,11 @@ public sealed class ScrollModifierKeyRecorder(
         }
     }
 
-
     private ScrollModifierKeyLabel BuildLabel(HotKey key)
     {
         string text = labelProvider.Shorten(key.Text);
         return new(text, key.Text);
     }
-
 
     private ScrollModifierKeyLabel BuildLabel(int keyCode)
     {
@@ -162,7 +153,6 @@ public sealed class ScrollModifierKeyRecorder(
         string text = labelProvider.Shorten(fullText);
         return new(text, fullText);
     }
-
 
     private void Publish(ScrollModifierKeyRecordingState state)
     {

@@ -3,8 +3,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopWindowDropNavigationCoordinator(
-    IWindowStore windowStore,
+public sealed class DesktopWindowDropNavigationCoordinator(IWindowStore windowStore,
     IWorkspace workspace,
     IPager pager)
 {

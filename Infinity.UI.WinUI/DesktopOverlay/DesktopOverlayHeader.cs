@@ -20,21 +20,34 @@ using WindowExtensions = Infinity.UI.WinUI.DesktopOverlayWindowStyle;
 
 namespace Infinity.UI.WinUI;
 
-internal class DesktopOverlayHeader
+internal sealed class DesktopOverlayHeader
 {
     private const SET_WINDOW_POS_FLAGS SwpHideWindow = SET_WINDOW_POS_FLAGS.SWP_HIDEWINDOW;
+
     private const SET_WINDOW_POS_FLAGS SwpNoActivate = SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoMove = SET_WINDOW_POS_FLAGS.SWP_NOMOVE;
+
     private const SET_WINDOW_POS_FLAGS SwpNoSize = SET_WINDOW_POS_FLAGS.SWP_NOSIZE;
+
     private const SET_WINDOW_POS_FLAGS SwpShowWindow = SET_WINDOW_POS_FLAGS.SWP_SHOWWINDOW;
+
     private static readonly HWND HwndTopmost = new(new nint(-1));
+
     private readonly Dictionary<nint, DispatcherQueueTimer> activeTimers = [];
+
     private readonly ContentPresenter contentPresenter;
+
     private readonly HWND handle;
+
     private readonly Window window;
+
     private bool isVisible;
+
     private bool disposed;
+
     private DesktopOverlayHeaderPlacement placement = DesktopOverlayHeaderPlacement.Top;
+
     private HMONITOR currentMonitor;
 
     public DesktopOverlayHeader()
@@ -67,7 +80,6 @@ internal class DesktopOverlayHeader
         PInvoke.SetWindowPos(handle, HwndTopmost, -32000, -32000, 1, 1, SwpNoActivate | SwpHideWindow);
     }
 
-
     public void Close()
     {
         if (disposed)
@@ -80,7 +92,6 @@ internal class DesktopOverlayHeader
         DesktopOverlayHost.UnregisterExcludedHandle(handle);
         window.Close();
     }
-
 
     public void Hide()
     {
@@ -96,7 +107,6 @@ internal class DesktopOverlayHeader
             });
         });
     }
-
 
     public void SetContent(object? content) => window.DispatcherQueue.TryEnqueue(() =>
     {
@@ -119,7 +129,6 @@ internal class DesktopOverlayHeader
         });
     }
 
-
     public void Show(MonitorHandle monitor)
     {
         currentMonitor = new(monitor.Value);
@@ -134,7 +143,6 @@ internal class DesktopOverlayHeader
             window.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, AllowActivation);
         });
     }
-
 
     public void PromoteTopMost()
     {
@@ -151,7 +159,6 @@ internal class DesktopOverlayHeader
             }
         });
     }
-
 
     private static float EaseInOut(float progress) => progress < 0.5f ? 2f * progress * progress : 1f - MathF.Pow(-2f * progress + 2f, 2f) / 2f;
 
@@ -176,7 +183,6 @@ internal class DesktopOverlayHeader
         return result;
     }
 
-
     private static RectInt32 GetMonitorWorkArea(HMONITOR monitor)
     {
         if ((nint)monitor == 0)
@@ -196,8 +202,12 @@ internal class DesktopOverlayHeader
         return new(info.rcWork.left, info.rcWork.top, info.rcWork.right - info.rcWork.left, info.rcWork.bottom - info.rcWork.top);
     }
 
-
-    private void Animate(DispatcherQueue dispatcherQueue, HWND windowHandle, float from, float to, int durationMs, Action? completed)
+    private void Animate(DispatcherQueue dispatcherQueue,
+        HWND windowHandle,
+        float from,
+        float to,
+        int durationMs,
+        Action? completed)
     {
         int totalSteps = Math.Max(1, durationMs / 16);
         int step = 0;
@@ -222,7 +232,6 @@ internal class DesktopOverlayHeader
         timer.Start();
     }
 
-
     private void AllowActivation()
     {
         WindowStyle exStyle = (WindowStyle)PInvoke.GetWindowLong(handle, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE);
@@ -233,7 +242,6 @@ internal class DesktopOverlayHeader
 
         PInvoke.SetWindowLong(handle, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, (int)(exStyle & ~WindowStyle.NoActivate));
     }
-
 
     private void RepositionToWorkArea()
     {
@@ -253,7 +261,6 @@ internal class DesktopOverlayHeader
         PInvoke.SetWindowPos(handle, HwndTopmost, x, y, windowWidth, windowHeight, SwpNoActivate);
         WindowExtensions.SetBorderless(handle, true);
     }
-
 
     private void StopAnimation(HWND windowHandle)
     {

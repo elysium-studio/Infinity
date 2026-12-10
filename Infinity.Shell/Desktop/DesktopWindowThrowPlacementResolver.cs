@@ -3,8 +3,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopWindowThrowPlacementResolver(
-    IWindowStore windows,
+public sealed class DesktopWindowThrowPlacementResolver(IWindowStore windows,
     IWorkspace workspace,
     DesktopSnapLayoutCatalog catalog,
     DesktopSnapPlacementResolver placements,
@@ -13,7 +12,12 @@ public sealed class DesktopWindowThrowPlacementResolver(
 {
     public DesktopSnapPlacement? GetOrigin(nint handle) => windows.TryGet(handle, out TrackedWindow? window) ? frames.GetVisiblePlacement(window) : null;
 
-    public bool TryResolve(nint handle, int sourcePage, DesktopSnapPlacement origin, int targetPage, DesktopSnapLayoutKind layout, out DesktopSnapPlacement placement)
+    public bool TryResolve(nint handle,
+        int sourcePage,
+        DesktopSnapPlacement origin,
+        int targetPage,
+        DesktopSnapLayoutKind layout,
+        out DesktopSnapPlacement placement)
     {
         placement = default;
         if (sourcePage < 0 || targetPage < 0 || workspace.Width <= 0 || workspace.Height <= 0)

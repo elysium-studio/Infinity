@@ -8,27 +8,44 @@ namespace Infinity.Shell;
 public sealed class DesktopOverviewSessionController
 {
     private readonly IDispatcher dispatcher;
+
     private readonly IModifierKeyState modifierKeyState;
+
     private readonly IPager pager;
+
     private readonly IScroller scroller;
+
     private readonly IScrollPresentationSession scrollPresentationSession;
+
     private readonly IWindowPreviewSurface windowPreviewSurface;
+
     private readonly IWindowNavigationCoordinator windowNavigationCoordinator;
+
     private readonly IInfinityGlanceBridge glanceBridge;
+
     private readonly IDesktopOverviewSettingsNavigator settingsNavigator;
+
     private bool isDesktopPreviewExitAnimationCompleted;
+
     private bool isPageSelectionNavigationPending;
+
     private bool isWindowSelectionNavigationPending;
+
     private bool isSelectionNavigationStarting;
+
     private bool navigateToSettingsAfterClose;
+
     private bool isOpen;
+
     private bool staysOpen;
+
     private bool isPreviewActive;
+
     private bool isCompletionRequested;
+
     private bool isReadyToClose;
 
-    public DesktopOverviewSessionController(
-        IDispatcher dispatcher,
+    public DesktopOverviewSessionController(IDispatcher dispatcher,
         IPointerInputSource pointer,
         IModifierKeyState modifierKeyState,
         IPageGestureSource gestureSource,
@@ -57,7 +74,6 @@ public sealed class DesktopOverviewSessionController
         gestureSource.SessionEnded += HandleGestureSessionEnded;
     }
 
-
     public event Action<DesktopOverviewSessionState>? StateChanged;
 
     public DesktopOverviewSessionState State => new(isOpen, staysOpen, isPreviewActive, isCompletionRequested, isReadyToClose);
@@ -84,7 +100,6 @@ public sealed class DesktopOverviewSessionController
         PublishState();
     }
 
-
     public void SetStaysOpen(bool value)
     {
         if (staysOpen == value)
@@ -95,7 +110,6 @@ public sealed class DesktopOverviewSessionController
         staysOpen = value;
         PublishState();
     }
-
 
     public void CompletePreview()
     {
@@ -115,7 +129,6 @@ public sealed class DesktopOverviewSessionController
             _ = settingsNavigator.NavigateAsync();
         }
     }
-
 
     public void DismissPreview()
     {
@@ -175,7 +188,6 @@ public sealed class DesktopOverviewSessionController
         }
     }
 
-
     public void SelectPage(int page)
     {
         if (!isPreviewActive || isCompletionRequested)
@@ -207,7 +219,6 @@ public sealed class DesktopOverviewSessionController
         }
     }
 
-
     public void NavigateToSettings()
     {
         if (!isPreviewActive || isCompletionRequested)
@@ -218,7 +229,6 @@ public sealed class DesktopOverviewSessionController
         navigateToSettingsAfterClose = true;
         DismissPreview();
     }
-
 
     public void NotifyNavigationCompleted() => dispatcher.Dispatch(() =>
     {
@@ -253,7 +263,6 @@ public sealed class DesktopOverviewSessionController
         PublishState();
     }
 
-
     private void HandleGestureSessionStarted() => dispatcher.Dispatch(OpenPendingSurface);
 
     private void HandleGestureSessionEnded() => dispatcher.Dispatch(ClosePendingSurface);
@@ -279,7 +288,6 @@ public sealed class DesktopOverviewSessionController
         });
     }
 
-
     private void HandleMiddleButtonClicked()
     {
         if (modifierKeyState.IsActive)
@@ -288,7 +296,6 @@ public sealed class DesktopOverviewSessionController
         }
     }
 
-
     private void HandleScrollerScrollStarted(object? sender, EventArgs args)
     {
         if (!isSelectionNavigationStarting)
@@ -296,7 +303,6 @@ public sealed class DesktopOverviewSessionController
             BeginPreview();
         }
     }
-
 
     private void HandleScrollerScrollStopped(object? sender, EventArgs args) => dispatcher.Dispatch(() =>
     {
@@ -341,7 +347,6 @@ public sealed class DesktopOverviewSessionController
         });
     }
 
-
     private void ResumePreview()
     {
         if (!isPreviewActive || !isCompletionRequested)
@@ -360,14 +365,12 @@ public sealed class DesktopOverviewSessionController
         PublishState();
     }
 
-
     private void OpenPendingSurface()
     {
         staysOpen = true;
         isOpen = true;
         PublishState();
     }
-
 
     private void ClosePendingSurface()
     {
@@ -381,7 +384,6 @@ public sealed class DesktopOverviewSessionController
         PublishState();
     }
 
-
     private void TryMarkReadyToClose()
     {
         if (isCompletionRequested && isDesktopPreviewExitAnimationCompleted && !isPageSelectionNavigationPending && !isWindowSelectionNavigationPending)
@@ -390,7 +392,6 @@ public sealed class DesktopOverviewSessionController
         }
     }
 
-
     private void ResetPendingNavigation()
     {
         isDesktopPreviewExitAnimationCompleted = false;
@@ -398,7 +399,6 @@ public sealed class DesktopOverviewSessionController
         isWindowSelectionNavigationPending = false;
         isSelectionNavigationStarting = false;
     }
-
 
     private void PublishState()
     {

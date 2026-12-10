@@ -12,9 +12,11 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class UpdateModule : IModule
+public sealed class UpdateModule :
+    IModule
 {
     private const string RestartForUpdateArgument = "update=restart";
+
     private const string DismissUpdateArgument = "update=dismiss";
 
     public void Register(IServiceCollection services)
@@ -70,8 +72,9 @@ public sealed class UpdateModule : IModule
         });
     }
 
-
-    private static async Task ApplyUpdateAndExitAsync(IServiceProvider provider, IUpdateController controller, ILogger logger)
+    private static async Task ApplyUpdateAndExitAsync(IServiceProvider provider,
+        IUpdateController controller,
+        ILogger logger)
     {
         try
         {

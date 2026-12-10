@@ -7,14 +7,14 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell;
 
-public sealed class TourViewModel(
-    IServiceProvider provider,
+public sealed class TourViewModel(IServiceProvider provider,
     IServiceFactory factory,
     IMessenger messenger,
     IDisposer disposer,
     IWritableOptions<Settings> writer,
     ILogger<TourViewModel> logger,
-    IEnumerable<ITourViewModel> items) : ObservableCollectionViewModel<ITourViewModel>(provider, factory, messenger, disposer, items)
+    IEnumerable<ITourViewModel> items) :
+    ObservableCollectionViewModel<ITourViewModel>(provider, factory, messenger, disposer, items)
 {
     private bool isFinishing;
 
@@ -36,7 +36,6 @@ public sealed class TourViewModel(
         }
     }
 
-
     public bool CanGoBack
     {
         get
@@ -50,7 +49,6 @@ public sealed class TourViewModel(
             return index > 0 && SelectedItem.CanGoBack;
         }
     }
-
 
     public bool CanGoNext
     {
@@ -66,7 +64,6 @@ public sealed class TourViewModel(
         }
     }
 
-
     public bool IsLastStep => SelectedItem is not null && IndexOf(SelectedItem) == Count - 1;
 
     public void GoNext()
@@ -78,7 +75,6 @@ public sealed class TourViewModel(
         }
     }
 
-
     public void GoBack()
     {
         if (CanGoBack)
@@ -87,7 +83,6 @@ public sealed class TourViewModel(
             SelectedItem = this[index - 1];
         }
     }
-
 
     public async void Finish()
     {
@@ -110,7 +105,6 @@ public sealed class TourViewModel(
             Finished?.Invoke(this, EventArgs.Empty);
         }
     }
-
 
     public void Cancel() => Cancelled?.Invoke(this, EventArgs.Empty);
 

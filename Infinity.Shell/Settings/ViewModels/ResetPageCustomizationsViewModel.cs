@@ -6,25 +6,31 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed partial class ResetPageCustomizationsViewModel(
-    IServiceProvider provider,
+public sealed partial class ResetPageCustomizationsViewModel(IServiceProvider provider,
     IServiceFactory factory,
     IMessenger messenger,
     IDisposer disposer,
     IDispatcher dispatcher,
     Settings settings,
     IWritableOptions<Settings> writer,
-    ITextLocalizer localizer) : ObservableViewModel(provider, factory, messenger, disposer), IAdvancedViewModel, IRecipient<OptionsChangedEventArgs<Settings>>
+    ITextLocalizer localizer) :
+    ObservableViewModel(provider, factory, messenger, disposer),
+    IAdvancedViewModel,
+    IRecipient<OptionsChangedEventArgs<Settings>>
 {
     private readonly IDispatcher dispatcher = dispatcher;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanReset))]
     private bool hasCustomizations;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanReset))]
     private bool isResetting;
+
     [ObservableProperty]
     private bool isErrorOpen;
+
     [ObservableProperty]
     private string errorMessage = string.Empty;
 
@@ -71,7 +77,6 @@ public sealed partial class ResetPageCustomizationsViewModel(
             IsResetting = false;
         }
     }
-
 
     private void Apply(Settings options) => HasCustomizations = options.PageLayouts is { Count: > 0 } || options.PageTitles is { Count: > 0 };
 }

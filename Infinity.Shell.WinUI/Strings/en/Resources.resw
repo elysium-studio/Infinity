@@ -151,7 +151,7 @@
     <value>Edit</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Press shortcut keys...</value>
+    <value>Press shortcut keys</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Press {0} keys to save this shortcut.</value>
@@ -301,7 +301,7 @@
     <value>Unlimited</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Find a desktop window...</value>
+    <value>Find a desktop window</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Windows</value>

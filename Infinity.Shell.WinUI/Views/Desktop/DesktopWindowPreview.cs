@@ -12,91 +12,170 @@ using Windows.System;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopWindowPreview : IDisposable
+internal sealed class DesktopWindowPreview :
+    IDisposable
 {
     private const float ShadowDepth = 40;
+
     private const double DragThreshold = 4;
+
     private const int DraggedZIndex = 1_000_000;
+
     private const int DraggedPageZIndex = 999_000;
+
     private readonly ThumbnailCompositionPreview? preview;
+
     private readonly Grid liveContent;
+
     private readonly Func<DesktopWindowResizePreview> createResizePreview;
+
     private DesktopWindowResizePreview? resizePreview;
+
     private readonly DesktopThumbnailCaptureVisibility captureVisibility;
+
     private readonly DesktopWindowPlacementAnimator placementAnimator;
+
     private DesktopWindowPlacementAnimator.Bounds? placementAnimationSource;
+
     private bool placementInProgress;
+
     private bool boundaryResizePreview;
+
     private DesktopWindowDragAnchorVisual? dragVisual;
+
     private bool isLiveDragging;
+
     private readonly DesktopWindowDragFrames dragFrames;
+
     private readonly IPager pager;
+
     private readonly DesktopWindowThrowGesture throwGesture = new();
+
     private readonly long throwClockOrigin = Stopwatch.GetTimestamp();
+
     private int? throwOriginPage;
+
     private DesktopSnapPlacement? throwOriginPlacement;
+
     private readonly DesktopWindowThrowPlacementResolver throwPlacementResolver;
+
     private readonly PageLayoutStore pageLayouts;
+
     private Vector2 dragGrabOffset;
+
     private int sourceWindowWidth;
+
     private int sourceWindowHeight;
+
     private readonly Border backgroundHost;
+
     private readonly Border[] presentationElements;
+
     private readonly Border focusHost;
+
     private readonly Grid focusVisual;
+
     private readonly Grid selectionVisual;
+
     private readonly ITrackedWindowDragController dragController;
+
     private readonly DesktopOverviewDragScroller overviewDragScroller;
+
     private readonly DesktopWindowDragPositionResolver dragPositionResolver;
+
     private readonly DesktopDragBoundaryCalculator dragBoundaryCalculator;
+
     private readonly DesktopDragCursorConfinement cursorConfinement;
+
     private readonly DesktopWindowPlacementCoordinator windowPlacementCoordinator;
+
     private readonly nint windowHandle;
+
     private readonly double layoutScale;
+
     private readonly float shadowDepth;
+
     private readonly CornerRadius floatingCornerRadius;
+
     private bool? isSlotted;
+
     private uint? dragPointerId;
+
     private Point dragStartPoint;
+
     private Point dragLastPoint;
+
     private UIElement? dragCoordinateRoot;
+
     private double dragHorizontalDelta;
+
     private double dragVerticalDelta;
+
     private double x;
+
     private double y;
+
     private double width;
+
     private double height;
+
     private DesktopWindowSnapTarget? snapTarget;
+
     private int? dropPage;
+
     private bool interactionEnabled;
+
     private bool isControlClick;
+
     private bool isFilterMatch = true;
+
     private bool isDragging;
+
     private bool isGroupDragLeader;
+
     private bool isGroupStacked;
+
     private bool isKeyboardFocused;
+
     private bool isPagePromoted;
+
     private bool isPromoted;
+
     private bool isSelected;
+
     private bool suppressNextTap;
+
     private bool disposed;
+
     private string? searchSnippet;
+
     private readonly DesktopWindowPeekGesture peekGesture = new();
+
     private bool isPeeking;
+
     private DesktopWindowSearchImage? searchImage;
+
     private int zIndex;
+
     private int groupStackIndex;
+
     private double groupTargetX;
+
     private double groupTargetY;
+
     private double heldGroupLeaderX;
+
     private double heldGroupLeaderY;
+
     private Vector3? appliedTranslation;
+
     private int? appliedZIndex;
+
     private TimeSpan? translationTransitionDuration;
+
     private TimeSpan? scaleTransitionDuration;
 
-    public DesktopWindowPreview(
-        nint windowHandle,
+    public DesktopWindowPreview(nint windowHandle,
         Border host,
         Border backgroundHost,
         Border focusHost,
@@ -152,8 +231,8 @@ internal sealed class DesktopWindowPreview : IDisposable
         Host.ContextFlyout = contextMenuBuilder.Create(windowHandle);
     }
 
-
     public event Action<nint>? Invoked;
+
     public event Action<nint>? PeekRequested;
 
     public event Action<nint>? SelectionToggled;
@@ -380,7 +459,10 @@ internal sealed class DesktopWindowPreview : IDisposable
         return windowPlacementCoordinator.TryPlaceInSlot(windowHandle, throwOriginPlacement.Value);
     }
 
-    public bool TryPlaceLiveDragOnPage(int page, double localPointerX, double localPointerY, DesktopWindowDragAnchor anchor)
+    public bool TryPlaceLiveDragOnPage(int page,
+        double localPointerX,
+        double localPointerY,
+        DesktopWindowDragAnchor anchor)
     {
         (double grabX, double grabY) = anchor.GetOffset(SourceWidth, SourceHeight);
         if (!dragPositionResolver.TryResolveOnPage(windowHandle, page, localPointerX - grabX - SourceOffsetX, localPointerY - grabY - SourceOffsetY, out DesktopWindowDragPosition position))
@@ -461,7 +543,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         backgroundHost.CornerRadius = radius;
     }
 
-
     public void RefreshSourceGeometry(TrackedWindow trackedWindow, IWindowGeometryReader geometryReader)
     {
         if (CanDeferLiveDragRefresh(trackedWindow))
@@ -495,13 +576,11 @@ internal sealed class DesktopWindowPreview : IDisposable
         }
     }
 
-
     public void SetZIndex(int value)
     {
         zIndex = value;
         ApplyZIndex();
     }
-
 
     public void SetPagePromoted(bool value)
     {
@@ -513,7 +592,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         isPagePromoted = value;
         ApplyZIndex();
     }
-
 
     public void SetInteractionEnabled(bool value)
     {
@@ -527,7 +605,6 @@ internal sealed class DesktopWindowPreview : IDisposable
 
         ApplyInteractionState();
     }
-
 
     public void SetFilterMatch(bool value)
     {
@@ -546,20 +623,17 @@ internal sealed class DesktopWindowPreview : IDisposable
         ApplyInteractionState();
     }
 
-
     public void SetKeyboardFocused(bool value)
     {
         isKeyboardFocused = value;
         ApplyIndicatorVisibility();
     }
 
-
     public void SetSelected(bool value)
     {
         isSelected = value;
         ApplyIndicatorVisibility();
     }
-
 
     public void SetGroupDragLeader(bool value)
     {
@@ -574,8 +648,11 @@ internal sealed class DesktopWindowPreview : IDisposable
         ApplyIndicatorVisibility();
     }
 
-
-    public void SetGroupStackTarget(double targetX, double targetY, float scale, int stackIndex, TimeSpan? transitionDuration)
+    public void SetGroupStackTarget(double targetX,
+        double targetY,
+        float scale,
+        int stackIndex,
+        TimeSpan? transitionDuration)
     {
         isGroupStacked = true;
         groupTargetX = targetX;
@@ -591,7 +668,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         ApplyIndicatorVisibility();
         ApplyInteractionState();
     }
-
 
     public void ClearGroupDragVisual(TimeSpan? transitionDuration)
     {
@@ -615,7 +691,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         StartPendingPlacementAnimation();
     }
 
-
     public void BeginPlacementAnimation()
     {
         Vector3 translation = appliedTranslation ?? Host.Translation;
@@ -636,7 +711,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         captureVisibility.HoldForTransition(DesktopWindowPlacementAnimator.Duration);
     }
 
-
     public void EndPlacementAnimation() => placementInProgress = false;
 
     private void StartPendingPlacementAnimation()
@@ -654,7 +728,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         placementAnimator.Start(source, new(VisualX, VisualY, width, height), shadowDepth);
     }
 
-
     private void CancelPlacementAnimation()
     {
         bool wasPending = placementAnimationSource.HasValue;
@@ -667,7 +740,6 @@ internal sealed class DesktopWindowPreview : IDisposable
             ApplyTranslation();
         }
     }
-
 
     public void Update(double x, double y, double width, double height, TimeSpan? transitionDuration = null)
     {
@@ -704,7 +776,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         StartPendingPlacementAnimation();
     }
 
-
     public void SetSnapTarget(DesktopWindowSnapTarget? target) => snapTarget = target;
 
     public void SetDropPage(int? page) => dropPage = page;
@@ -736,7 +807,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     private static float ToFloat(double value) => (float)Math.Clamp(value, -float.MaxValue, float.MaxValue);
 
     private void HandleTapped(object sender, TappedRoutedEventArgs args)
@@ -758,7 +828,6 @@ internal sealed class DesktopWindowPreview : IDisposable
 
         Invoked?.Invoke(windowHandle);
     }
-
 
     private void HandlePointerPressed(object sender, PointerRoutedEventArgs args)
     {
@@ -799,7 +868,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         SetPromoted(true);
         args.Handled = true;
     }
-
 
     private void HandlePointerMoved(object sender, PointerRoutedEventArgs args)
     {
@@ -906,7 +974,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         UpdateDragVisual(currentPoint, dragGrabOffset);
     }
 
-
     private void HandlePointerReleased(object sender, PointerRoutedEventArgs args)
     {
         if (peekGesture.IsActive(args.Pointer.PointerId))
@@ -944,7 +1011,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         args.Handled = wasDragging;
     }
 
-
     private void HandlePointerCanceled(object sender, PointerRoutedEventArgs args)
     {
         if (peekGesture.IsActive(args.Pointer.PointerId))
@@ -966,7 +1032,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         args.Handled = true;
     }
 
-
     private void HandlePointerCaptureLost(object sender, PointerRoutedEventArgs args)
     {
         if (peekGesture.IsActive(args.Pointer.PointerId))
@@ -980,7 +1045,6 @@ internal sealed class DesktopWindowPreview : IDisposable
             CompleteDrag();
         }
     }
-
 
     private void CompleteDrag(int throwDirection = 0)
     {
@@ -1067,7 +1131,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         ApplyTranslation();
     }
 
-
     private void ReconcilePointerBoundary()
     {
         double viewportWidth = Host.XamlRoot?.Size.Width ?? 0;
@@ -1077,7 +1140,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         dragVerticalDelta += (pointerY - dragLastPoint.Y) / layoutScale;
         dragLastPoint = new(pointerX, pointerY);
     }
-
 
     private void ApplyTranslation(bool updateCapture = true)
     {
@@ -1108,7 +1170,6 @@ internal sealed class DesktopWindowPreview : IDisposable
 
     }
 
-
     private void RefreshCaptureVisibility() => captureVisibility.Update(appliedTranslation?.X ?? 0, appliedTranslation?.Y ?? 0, width, height, isFilterMatch, IsDragging || isPeeking);
 
     private void ApplySize(double targetWidth, double targetHeight)
@@ -1125,7 +1186,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         RefreshCaptureVisibility();
     }
 
-
     private void SetPromoted(bool value)
     {
         if (isPromoted == value)
@@ -1136,7 +1196,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         isPromoted = value;
         ApplyZIndex();
     }
-
 
     private void ApplyZIndex()
     {
@@ -1152,7 +1211,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         Canvas.SetZIndex(focusHost, valueToApply);
     }
 
-
     private void ApplyInteractionState() => Host.IsHitTestVisible = interactionEnabled && isFilterMatch && !isGroupStacked && !isPeeking;
 
     private void ApplyIndicatorVisibility()
@@ -1161,7 +1219,6 @@ internal sealed class DesktopWindowPreview : IDisposable
         focusVisual.Visibility = isKeyboardFocused && !isSelected && !isDragging && !groupDragging ? Visibility.Visible : Visibility.Collapsed;
         selectionVisual.Visibility = isSelected && !isDragging && !groupDragging ? Visibility.Visible : Visibility.Collapsed;
     }
-
 
     private void SetGroupTransitions(TimeSpan? duration)
     {
@@ -1192,7 +1249,6 @@ internal sealed class DesktopWindowPreview : IDisposable
 
         : null;
     }
-
 
     private void SetTranslationTransition(TimeSpan? duration)
     {

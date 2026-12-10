@@ -2,8 +2,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopPageArrangementCoordinator(
-    IWindowStore windowStore,
+public sealed class DesktopPageArrangementCoordinator(IWindowStore windowStore,
     DesktopSnapLayoutCatalog layoutCatalog,
     DesktopSnapPlacementResolver placementResolver,
     DesktopSnapSlotOccupancyResolver occupancyResolver,

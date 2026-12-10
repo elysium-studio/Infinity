@@ -5,7 +5,8 @@ using Windows.Win32.Graphics.Dwm;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowGeometryReader : IWindowGeometryReader
+public sealed class WindowGeometryReader :
+    IWindowGeometryReader
 {
     private const DWMWINDOWATTRIBUTE ExtendedFrameBounds = DWMWINDOWATTRIBUTE.DWMWA_EXTENDED_FRAME_BOUNDS;
 
@@ -20,7 +21,6 @@ public sealed class WindowGeometryReader : IWindowGeometryReader
         return success && width >= 10 && height >= 10;
     }
 
-
     public unsafe bool TryReadVisibleGeometry(nint windowHandle, out int x, out int y, out int width, out int height)
     {
         RECT rect = default;
@@ -28,7 +28,6 @@ public sealed class WindowGeometryReader : IWindowGeometryReader
         SetGeometry(rect, out x, out y, out width, out height);
         return result.Succeeded && width >= 10 && height >= 10;
     }
-
 
     private static void SetGeometry(RECT rect, out int x, out int y, out int width, out int height)
     {

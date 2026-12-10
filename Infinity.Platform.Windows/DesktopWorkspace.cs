@@ -8,13 +8,15 @@ using Windows.Win32.Graphics.Gdi;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class DesktopWorkspace : IWorkspace, IDisposable
+public sealed class DesktopWorkspace :
+    IWorkspace,
+    IDisposable
 {
     private readonly ILogger<DesktopWorkspace> logger;
+
     private bool disposed;
 
-    public DesktopWorkspace(
-        ILogger<DesktopWorkspace> logger)
+    public DesktopWorkspace(ILogger<DesktopWorkspace> logger)
     {
         this.logger = logger;
         SystemEvents.DisplaySettingsChanged += HandleWorkspaceLayoutChanged;
@@ -22,7 +24,6 @@ public sealed class DesktopWorkspace : IWorkspace, IDisposable
         WorkspaceBounds bounds = GetWorkspaceBounds();
         logger.LogInformation("Desktop workspace initialised — {Width}x{Height} at ({X}, {Y})", bounds.Width, bounds.Height, bounds.X, bounds.Y);
     }
-
 
     public event EventHandler? WorkspaceLayoutChanged;
 
@@ -40,7 +41,6 @@ public sealed class DesktopWorkspace : IWorkspace, IDisposable
         return PInvoke.MonitorFromPoint(cursor, MONITOR_FROM_FLAGS.MONITOR_DEFAULTTONEAREST);
     }
 
-
     public void Dispose()
     {
         if (disposed)
@@ -54,7 +54,6 @@ public sealed class DesktopWorkspace : IWorkspace, IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     private void HandleWorkspaceLayoutChanged(object? sender, EventArgs args) => PublishWorkspaceLayoutChanged();
 
     private void HandleUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs args) => PublishWorkspaceLayoutChanged();
@@ -65,7 +64,6 @@ public sealed class DesktopWorkspace : IWorkspace, IDisposable
         logger.LogInformation("Desktop workspace changed — {Width}x{Height} at ({X}, {Y})", bounds.Width, bounds.Height, bounds.X, bounds.Y);
         WorkspaceLayoutChanged?.Invoke(this, EventArgs.Empty);
     }
-
 
     private static WorkspaceBounds GetWorkspaceBounds()
     {
@@ -83,9 +81,7 @@ public sealed class DesktopWorkspace : IWorkspace, IDisposable
         return new(info.rcWork.left, info.rcWork.top, info.rcWork.right - info.rcWork.left, info.rcWork.bottom - info.rcWork.top);
     }
 
-
-    private readonly record struct WorkspaceBounds(
-        int X,
+    private readonly record struct WorkspaceBounds(int X,
         int Y,
         int Width,
         int Height);

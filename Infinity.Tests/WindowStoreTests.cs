@@ -19,7 +19,6 @@ public sealed class WindowStoreTests
         Assert.Same(window, added);
     }
 
-
     [Fact]
     public void AddWithExistingHandleReplacesInPlaceAndRaisesChangedEvent()
     {
@@ -42,7 +41,6 @@ public sealed class WindowStoreTests
         Assert.Equal(1, changed);
     }
 
-
     [Fact]
     public void RemoveDeletesKnownWindowAndIgnoresUnknownHandle()
     {
@@ -55,7 +53,6 @@ public sealed class WindowStoreTests
         Assert.Empty(store);
         Assert.Equal([new IntPtr(1)], removed);
     }
-
 
     [Fact]
     public void NotifyChangedOnlyRaisesForTrackedWindow()
@@ -70,7 +67,6 @@ public sealed class WindowStoreTests
         Assert.Equal([window], changed);
     }
 
-
     [Fact]
     public void EnumerationSnapshotIsInvalidatedByMutation()
     {
@@ -80,7 +76,6 @@ public sealed class WindowStoreTests
         store.Add(CreateWindow(2, "Second"));
         Assert.Equal(2, store.ToArray().Length);
     }
-
 
     [Fact]
     public void InvalidatePlacementMarksBothCoordinatesAsUnknown()
@@ -92,7 +87,6 @@ public sealed class WindowStoreTests
         Assert.Equal(int.MinValue, window.LastPlacedX);
         Assert.Equal(int.MinValue, window.LastPlacedY);
     }
-
 
     private static TrackedWindow CreateWindow(int handle, string title) => new()
     {

@@ -22,7 +22,6 @@ public sealed class DesktopApplicationPlacementResolverTests
         Assert.Equal(600, placement.Height);
     }
 
-
     [Fact]
     public void SlotTargetUsesSnapLayoutAndRequestsResize()
     {
@@ -37,7 +36,6 @@ public sealed class DesktopApplicationPlacementResolverTests
         Assert.Equal(1040, placement.Height);
     }
 
-
     [Fact]
     public void OversizedWindowIsAlignedToPageWorkArea()
     {
@@ -49,13 +47,11 @@ public sealed class DesktopApplicationPlacementResolverTests
         Assert.Equal(40, placement.CanvasY);
     }
 
-
     private DesktopApplicationPlacementResolver CreateResolver()
     {
         DesktopSnapPlacementResolver snapResolver = new(workspace, new DesktopSnapLayoutCatalog());
         return new(workspace, snapResolver, new(new TestWindowFrameGeometryReader()));
     }
-
 
     private static TrackedWindow CreateWindow(int width, int height) => new()
     {
@@ -66,7 +62,8 @@ public sealed class DesktopApplicationPlacementResolverTests
         Height = height
     };
 
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

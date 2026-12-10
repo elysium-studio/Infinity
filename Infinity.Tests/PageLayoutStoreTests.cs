@@ -22,7 +22,6 @@ public sealed class PageLayoutStoreTests
         Assert.Equal((3, DesktopSnapLayoutKind.None), changes[^1]);
     }
 
-
     [Fact]
     public async Task ReorderMovesLayoutsWithTheirPages()
     {
@@ -42,9 +41,8 @@ public sealed class PageLayoutStoreTests
         Assert.Equal(DesktopSnapLayoutKind.Halves, settings.PageLayouts[2]);
     }
 
-
-    private sealed class TestWritableOptions(
-        Settings settings) : IWritableOptions<Settings>
+    private sealed class TestWritableOptions(Settings settings) :
+        IWritableOptions<Settings>
     {
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(settings);
 
@@ -54,13 +52,11 @@ public sealed class PageLayoutStoreTests
             return Task.CompletedTask;
         }
 
-
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
-
-    private sealed class TestOptionsMonitor(
-        Settings settings) : IOptionsMonitor<Settings>
+    private sealed class TestOptionsMonitor(Settings settings) :
+        IOptionsMonitor<Settings>
     {
         public Settings CurrentValue => settings;
 

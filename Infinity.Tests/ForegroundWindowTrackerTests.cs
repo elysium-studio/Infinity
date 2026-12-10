@@ -27,7 +27,6 @@ public sealed class ForegroundWindowTrackerTests
         }
     }
 
-
     [Fact]
     public void ClosingForegroundWindowBeforeFallbackIsClassified()
     {
@@ -41,7 +40,6 @@ public sealed class ForegroundWindowTrackerTests
         Assert.True(history.TakePending().IsCloseFallback);
     }
 
-
     [Fact]
     public void ClosingForegroundWindowAfterFallbackIsClassified()
     {
@@ -54,7 +52,6 @@ public sealed class ForegroundWindowTrackerTests
         history.RecordDestroyed(temporaryWindow);
         Assert.True(history.TakePending().IsCloseFallback);
     }
-
 
     [Fact]
     public void ClosingForegroundWindowDoesNotSuppressDifferentTarget()
@@ -70,7 +67,6 @@ public sealed class ForegroundWindowTrackerTests
         Assert.False(history.TakePending().IsCloseFallback);
     }
 
-
     [Fact]
     public void ReturningToPreviousWindowWithoutCloseIsNotFallback()
     {
@@ -82,7 +78,6 @@ public sealed class ForegroundWindowTrackerTests
         history.RecordForeground(originalWindow);
         Assert.False(history.TakePending().IsCloseFallback);
     }
-
 
     [Fact]
     public void ClosingBackgroundWindowDoesNotSuppressForegroundChange()
@@ -98,20 +93,20 @@ public sealed class ForegroundWindowTrackerTests
         Assert.False(history.TakePending().IsCloseFallback);
     }
 
-
-    private sealed class TestWindowFocusGuard : IWindowFocusGuard
+    private sealed class TestWindowFocusGuard :
+        IWindowFocusGuard
     {
         public bool IsDirect(nint windowHandle) => false;
     }
 
-
-    private sealed class TestDispatcher : IDispatcher
+    private sealed class TestDispatcher :
+        IDispatcher
     {
         public void Dispatch(Action action) => action();
     }
 
-
-    private sealed class TestWindowEventListener : IWindowEventListener
+    private sealed class TestWindowEventListener :
+        IWindowEventListener
     {
         public event Action<IntPtr>? WindowDestroyed;
 
@@ -128,7 +123,6 @@ public sealed class ForegroundWindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.WindowShown
         {
             add
@@ -139,7 +133,6 @@ public sealed class ForegroundWindowTrackerTests
             {
             }
         }
-
 
         event Action<IntPtr>? IWindowEventListener.WindowTitleChanged
         {
@@ -152,7 +145,6 @@ public sealed class ForegroundWindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.WindowLocationChanged
         {
             add
@@ -163,7 +155,6 @@ public sealed class ForegroundWindowTrackerTests
             {
             }
         }
-
 
         event Action<IntPtr>? IWindowEventListener.MinimizeStarted
         {
@@ -176,7 +167,6 @@ public sealed class ForegroundWindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.MinimizeEnded
         {
             add
@@ -187,7 +177,6 @@ public sealed class ForegroundWindowTrackerTests
             {
             }
         }
-
 
         event Action<IntPtr>? IWindowEventListener.DragStarted
         {
@@ -200,7 +189,6 @@ public sealed class ForegroundWindowTrackerTests
             }
         }
 
-
         event Action<IntPtr>? IWindowEventListener.DragEnded
         {
             add
@@ -211,7 +199,6 @@ public sealed class ForegroundWindowTrackerTests
             {
             }
         }
-
 
         event Action? IWindowEventListener.WindowStackChanged
         {
@@ -224,7 +211,6 @@ public sealed class ForegroundWindowTrackerTests
             }
         }
 
-
         public void Dispose() => GC.SuppressFinalize(this);
 
         public void RaiseForegroundChanged(IntPtr handle) => ForegroundChanged?.Invoke(handle);
@@ -234,7 +220,6 @@ public sealed class ForegroundWindowTrackerTests
         public void Start()
         {
         }
-
 
         public void Stop()
         {

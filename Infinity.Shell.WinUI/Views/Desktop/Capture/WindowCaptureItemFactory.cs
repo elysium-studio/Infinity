@@ -43,9 +43,10 @@ internal static unsafe class WindowCaptureItemFactory
         }
     }
 
-
     [DllImport("combase.dll", ExactSpelling = true)]
-    private static extern int WindowsCreateString([MarshalAs(UnmanagedType.LPWStr)] string value, int length, out nint result);
+    private static extern int WindowsCreateString([MarshalAs(UnmanagedType.LPWStr)] string value,
+        int length,
+        out nint result);
 
     [DllImport("combase.dll", ExactSpelling = true)]
     private static extern int WindowsDeleteString(nint value);

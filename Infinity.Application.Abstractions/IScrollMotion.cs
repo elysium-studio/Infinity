@@ -4,7 +4,6 @@ public interface IScrollMotion
 {
     bool IsActive { get; }
 
-
     double Drain();
 
     void Reset();

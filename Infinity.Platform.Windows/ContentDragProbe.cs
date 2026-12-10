@@ -3,7 +3,8 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Platform.Windows;
 
-public sealed partial class ContentDragProbe : IDisposable
+public sealed partial class ContentDragProbe :
+    IDisposable
 {
     private nint context;
 

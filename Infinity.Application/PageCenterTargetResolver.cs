@@ -3,8 +3,8 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class PageCenterTargetResolver(
-    IWorkspace workspace) : IPageCenterTargetResolver
+public sealed class PageCenterTargetResolver(IWorkspace workspace) :
+    IPageCenterTargetResolver
 {
     private const double AlignmentTolerance = 0.5;
 
@@ -21,8 +21,11 @@ public sealed class PageCenterTargetResolver(
         return Math.Abs(targetOffset - offset) >= AlignmentTolerance;
     }
 
-
-    public bool TryResolveAdjacent(double offset, int pageDelta, double minimumOffset, double maximumOffset, out double targetOffset)
+    public bool TryResolveAdjacent(double offset,
+        int pageDelta,
+        double minimumOffset,
+        double maximumOffset,
+        out double targetOffset)
     {
         targetOffset = offset;
         if (!double.IsFinite(offset) || workspace.Width <= 0 || pageDelta == 0)

@@ -10,16 +10,27 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopOverviewChromeAnimator
 {
     private static readonly TimeSpan PaneDuration = TimeSpan.FromMilliseconds(333);
+
     private static readonly TimeSpan ItemDuration = TimeSpan.FromMilliseconds(250);
+
     private static readonly TimeSpan TopChromeExitDuration = TimeSpan.FromMilliseconds(100);
+
     private static readonly TimeSpan PaneExitDuration = TimeSpan.FromMilliseconds(250);
+
     private static readonly TimeSpan ItemExitDuration = TimeSpan.FromMilliseconds(167);
+
     private static readonly TimeSpan IconInitialDelay = TimeSpan.FromMilliseconds(72);
+
     private static readonly TimeSpan IconStagger = TimeSpan.FromMilliseconds(20);
+
     private const float DockEntranceDistance = 96;
+
     private readonly Dictionary<FrameworkElement, Vector3> exitRestingOffsets = [];
+
     private int exitAnimationGeneration;
+
     private int topAnimationGeneration;
+
     private int bottomAnimationGeneration;
 
     public void AnimateDock(FrameworkElement surface, IReadOnlyList<FrameworkElement> icons)
@@ -32,7 +43,6 @@ public sealed class DesktopOverviewChromeAnimator
             AnimateEntrance(icons[index], new Vector3(0, 28, 0), 0.72f, ItemDuration, delay);
         }
     }
-
 
     public void AnimateBottomChrome(FrameworkElement surface, Action completed)
     {
@@ -51,13 +61,11 @@ public sealed class DesktopOverviewChromeAnimator
         batch.End();
     }
 
-
     public void ResetBottomChrome(FrameworkElement surface)
     {
         bottomAnimationGeneration++;
         Reset(surface);
     }
-
 
     public void AnimateTopChromeOutward(FrameworkElement surface, Action completed)
     {
@@ -76,15 +84,16 @@ public sealed class DesktopOverviewChromeAnimator
         batch.End();
     }
 
-
     public void ResetTopChrome(FrameworkElement surface)
     {
         topAnimationGeneration++;
         Reset(surface);
     }
 
-
-    public void AnimateOutward(FrameworkElement dockSurface, IReadOnlyList<FrameworkElement> icons, FrameworkElement shortcutSurface, Action completed)
+    public void AnimateOutward(FrameworkElement dockSurface,
+        IReadOnlyList<FrameworkElement> icons,
+        FrameworkElement shortcutSurface,
+        Action completed)
     {
         bottomAnimationGeneration++;
         int generation = ++exitAnimationGeneration;
@@ -109,7 +118,6 @@ public sealed class DesktopOverviewChromeAnimator
         batch.End();
     }
 
-
     public void Reset(FrameworkElement element)
     {
         exitAnimationGeneration++;
@@ -126,7 +134,6 @@ public sealed class DesktopOverviewChromeAnimator
         visual.Opacity = 1;
     }
 
-
     public void Reset(IEnumerable<FrameworkElement> elements)
     {
         foreach (FrameworkElement element in elements)
@@ -135,8 +142,13 @@ public sealed class DesktopOverviewChromeAnimator
         }
     }
 
-
-    private void AnimateEntrance(FrameworkElement element, Vector3 initialOffset, float initialScale, TimeSpan duration, TimeSpan delay, bool animateScale = true, bool animateOpacity = true)
+    private void AnimateEntrance(FrameworkElement element,
+        Vector3 initialOffset,
+        float initialScale,
+        TimeSpan duration,
+        TimeSpan delay,
+        bool animateScale = true,
+        bool animateOpacity = true)
     {
         Visual visual = ElementCompositionPreview.GetElementVisual(element);
         visual.StopAnimation(nameof(Visual.Offset));
@@ -197,8 +209,13 @@ public sealed class DesktopOverviewChromeAnimator
         easing.Dispose();
     }
 
-
-    private void AnimateExit(FrameworkElement element, Vector3 targetOffset, float targetScale, TimeSpan duration, TimeSpan delay, bool animateScale = true, bool animateOpacity = true)
+    private void AnimateExit(FrameworkElement element,
+        Vector3 targetOffset,
+        float targetScale,
+        TimeSpan duration,
+        TimeSpan delay,
+        bool animateScale = true,
+        bool animateOpacity = true)
     {
         Visual visual = ElementCompositionPreview.GetElementVisual(element);
         visual.StopAnimation(nameof(Visual.Offset));
@@ -250,7 +267,6 @@ public sealed class DesktopOverviewChromeAnimator
         offset.Dispose();
         easing.Dispose();
     }
-
 
     private static float ToFloat(double value) => double.IsFinite(value) ? (float)Math.Clamp(value, 0, float.MaxValue) : 0;
 }

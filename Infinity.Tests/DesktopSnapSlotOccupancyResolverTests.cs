@@ -6,6 +6,7 @@ namespace Infinity.Tests;
 public sealed class DesktopSnapSlotOccupancyResolverTests
 {
     private readonly DesktopSnapSlotOccupancyResolver resolver = new(new(new TestWindowFrameGeometryReader()));
+
     private readonly DesktopSnapPlacement placement = new(100, 50, 800, 600);
 
     [Fact]
@@ -15,14 +16,12 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
         Assert.True(resolver.IsOccupied(placement, 2, [occupant]));
     }
 
-
     [Fact]
     public void DraggedWindowDoesNotOccupyItsOwnSlot()
     {
         TrackedWindow draggedWindow = CreateWindow(1, 100, 50, 800, 600);
         Assert.False(resolver.IsOccupied(placement, draggedWindow.Handle, [draggedWindow]));
     }
-
 
     [Fact]
     public void UnsnappedOverlappingWindowDoesNotReserveSlot()
@@ -31,14 +30,12 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
         Assert.False(resolver.IsOccupied(placement, 2, [overlappingWindow]));
     }
 
-
     [Fact]
     public void RoundedSnapGeometryStillOccupiesSlot()
     {
         TrackedWindow occupant = CreateWindow(1, 101, 49, 799, 601);
         Assert.True(resolver.IsOccupied(placement, 2, [occupant]));
     }
-
 
     [Fact]
     public void ReturnsFirstMatchingWindowInInputOrder()
@@ -48,7 +45,6 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
         Assert.True(resolver.TryGetOccupant(placement, 1, [first, second], out TrackedWindow? result));
         Assert.Same(first, result);
     }
-
 
     [Fact]
     public void GroupSelectionIsExcludedWithoutCopyingOrChangingTheSet()
@@ -66,7 +62,6 @@ public sealed class DesktopSnapSlotOccupancyResolverTests
         Assert.False(resolver.TryGetOccupant(placement, selection.SelectedHandles, [first, second, third], out result));
         Assert.Null(result);
     }
-
 
     private static TrackedWindow CreateWindow(nint handle, int x, int y, int width, int height) => new()
     {

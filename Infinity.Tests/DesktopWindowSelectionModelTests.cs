@@ -19,7 +19,6 @@ public sealed class DesktopWindowSelectionModelTests
         Assert.Empty(selection.SelectedHandles);
     }
 
-
     [Fact]
     public void ClearSelectedHandlesRetainsKeyboardFocus()
     {
@@ -32,7 +31,6 @@ public sealed class DesktopWindowSelectionModelTests
         Assert.Empty(selection.SelectedHandles);
         Assert.Equal((nint)2, selection.FocusedHandle);
     }
-
 
     [Fact]
     public void RemoveSelectedLeavesOtherWindowsSelected()

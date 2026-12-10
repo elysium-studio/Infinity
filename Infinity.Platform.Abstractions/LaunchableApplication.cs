@@ -1,5 +1,4 @@
 namespace Infinity.Platform.Abstractions;
 
-public sealed record LaunchableApplication(
-    string Id,
+public sealed record LaunchableApplication(string Id,
     string DisplayName);

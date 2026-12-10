@@ -4,7 +4,9 @@ public static class DesktopSharedBoundaryVisual
 {
     public const double Thickness = 12;
 
-    public static DesktopSnapPlacement GetBounds(IReadOnlyList<DesktopSharedBoundaryMember> members, double thickness, double delta = 0)
+    public static DesktopSnapPlacement GetBounds(IReadOnlyList<DesktopSharedBoundaryMember> members,
+        double thickness,
+        double delta = 0)
     {
         if (members.Count < 2 || !double.IsFinite(thickness) || thickness <= 0)
         {

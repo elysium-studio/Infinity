@@ -7,13 +7,18 @@ using Windows.Win32.Graphics.Dwm;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe class WindowSnapAppearance(
-    ILogger<WindowSnapAppearance> logger) : IWindowSnapAppearance, IDisposable
+public sealed unsafe class WindowSnapAppearance(ILogger<WindowSnapAppearance> logger) :
+    IWindowSnapAppearance,
+    IDisposable
 {
     private const int CornerPreference = 33;
+
     private const uint DoNotRound = 1;
+
     private const string Marker = "Elysium.Infinity.SnapCornerPreference";
+
     private readonly HashSet<nint> modified = [];
+
     private readonly Lock gate = new();
 
     public bool TryApply(nint windowHandle)
@@ -61,7 +66,6 @@ public sealed unsafe class WindowSnapAppearance(
         }
     }
 
-
     public void Restore(nint windowHandle)
     {
         lock (gate)
@@ -90,7 +94,6 @@ public sealed unsafe class WindowSnapAppearance(
         }
     }
 
-
     public void Dispose()
     {
         lock (gate)
@@ -101,7 +104,6 @@ public sealed unsafe class WindowSnapAppearance(
             }
         }
     }
-
 
     [DllImport("dwmapi.dll", ExactSpelling = true)]
     private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, in uint value, uint size);

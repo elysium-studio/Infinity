@@ -21,7 +21,6 @@ public sealed class FluentNavigationScrollMotionTests
         Assert.False(motion.IsActive);
     }
 
-
     [Fact]
     public void ResetDiscardsPendingNavigation()
     {
@@ -35,8 +34,8 @@ public sealed class FluentNavigationScrollMotionTests
         Assert.Equal(0, motion.Drain());
     }
 
-
-    private sealed class ManualTimeProvider : TimeProvider
+    private sealed class ManualTimeProvider :
+        TimeProvider
     {
         private long timestamp;
 

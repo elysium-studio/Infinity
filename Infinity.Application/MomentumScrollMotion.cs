@@ -2,12 +2,17 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class MomentumScrollMotion : IVelocityScrollMotion
+public sealed class MomentumScrollMotion :
+    IVelocityScrollMotion
 {
     private const double FrictionFactor = 0.88;
+
     private const double StopThreshold = 0.15;
+
     private readonly Lock syncLock = new();
+
     private double velocity;
+
     private double subPixelRemainder;
 
     public bool IsActive
@@ -21,7 +26,6 @@ public sealed class MomentumScrollMotion : IVelocityScrollMotion
         }
     }
 
-
     public void AddVelocity(double pixelsPerTick)
     {
         lock (syncLock)
@@ -29,7 +33,6 @@ public sealed class MomentumScrollMotion : IVelocityScrollMotion
             velocity += pixelsPerTick;
         }
     }
-
 
     public double Drain()
     {
@@ -49,7 +52,6 @@ public sealed class MomentumScrollMotion : IVelocityScrollMotion
             return intStep;
         }
     }
-
 
     public void Reset()
     {

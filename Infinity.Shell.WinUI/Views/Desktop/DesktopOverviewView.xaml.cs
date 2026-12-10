@@ -1,7 +1,9 @@
 using System;
+#if DEBUG
+using System.Threading.Tasks;
+#endif
 using System.ComponentModel;
 using System.Threading;
-using System.Threading.Tasks;
 using Elysium.Platform.Abstractions;
 using Infinity.Application.Abstractions;
 using Infinity.Platform.Abstractions;
@@ -13,45 +15,78 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopOverviewView : DesktopOverlay
+public sealed partial class DesktopOverviewView :
+    DesktopOverlay
 {
     private const int EscapeVirtualKey = 0x1B;
+
     private const int ControlVirtualKey = 0x11;
+
     private const int LeftControlVirtualKey = 0xA2;
+
     private const int RightControlVirtualKey = 0xA3;
+
     private const int ShiftVirtualKey = 0x10;
+
     private const int LeftShiftVirtualKey = 0xA0;
+
     private const int RightShiftVirtualKey = 0xA1;
+
     private const int MenuVirtualKey = 0x12;
+
     private const int SKeyboardVirtualKey = 0x53;
+
     private const int LeftWindowsVirtualKey = 0x5B;
+
     private const int RightWindowsVirtualKey = 0x5C;
+
     private const int LeftMenuVirtualKey = 0xA4;
+
     private const int RightMenuVirtualKey = 0xA5;
+
     private static readonly TimeSpan PreviewCleanupDelay = TimeSpan.FromMilliseconds(220);
+
     private readonly DesktopScrollPreviewView desktopScrollPreview;
+
     private readonly DesktopOverviewBackdropAnimator backdropAnimator;
+
     private readonly DesktopOverviewWallpaperPresenter wallpaperPresenter;
+
     private readonly WindowInputTransparencyController inputController;
+
     private readonly IDesktopBackgroundSource backgroundSource;
+
     private readonly IKeyboardInputSource keyboardInputSource;
+
     private readonly DesktopOverviewConfiguration overviewConfiguration;
+
     private readonly DesktopOverlayTopMostCoordinator topMostCoordinator;
+
     private readonly DispatcherQueue dispatcherQueue;
+
     private readonly DesktopContentDragController contentDrag;
+
     private readonly DesktopLiveWindowDragController liveWindowDrag;
+
     private readonly DesktopOverviewKeySuppression consumedKeyUps = new();
+
     private DesktopOverviewViewModel? subscribedViewModel;
+
     private DispatcherQueueTimer? previewCleanupTimer;
+
     private bool isCompletingDesktopPreview;
+
     private bool isDesktopPreviewAnimationStarted;
+
     private bool isScreenshotCapturePending;
+
     private volatile bool isOverlayOpen;
+
     private int globalDismissQueued;
+
     private int openingGeneration;
 
-    public DesktopOverviewView(
-        DesktopScrollPreviewView desktopScrollPreview,
+    public DesktopOverviewView(DesktopScrollPreviewView desktopScrollPreview,
         DesktopOverviewBackdropAnimator backdropAnimator,
         DesktopOverviewWallpaperPresenter wallpaperPresenter,
         WindowInputTransparencyController inputController,
@@ -99,7 +134,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         topMostCoordinator.Start();
     }
 
-
     public DesktopOverviewViewModel ViewModel => (DesktopOverviewViewModel)DataContext;
 
     internal bool CanContinueContentDrag => IsOpen && !IsEmergencyHidden;
@@ -122,7 +156,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         PrepareBackground();
     }
 
-
     protected override void OnOpened()
     {
         IsMonitorSpanningEnabled = overviewConfiguration.IsMonitorSpanningEnabled;
@@ -133,7 +166,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         UpdateBindings();
         OpenOverview(generation);
     }
-
 
     protected override void OnClosed()
     {
@@ -149,13 +181,11 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         SchedulePreviewCleanup();
     }
 
-
     private void HandleDataContextChanged(FrameworkElement sender, DataContextChangedEventArgs args)
     {
         EnsureSubscribed();
         UpdateBindings();
     }
-
 
     private void HandleGlobalKeyDown(object? sender, KeyEventArgs args)
     {
@@ -237,7 +267,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         }
     }
 
-
     private void HandleGlobalKeyUp(object? sender, KeyEventArgs args)
     {
         if (IsEmergencyHidden)
@@ -250,9 +279,7 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         args.Handled |= consumed;
     }
 
-
     private void TrackConsumedKeyUp(int virtualKeyCode) => consumedKeyUps.Track(virtualKeyCode);
-
 
     private bool IsAnyKeyDown(int key, int leftKey, int rightKey) => keyboardInputSource.IsKeyDown(key) || keyboardInputSource.IsKeyDown(leftKey) || keyboardInputSource.IsKeyDown(rightKey);
 
@@ -263,7 +290,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         isScreenshotCapturePending = true;
         topMostCoordinator.Suspend();
     }
-
 
     private void HandleForegroundChanged(nint handle)
     {
@@ -281,7 +307,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
             }
         });
     }
-
 
     private void EnsureSubscribed()
     {
@@ -302,7 +327,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
             subscribedViewModel.PropertyChanged += HandleViewModelPropertyChanged;
         }
     }
-
 
     private void HandleViewModelPropertyChanged(object? sender, PropertyChangedEventArgs args)
     {
@@ -343,7 +367,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         }
     }
 
-
     private void UpdateBindings()
     {
         if (!dispatcherQueue.HasThreadAccess)
@@ -354,7 +377,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
 
         Bindings.Update();
     }
-
 
     private void HandleBackgroundChanged(object? sender, EventArgs args)
     {
@@ -372,7 +394,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
             dispatcherQueue.TryEnqueue(PrepareBackground);
         }
     }
-
 
     private async void PrepareBackground()
     {
@@ -395,7 +416,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         }
     }
 
-
     private async void OpenOverview(int generation)
     {
         DesktopOverviewBackdrop backdrop = overviewConfiguration.Backdrop;
@@ -408,7 +428,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
 
         dispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () => PresentOverview(generation, backdrop));
     }
-
 
     private void PresentOverview(int generation, DesktopOverviewBackdrop backdrop)
     {
@@ -445,7 +464,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         }
     }
 
-
     private void BeginDesktopPreview()
     {
         if (!dispatcherQueue.HasThreadAccess)
@@ -476,7 +494,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         });
     }
 
-
     private void CompleteDesktopPreview()
     {
         if (!ViewModel.IsDesktopPreviewCompletionRequested || isCompletingDesktopPreview)
@@ -503,7 +520,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         });
     }
 
-
     private void FinishDesktopPreview()
     {
         if (!isCompletingDesktopPreview || !ViewModel.IsDesktopPreviewReadyToClose)
@@ -516,14 +532,12 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         ViewModel.CompleteDesktopPreview();
     }
 
-
     private void SchedulePreviewCleanup()
     {
         previewCleanupTimer ??= CreatePreviewCleanupTimer();
         previewCleanupTimer.Stop();
         previewCleanupTimer.Start();
     }
-
 
     private DispatcherQueueTimer CreatePreviewCleanupTimer()
     {
@@ -534,7 +548,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         return timer;
     }
 
-
     private void HandlePreviewCleanupTimerTick(DispatcherQueueTimer sender, object args)
     {
         if (!IsOpen)
@@ -542,7 +555,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
             ClearDesktopPreview();
         }
     }
-
 
     private void CancelPreviewCleanup() => previewCleanupTimer?.Stop();
 
@@ -557,7 +569,6 @@ public sealed partial class DesktopOverviewView : DesktopOverlay
         desktopScrollPreview.Deactivate();
         SetTopMost(false);
     }
-
 
     private void HandleBackgroundInvoked(object? sender, EventArgs args) => ViewModel.DismissDesktopPreview();
 

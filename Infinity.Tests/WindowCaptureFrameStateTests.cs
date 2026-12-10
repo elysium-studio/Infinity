@@ -14,7 +14,6 @@ public sealed class WindowCaptureFrameStateTests
         Assert.False(state.TryMarkPresented(state.Generation));
     }
 
-
     [Fact]
     public void ReopeningCannotReuseThePreviousSessionsImage()
     {
@@ -30,7 +29,6 @@ public sealed class WindowCaptureFrameStateTests
         Assert.True(state.HasCurrentFrame);
     }
 
-
     [Fact]
     public void AFrameFinishingAfterInvalidationCannotRevealAnOldImage()
     {
@@ -40,7 +38,6 @@ public sealed class WindowCaptureFrameStateTests
         Assert.False(state.TryMarkPresented(renderingGeneration));
         Assert.False(state.HasCurrentFrame);
     }
-
 
     [Fact]
     public void LateOldSessionCompletionDoesNotInvalidateAFreshFrame()

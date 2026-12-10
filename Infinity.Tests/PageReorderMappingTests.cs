@@ -19,7 +19,6 @@ public sealed class PageReorderMappingTests
         Assert.Equal(1, PageReorderMapping.GetPage(window, 1920));
     }
 
-
     [Theory]
     [InlineData(1, 1, 3, 3)]
     [InlineData(2, 1, 3, 1)]
@@ -43,7 +42,6 @@ public sealed class PageReorderMappingTests
         DesktopPageReorderPreviewState state = new(1, 4, 6000, IsGapOpen: false);
         Assert.Equal(expectedPage, state.MapPage(page));
     }
-
 
     [Theory]
     [InlineData(0, 1)]

@@ -8,9 +8,9 @@ using Windows.Win32.Foundation;
 
 namespace Infinity.Platform.Windows;
 
-public sealed partial class WindowIconSource(
-    IApplicationCatalog catalog,
-    ILogger<WindowIconSource> logger) : IWindowIconSource
+public sealed partial class WindowIconSource(IApplicationCatalog catalog,
+    ILogger<WindowIconSource> logger) :
+    IWindowIconSource
 {
     public async Task<ApplicationIcon?> GetIconAsync(nint windowHandle)
     {
@@ -62,7 +62,11 @@ public sealed partial class WindowIconSource(
     }
 
     [LibraryImport("Infinity.Platform.Windows.Native.dll")]
-    private static partial int WindowIcon_GetIcon(nint window, int requestedSize, out nint buffer, out int width, out int height);
+    private static partial int WindowIcon_GetIcon(nint window,
+        int requestedSize,
+        out nint buffer,
+        out int width,
+        out int height);
 
     [LibraryImport("Infinity.Platform.Windows.Native.dll")]
     private static partial void ApplicationCatalog_FreeIcon(nint buffer);

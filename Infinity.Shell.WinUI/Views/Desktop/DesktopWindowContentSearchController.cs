@@ -13,8 +13,7 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowContentSearchController(
-    WindowCapturePreviewSurface capture,
+public sealed class DesktopWindowContentSearchController(WindowCapturePreviewSurface capture,
     DesktopWindowContentIndex index,
     IWindowTextRecognizer recognizer,
     IWindowCollection windows,
@@ -25,11 +24,17 @@ public sealed class DesktopWindowContentSearchController(
     ILogger<DesktopWindowContentSearchController> logger)
 {
     private readonly Dictionary<nint, long> nextScan = [];
+
     private DispatcherQueueTimer? timer;
+
     private DispatcherQueue? dispatcher;
+
     private CancellationTokenSource? cancellation;
+
     private long generation;
+
     private long readyAt;
+
     private int busy;
 
     public event Action? Updated;
@@ -149,7 +154,12 @@ public sealed class DesktopWindowContentSearchController(
         }
     }
 
-    private void Publish(TrackedWindow window, long requestGeneration, CancellationToken token, string? fingerprint, WindowContentSnapshot? snapshot, WindowTextRecognition? recognition)
+    private void Publish(TrackedWindow window,
+        long requestGeneration,
+        CancellationToken token,
+        string? fingerprint,
+        WindowContentSnapshot? snapshot,
+        WindowTextRecognition? recognition)
     {
         dispatcher?.TryEnqueue(DispatcherQueuePriority.Low, () =>
         {

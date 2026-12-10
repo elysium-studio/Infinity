@@ -14,7 +14,6 @@ public sealed class TaskbarPinnedApplicationMatcherTests
         Assert.Equal([edge, explorer], result);
     }
 
-
     [Fact]
     public void MatchIgnoresUnknownAndDuplicateShortcuts()
     {

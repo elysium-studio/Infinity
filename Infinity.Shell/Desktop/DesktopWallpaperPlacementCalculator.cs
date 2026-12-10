@@ -2,7 +2,12 @@ namespace Infinity.Shell;
 
 public sealed class DesktopWallpaperPlacementCalculator
 {
-    public DesktopWallpaperPlacement Calculate(int monitorX, int monitorY, int monitorWidth, int monitorHeight, int workAreaX, int workAreaY)
+    public DesktopWallpaperPlacement Calculate(int monitorX,
+        int monitorY,
+        int monitorWidth,
+        int monitorHeight,
+        int workAreaX,
+        int workAreaY)
     {
         if (monitorWidth <= 0 || monitorHeight <= 0)
         {

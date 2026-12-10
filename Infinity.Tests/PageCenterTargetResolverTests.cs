@@ -19,7 +19,6 @@ public sealed class PageCenterTargetResolverTests
         Assert.Equal(expectedTarget, target);
     }
 
-
     [Fact]
     public void TargetHonoursTheConfiguredPageLimit()
     {
@@ -29,7 +28,6 @@ public sealed class PageCenterTargetResolverTests
         Assert.Equal(2000, target);
     }
 
-
     [Fact]
     public void InvalidWorkspaceDoesNotRequestCentering()
     {
@@ -38,7 +36,6 @@ public sealed class PageCenterTargetResolverTests
         Assert.False(resolved);
         Assert.Equal(400, target);
     }
-
 
     [Theory]
     [InlineData(0, 1, 1000)]
@@ -53,9 +50,8 @@ public sealed class PageCenterTargetResolverTests
         Assert.Equal(expectedTarget, target);
     }
 
-
-    private sealed class TestWorkspace(
-        int width) : IWorkspace
+    private sealed class TestWorkspace(int width) :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

@@ -10,16 +10,27 @@ namespace Infinity.Shell.WinUI;
 public sealed partial class DesktopScrollPreviewView
 {
     private bool contentDragEnabled;
+
     private bool liveWindowDragEnabled;
+
     private nint liveWindowDragHandle;
+
     private DesktopWindowDragAnchor liveWindowDragAnchor;
+
     private DesktopWindowPreview? liveWindowDragPreview;
+
     private DesktopSnapPlacement? liveWindowThrowOrigin;
+
     private int liveWindowPointerX;
+
     private int liveWindowPointerY;
+
     private bool contentDragInside;
+
     private bool interactionReady;
+
     private Point contentDragPoint;
+
     private IDisposable? contentDragScrollSuppression;
 
     internal bool IsContentDragReady => contentDragEnabled && interactionReady && contentDragInside;
@@ -28,7 +39,11 @@ public sealed partial class DesktopScrollPreviewView
 
     internal ContentDragKind DraggedContentKind { get; private set; }
 
-    internal void BeginLiveWindowDrag(nint handle, DesktopWindowDragAnchor anchor, int screenX, int screenY, DesktopSnapPlacement? throwOrigin)
+    internal void BeginLiveWindowDrag(nint handle,
+        DesktopWindowDragAnchor anchor,
+        int screenX,
+        int screenY,
+        DesktopSnapPlacement? throwOrigin)
     {
         EndLiveWindowDrag();
         liveWindowDragHandle = handle;
@@ -234,5 +249,4 @@ public sealed partial class DesktopScrollPreviewView
         scroller.CancelNavigation();
         SetInteractionEnabled(false);
     }
-
 }

@@ -4,8 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopApplicationLaunchCoordinator(
-    IApplicationLauncher launcher,
+public sealed class DesktopApplicationLaunchCoordinator(IApplicationLauncher launcher,
     IRecentApplicationStore recentApplicationStore,
     IWindowCollection windowCollection,
     IWindowStore windowStore,
@@ -16,9 +15,14 @@ public sealed class DesktopApplicationLaunchCoordinator(
     ILogger<DesktopApplicationLaunchCoordinator> logger)
 {
     private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(12);
+
     private readonly SemaphoreSlim launchGate = new(1, 1);
 
-    public async Task<nint> LaunchAsync(LaunchableApplication application, DesktopApplicationTarget target, int screenOriginX, int screenOriginY, CancellationToken cancellationToken = default)
+    public async Task<nint> LaunchAsync(LaunchableApplication application,
+        DesktopApplicationTarget target,
+        int screenOriginX,
+        int screenOriginY,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
         await launchGate.WaitAsync(cancellationToken);
@@ -51,8 +55,8 @@ public sealed class DesktopApplicationLaunchCoordinator(
         }
     }
 
-
-    private async Task<TrackedWindow?> WaitForApplicationWindowAsync(LaunchableApplication application, CancellationToken cancellationToken)
+    private async Task<TrackedWindow?> WaitForApplicationWindowAsync(LaunchableApplication application,
+        CancellationToken cancellationToken)
     {
         HashSet<nint> existingWindows = [..windowCollection.AllTrackedWindows.Select(window => window.Handle)];
         TaskCompletionSource<TrackedWindow> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -100,7 +104,6 @@ public sealed class DesktopApplicationLaunchCoordinator(
             foregroundWindowTracker.ForegroundWindowChanged -= HandleForegroundWindowChanged;
         }
     }
-
 
     private static int Round(double value) => (int)Math.Clamp(Math.Round(value), int.MinValue, int.MaxValue);
 

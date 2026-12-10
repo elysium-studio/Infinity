@@ -22,7 +22,6 @@ public sealed class RecentApplicationStoreTests
         Assert.Equal([calculator, paint], settings.RecentApplications);
     }
 
-
     [Fact]
     public async Task DockHistoryRemainsCompact()
     {
@@ -34,7 +33,6 @@ public sealed class RecentApplicationStoreTests
 
         Assert.Collection(store.Applications, application => Assert.Equal("application-7", application.Id), application => Assert.Equal("application-6", application.Id), application => Assert.Equal("application-5", application.Id), application => Assert.Equal("application-4", application.Id), application => Assert.Equal("application-3", application.Id), application => Assert.Equal("application-2", application.Id));
     }
-
 
     [Fact]
     public void SavedHistoryIsRestoredOnStartup()
@@ -48,11 +46,10 @@ public sealed class RecentApplicationStoreTests
         Assert.Equal([calculator], store.Applications);
     }
 
-
     private static RecentApplicationStore CreateStore(Settings settings) => new(new TestOptionsMonitor(settings), new TestWritableOptions(settings), NullLogger<RecentApplicationStore>.Instance);
 
-    private sealed class TestWritableOptions(
-        Settings settings) : IWritableOptions<Settings>
+    private sealed class TestWritableOptions(Settings settings) :
+        IWritableOptions<Settings>
     {
         public Task<Settings?> ReadAsync(CancellationToken cancellationToken = default) => Task.FromResult<Settings?>(settings);
 
@@ -62,13 +59,11 @@ public sealed class RecentApplicationStoreTests
             return Task.CompletedTask;
         }
 
-
         public Task WriteAsync(Settings value, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
-
-    private sealed class TestOptionsMonitor(
-        Settings settings) : IOptionsMonitor<Settings>
+    private sealed class TestOptionsMonitor(Settings settings) :
+        IOptionsMonitor<Settings>
     {
         public Settings CurrentValue => settings;
 

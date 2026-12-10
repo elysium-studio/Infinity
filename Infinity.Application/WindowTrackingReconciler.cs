@@ -3,8 +3,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Application;
 
-public sealed class WindowTrackingReconciler(
-    IWindowStore repository,
+public sealed class WindowTrackingReconciler(IWindowStore repository,
     IWindowFilter filter,
     IWindowEnumerator enumerator,
     nint ownerWindowHandle)
@@ -37,7 +36,6 @@ public sealed class WindowTrackingReconciler(
         }
     }
 
-
     public void RefreshStackIndices()
     {
         IReadOnlyDictionary<nint, int> windowStackIndices = BuildWindowStackIndexMap();
@@ -50,13 +48,11 @@ public sealed class WindowTrackingReconciler(
         }
     }
 
-
     public int GetZIndex(nint windowHandle)
     {
         IReadOnlyDictionary<nint, int> windowStackIndices = BuildWindowStackIndexMap();
         return windowStackIndices.TryGetValue(windowHandle, out int zIndex) ? zIndex : int.MaxValue;
     }
-
 
     private List<nint> EnumerateTopLevelWindows()
     {
@@ -64,7 +60,6 @@ public sealed class WindowTrackingReconciler(
         enumerator.EnumerateVisible(windowHandle => windows.Add(windowHandle));
         return windows;
     }
-
 
     private Dictionary<nint, int> BuildWindowStackIndexMap()
     {

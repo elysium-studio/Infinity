@@ -1,6 +1,5 @@
 namespace Infinity.Platform.Abstractions;
 
-public sealed record ApplicationIcon(
-    int Width,
+public sealed record ApplicationIcon(int Width,
     int Height,
     byte[] Pixels);

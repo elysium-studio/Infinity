@@ -13,14 +13,12 @@ public sealed class DesktopWallpaperPlacementCalculatorTests
         Assert.Equal(new DesktopWallpaperPlacement(3440, 1440, 0, -48), placement);
     }
 
-
     [Fact]
     public void BottomTaskbarKeepsFullMonitorWallpaperAtWorkAreaOrigin()
     {
         DesktopWallpaperPlacement placement = calculator.Calculate(0, 0, 3440, 1440, 0, 0);
         Assert.Equal(new DesktopWallpaperPlacement(3440, 1440, 0, 0), placement);
     }
-
 
     [Fact]
     public void LeftTaskbarOffsetsFullMonitorWallpaperLeftOfWorkArea()
@@ -29,14 +27,12 @@ public sealed class DesktopWallpaperPlacementCalculatorTests
         Assert.Equal(new DesktopWallpaperPlacement(2560, 1440, -48, 0), placement);
     }
 
-
     [Fact]
     public void RightTaskbarKeepsFullMonitorWallpaperAtWorkAreaOrigin()
     {
         DesktopWallpaperPlacement placement = calculator.Calculate(-2560, 100, 2560, 1440, -2560, 100);
         Assert.Equal(new DesktopWallpaperPlacement(2560, 1440, 0, 0), placement);
     }
-
 
     [Fact]
     public void InvalidMonitorGeometryDoesNotProduceAPlacement()

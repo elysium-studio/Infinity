@@ -17,7 +17,6 @@ internal static class FluentVisualResources
         return new SolidColorBrush(fallback);
     }
 
-
     public static CornerRadius GetOverlayCornerRadius()
     {
         if (XamlApplication.Current.Resources.TryGetValue("OverlayCornerRadius", out object? value))

@@ -67,7 +67,6 @@ public sealed class PointerInputSourceTests
         Assert.Equal(1, triggers);
     }
 
-
     [Fact]
     public void UnmodifiedMiddleButtonRemainsAvailableToWindows()
     {
@@ -80,7 +79,6 @@ public sealed class PointerInputSourceTests
         Assert.False(args.Handled);
         Assert.Equal(0, triggers);
     }
-
 
     [Fact]
     public void UnmodifiedWheelIsCapturedWhilePresentationIsActive()
@@ -97,7 +95,6 @@ public sealed class PointerInputSourceTests
         Assert.Equal(120, receivedDelta);
     }
 
-
     [Fact]
     public void UnmodifiedWheelRemainsAvailableWhenPresentationIsInactive()
     {
@@ -110,7 +107,6 @@ public sealed class PointerInputSourceTests
         Assert.False(args.Handled);
         Assert.Equal(0, triggers);
     }
-
 
     [Fact]
     public void SuppressedWheelRemainsAvailableWhilePresentationIsActive()
@@ -129,8 +125,8 @@ public sealed class PointerInputSourceTests
         Assert.Equal(0, triggers);
     }
 
-
-    private sealed class TestMouseInputSource : IMouseInputSource
+    private sealed class TestMouseInputSource :
+        IMouseInputSource
     {
         public event Action? MiddleButtonDown;
 
@@ -147,7 +143,6 @@ public sealed class PointerInputSourceTests
             }
         }
 
-
         event Action? IMouseInputSource.RightButtonDown
         {
             add
@@ -159,11 +154,9 @@ public sealed class PointerInputSourceTests
             }
         }
 
-
         public event EventHandler<MouseMoveEventArgs>? MouseMoved;
 
         public void RaiseMouseMoved(int x, int y) => MouseMoved?.Invoke(this, new MouseMoveEventArgs(x, y));
-
 
         public event EventHandler<MouseWheelEventArgs>? WheelScrolled;
 
@@ -179,7 +172,6 @@ public sealed class PointerInputSourceTests
             return args;
         }
 
-
         public MouseWheelEventArgs RaiseWheelScrolled(int delta)
         {
             MouseWheelEventArgs args = new(delta);
@@ -187,12 +179,11 @@ public sealed class PointerInputSourceTests
             return args;
         }
 
-
         public void Dispose() => GC.SuppressFinalize(this);
     }
 
-
-    private sealed class TestModifierKeyState : IModifierKeyState
+    private sealed class TestModifierKeyState :
+        IModifierKeyState
     {
         event Action<bool>? IModifierKeyState.StateChanged
         {
@@ -205,14 +196,11 @@ public sealed class PointerInputSourceTests
             }
         }
 
-
         public bool IsActive { get; set; }
-
 
         public void SetKeys(List<List<int>> combinations)
         {
         }
-
 
         public void Dispose() => GC.SuppressFinalize(this);
     }

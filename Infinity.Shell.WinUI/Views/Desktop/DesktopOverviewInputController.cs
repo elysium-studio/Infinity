@@ -7,8 +7,7 @@ using Windows.System;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewInputController(
-    IWindowCollection windowCollection,
+public sealed class DesktopOverviewInputController(IWindowCollection windowCollection,
     IPager pager,
     DesktopWindowPlacementCoordinator windowPlacementCoordinator,
     DesktopWindowPreviewCollection previews,
@@ -16,8 +15,11 @@ public sealed class DesktopOverviewInputController(
     IKeyboardTextTranslator keyboardTextTranslator)
 {
     private bool controlKeyDown;
+
     private bool filterActive;
+
     private int pageBeforeFilter = -1;
+
     private bool shiftKeyDown;
 
     public event Action<nint>? WindowInvoked;
@@ -51,7 +53,6 @@ public sealed class DesktopOverviewInputController(
         }
     }
 
-
     public bool HandleKeyDown(VirtualKey key)
     {
         if (key == VirtualKey.Shift)
@@ -69,7 +70,6 @@ public sealed class DesktopOverviewInputController(
         return TryHandleCommand(key, controlKeyDown, shiftKeyDown);
     }
 
-
     public void HandleKeyUp(VirtualKey key)
     {
         if (key == VirtualKey.Shift)
@@ -82,8 +82,14 @@ public sealed class DesktopOverviewInputController(
         }
     }
 
-
-    public bool TryHandleGlobalKeyDown(int virtualKeyCode, bool controlDown, bool shiftDown, bool menuDown, bool windowsDown, Action removeLastCharacter, Action<string> appendText, Action requestTextFocus)
+    public bool TryHandleGlobalKeyDown(int virtualKeyCode,
+        bool controlDown,
+        bool shiftDown,
+        bool menuDown,
+        bool windowsDown,
+        Action removeLastCharacter,
+        Action<string> appendText,
+        Action requestTextFocus)
     {
         VirtualKey key = (VirtualKey)virtualKeyCode;
         if (TryHandleCommand(key, controlDown && !menuDown, shiftDown))
@@ -114,7 +120,6 @@ public sealed class DesktopOverviewInputController(
         return true;
     }
 
-
     public void Reset()
     {
         filterActive = false;
@@ -123,13 +128,11 @@ public sealed class DesktopOverviewInputController(
         previews.SetFilter(string.Empty, windowCollection.AllTrackedWindows);
     }
 
-
     public void ResetModifiers()
     {
         shiftKeyDown = false;
         controlKeyDown = false;
     }
-
 
     private bool TryHandleCommand(VirtualKey key, bool controlDown, bool shiftDown)
     {
@@ -194,7 +197,6 @@ public sealed class DesktopOverviewInputController(
         return true;
     }
 
-
     private void MoveSelectedWindows(int pageDelta)
     {
         IReadOnlyCollection<nint> selectedHandles = previews.GetSelectedHandles();
@@ -234,7 +236,6 @@ public sealed class DesktopOverviewInputController(
         }
     }
 
-
     private void NavigateToPage(int page)
     {
         if (page < 0 || pager.MaxPages.HasValue && page >= pager.MaxPages.Value)
@@ -245,7 +246,6 @@ public sealed class DesktopOverviewInputController(
         pager.NavigateToPage(page);
         previews.SelectFirst(GetWindowsOnPage(page));
     }
-
 
     private void NavigateToWindow(nint handle)
     {
@@ -261,7 +261,6 @@ public sealed class DesktopOverviewInputController(
         }
     }
 
-
     private void RestorePageBeforeFilter()
     {
         if (pageBeforeFilter >= 0 && !pager.IsPageCentered(pageBeforeFilter))
@@ -271,7 +270,6 @@ public sealed class DesktopOverviewInputController(
 
         pageBeforeFilter = -1;
     }
-
 
     private TrackedWindow[] GetWindowsOnPage(int page) => [..windowCollection.AllTrackedWindows.Where(window => windowPlacementCoordinator.GetPage(window) == page).OrderBy(window => window.CanvasY).ThenBy(window => window.CanvasX).ThenBy(window => (long)window.Handle)];
 

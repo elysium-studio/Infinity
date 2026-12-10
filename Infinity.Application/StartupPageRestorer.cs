@@ -5,8 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Application;
 
-public sealed class StartupPageRestorer(
-    IWindowStore store,
+public sealed class StartupPageRestorer(IWindowStore store,
     IPanState state,
     IWorkspace workspace,
     IWindowGeometryReader geometryReader,
@@ -44,7 +43,6 @@ public sealed class StartupPageRestorer(
         state.SetOffset(pageShift);
     }
 
-
     private StartupWindowBounds GetVisibleBounds(TrackedWindow window)
     {
         if (geometryReader.TryReadVisibleGeometry(window.Handle, out int x, out int y, out int width, out int height))
@@ -55,11 +53,9 @@ public sealed class StartupPageRestorer(
         return new(window.Handle, window.CanvasX, window.CanvasY, (long)window.CanvasX + window.Width, (long)window.CanvasY + window.Height);
     }
 
-
     private bool CanShiftWindows(long pageShift) => store.All(window => (long)window.CanvasX + pageShift is >= int.MinValue and <= int.MaxValue);
 
-    private sealed record StartupWindowBounds(
-        IntPtr Handle,
+    private sealed record StartupWindowBounds(IntPtr Handle,
         int Left,
         int Top,
         long Right,

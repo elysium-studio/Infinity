@@ -5,23 +5,34 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopOverviewDragScroller(
-    IPanState panState,
+public sealed class DesktopOverviewDragScroller(IPanState panState,
     IScroller scroller,
     Func<DesktopOverviewDragScrollerConfiguration> configurationFactory,
-    DesktopOverviewConfiguration overviewConfiguration) : IDisposable
+    DesktopOverviewConfiguration overviewConfiguration) :
+    IDisposable
 {
     private const double EdgeThreshold = 160;
+
     private const double MinimumScrollAmount = 8;
+
     private const double MaximumScrollAmount = 40;
+
     private readonly DesktopDragScrollMotion windowMotion = new();
+
     private readonly long clockOrigin = Stopwatch.GetTimestamp();
+
     private bool isRendering;
+
     private TimeSpan lastFrameTime;
+
     private double scrollAmount;
+
     private int direction;
+
     private bool windowDrag;
+
     private double overviewScale = 1;
+
     private bool disposed;
 
     public event Action? ScrollLimitReached;
@@ -123,7 +134,6 @@ public sealed class DesktopOverviewDragScroller(
         CompositionTarget.Rendering -= HandleRendering;
     }
 
-
     public void Stop()
     {
         direction = 0;
@@ -137,7 +147,6 @@ public sealed class DesktopOverviewDragScroller(
         }
     }
 
-
     public void Dispose()
     {
         if (disposed)
@@ -149,7 +158,6 @@ public sealed class DesktopOverviewDragScroller(
         Stop();
         GC.SuppressFinalize(this);
     }
-
 
     private void HandleRendering(object? sender, object args)
     {
@@ -194,7 +202,6 @@ public sealed class DesktopOverviewDragScroller(
 
         scroller.ScrollTo(next, animate: false);
     }
-
 
     private static double GetSpeedMultiplier(DragScrollSpeed speed) => speed switch
     {

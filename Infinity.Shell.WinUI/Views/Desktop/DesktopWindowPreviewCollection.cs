@@ -9,8 +9,7 @@ using Windows.Foundation;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowPreviewCollection(
-    DesktopWindowPreviewFactory factory,
+public sealed class DesktopWindowPreviewCollection(DesktopWindowPreviewFactory factory,
     IWindowGeometryReader geometryReader,
     IWindowStack windowStack,
     ITrackedForegroundWindowTarget trackedForegroundWindowTarget,
@@ -21,18 +20,29 @@ public sealed class DesktopWindowPreviewCollection(
     DesktopWindowPlacementCoordinator placementCoordinator,
     DesktopSnapAppearanceCoordinator snapAppearance,
     DesktopWindowContentIndex contentIndex,
-    DesktopOverviewConfiguration configuration) : IDisposable
+    DesktopOverviewConfiguration configuration) :
+    IDisposable
 {
     private readonly Dictionary<nint, DesktopWindowPreview> previews = [];
+
     private readonly HashSet<nint> appearanceDragHandles = [];
+
     private Canvas? backgroundHost;
+
     private Canvas? host;
+
     private Canvas? focusHost;
+
     private nint pendingForegroundHandle;
+
     private string filterText = string.Empty;
+
     private bool interactionEnabled;
+
     private bool disposed;
+
     private bool placementEventsSubscribed;
+
     private DesktopCaptureViewport captureViewport;
 
     public bool HasActiveInteraction => previews.Values.Any(preview => preview.IsDragging || preview.IsResizing);
@@ -61,8 +71,8 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     public event Action<nint>? WindowInvoked;
+
     public event Action<nint>? WindowPeekRequested;
 
     private void HandleWindowPeekRequested(nint handle) => WindowPeekRequested?.Invoke(handle);
@@ -73,7 +83,11 @@ public sealed class DesktopWindowPreviewCollection(
 
     public event Action<nint>? WindowDragCompleted;
 
-    public IReadOnlyList<TrackedWindow> Synchronise(Canvas backgroundCanvas, Canvas canvas, Canvas focusCanvas, IEnumerable<TrackedWindow> trackedWindows, double layoutScale)
+    public IReadOnlyList<TrackedWindow> Synchronise(Canvas backgroundCanvas,
+        Canvas canvas,
+        Canvas focusCanvas,
+        IEnumerable<TrackedWindow> trackedWindows,
+        double layoutScale)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
         if (!placementEventsSubscribed)
@@ -125,7 +139,6 @@ public sealed class DesktopWindowPreviewCollection(
         return orderedWindows;
     }
 
-
     internal bool TryGet(nint handle, out DesktopWindowPreview? preview) => previews.TryGetValue(handle, out preview);
 
     internal bool TryHitTestContentDrag(double x, double y, out nint handle, out Rect bounds)
@@ -173,7 +186,6 @@ public sealed class DesktopWindowPreviewCollection(
         return EnsureSelection(windows);
     }
 
-
     public nint GetSelectedMatchingWindow(IEnumerable<TrackedWindow> trackedWindows)
     {
         TrackedWindow[] matches = GetOrderedMatches(trackedWindows);
@@ -184,7 +196,6 @@ public sealed class DesktopWindowPreviewCollection(
 
         return SetFocused(matches.FirstOrDefault()?.Handle ?? 0);
     }
-
 
     public nint SelectNext(bool forward, IEnumerable<TrackedWindow> trackedWindows)
     {
@@ -199,7 +210,6 @@ public sealed class DesktopWindowPreviewCollection(
         return SetFocused(matches[nextIndex].Handle);
     }
 
-
     public void Refresh(TrackedWindow trackedWindow)
     {
         if (previews.TryGetValue(trackedWindow.Handle, out DesktopWindowPreview? preview))
@@ -212,7 +222,6 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     public void ClearTranslationTransitions()
     {
         foreach (DesktopWindowPreview preview in previews.Values)
@@ -220,7 +229,6 @@ public sealed class DesktopWindowPreviewCollection(
             preview.ClearTranslationTransition();
         }
     }
-
 
     internal void SetSnapTarget(nint handle, DesktopWindowSnapTarget? target)
     {
@@ -230,7 +238,6 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     public void SetInteractionEnabled(bool value)
     {
         interactionEnabled = value;
@@ -239,7 +246,6 @@ public sealed class DesktopWindowPreviewCollection(
             preview.SetInteractionEnabled(value);
         }
     }
-
 
     public void Clear()
     {
@@ -283,7 +289,6 @@ public sealed class DesktopWindowPreviewCollection(
         interactionEnabled = false;
     }
 
-
     public void Dispose()
     {
         if (disposed)
@@ -295,7 +300,6 @@ public sealed class DesktopWindowPreviewCollection(
         Clear();
         GC.SuppressFinalize(this);
     }
-
 
     private void Remove(nint handle)
     {
@@ -342,8 +346,9 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
-    public void SetPageReorderState(DesktopPageReorderPreviewState? state, IEnumerable<TrackedWindow> trackedWindows, double workspaceWidth)
+    public void SetPageReorderState(DesktopPageReorderPreviewState? state,
+        IEnumerable<TrackedWindow> trackedWindows,
+        double workspaceWidth)
     {
         foreach (TrackedWindow window in trackedWindows)
         {
@@ -353,7 +358,6 @@ public sealed class DesktopWindowPreviewCollection(
             }
         }
     }
-
 
     public void RefreshSelection(IEnumerable<TrackedWindow> trackedWindows) => EnsureSelection(trackedWindows);
 
@@ -365,13 +369,11 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     public nint SelectFirst(IEnumerable<TrackedWindow> windows)
     {
         nint handle = windows.OrderBy(window => window.CanvasY).ThenBy(window => window.CanvasX).ThenBy(window => (long)window.Handle).FirstOrDefault()?.Handle ?? 0;
         return SetFocused(handle);
     }
-
 
     public nint SelectWithin(IEnumerable<TrackedWindow> windows, bool forward)
     {
@@ -388,7 +390,6 @@ public sealed class DesktopWindowPreviewCollection(
         return SetFocused(handle);
     }
 
-
     public IReadOnlySet<nint> GetSelectedHandles() => selection.SelectedHandles;
 
     public nint GetFocusedHandle() => selection.FocusedHandle;
@@ -399,7 +400,6 @@ public sealed class DesktopWindowPreviewCollection(
         SetFocused(0);
         selection.Clear();
     }
-
 
     public bool TryClearMultiSelection()
     {
@@ -414,7 +414,6 @@ public sealed class DesktopWindowPreviewCollection(
         return true;
     }
 
-
     private void HandleWindowInvoked(nint handle) => WindowInvoked?.Invoke(handle);
 
     private void HandleWindowSelectionToggled(nint handle)
@@ -426,7 +425,6 @@ public sealed class DesktopWindowPreviewCollection(
             preview.SetSelected(isSelected);
         }
     }
-
 
     private void HandleWindowPositionChanged(nint handle) => WindowPositionChanged?.Invoke(handle);
 
@@ -446,7 +444,6 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     private void HandlePlacementCompleted(IReadOnlyList<nint> handles)
     {
         foreach (nint handle in handles)
@@ -462,7 +459,6 @@ public sealed class DesktopWindowPreviewCollection(
             WindowPositionChanged?.Invoke(handle);
         }
     }
-
 
     public void SetDropPage(nint handle, int? page)
     {
@@ -481,7 +477,6 @@ public sealed class DesktopWindowPreviewCollection(
 
         WindowDragMoved?.Invoke(handle, pointerX, pointerY);
     }
-
 
     private void HandleWindowDragStarted(nint handle)
     {
@@ -509,7 +504,6 @@ public sealed class DesktopWindowPreviewCollection(
 
         groupStackAnimator.Begin(handle, selection.SelectedHandles, previews);
     }
-
 
     private void HandleWindowDragCompleted(DesktopWindowDragCompletion completion)
     {
@@ -539,13 +533,11 @@ public sealed class DesktopWindowPreviewCollection(
         }
     }
 
-
     private void RefreshAppearance(DesktopWindowPreview preview, TrackedWindow window)
     {
         snapAppearance.Refresh(window);
         preview.SetIsSlotted(snapAppearance.IsSlotted(window.Handle));
     }
-
 
     private void PromoteWindowToForeground(nint handle)
     {
@@ -565,7 +557,6 @@ public sealed class DesktopWindowPreviewCollection(
 
         previews[handle].SetZIndex(orderedPreviews.Length);
     }
-
 
     private TrackedWindow[] OrderWindows(IEnumerable<TrackedWindow> trackedWindows)
     {
@@ -597,7 +588,6 @@ public sealed class DesktopWindowPreviewCollection(
         return orderedWindows;
     }
 
-
     private nint EnsureSelection(IEnumerable<TrackedWindow> trackedWindows)
     {
         if (string.IsNullOrWhiteSpace(filterText))
@@ -610,7 +600,6 @@ public sealed class DesktopWindowPreviewCollection(
         nint handle = matches.Any(window => window.Handle == selection.FocusedHandle) ? selection.FocusedHandle : matches.FirstOrDefault()?.Handle ?? 0;
         return SetFocused(handle);
     }
-
 
     private TrackedWindow[] GetOrderedMatches(IEnumerable<TrackedWindow> trackedWindows) => [..trackedWindows.Where(window => contentIndex.Matches(window.Handle, window.Title, filterText)).OrderBy(window => window.CanvasX).ThenBy(window => window.CanvasY).ThenBy(window => (long)window.Handle)];
 
@@ -639,7 +628,6 @@ public sealed class DesktopWindowPreviewCollection(
 
         return handle;
     }
-
 
     private void ClearSelectionVisuals()
     {

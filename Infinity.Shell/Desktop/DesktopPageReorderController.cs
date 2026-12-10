@@ -4,8 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopPageReorderController(
-    IWindowStore windowStore,
+public sealed class DesktopPageReorderController(IWindowStore windowStore,
     IScroller scroller,
     IWorkspace workspace,
     PageTitleStore pageTitleStore,

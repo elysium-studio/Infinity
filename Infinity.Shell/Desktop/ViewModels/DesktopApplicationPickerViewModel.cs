@@ -1,31 +1,32 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
 using Elysium.Application.Abstractions;
+using Elysium.Presentation;
 using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed partial class DesktopApplicationPickerViewModel(
+public sealed partial class DesktopApplicationPickerViewModel(IServiceProvider provider,
+    IServiceFactory factory,
+    IMessenger messenger,
+    IDisposer disposer,
     IDesktopApplicationPickerCatalog applicationCatalog,
-    IDispatcher dispatcher) : ObservableObject
+    IDispatcher dispatcher) :
+    ObservableCollectionViewModel<DesktopApplicationPickerItemViewModel>(provider, factory, messenger, disposer, ownsItems: false)
 {
     private IReadOnlyList<DesktopApplicationPickerItemViewModel> applications = [];
+
     [ObservableProperty]
     private string searchText = string.Empty;
+
     [ObservableProperty]
     private bool isLoading;
 
-    public ObservableCollection<DesktopApplicationPickerItemViewModel> Results { get; } = [];
-
-    public bool HasResults => Results.Count > 0;
+    public bool HasResults => Count > 0;
 
     public bool ShowEmptyState => !IsLoading && !HasResults;
 
-    public DesktopApplicationTarget Target
-    {
-        get; private set;
-    }
-
+    public DesktopApplicationTarget Target { get; private set; }
 
     public bool TryGetApplication(string identifier, out LaunchableApplication? application)
     {
@@ -33,7 +34,6 @@ public sealed partial class DesktopApplicationPickerViewModel(
         application = item?.Application;
         return application is not null;
     }
-
 
     public async Task LoadAsync(DesktopApplicationTarget requestedTarget, CancellationToken cancellationToken = default)
     {
@@ -53,7 +53,7 @@ public sealed partial class DesktopApplicationPickerViewModel(
             try
             {
                 IReadOnlyList<LaunchableApplication> loadedApplications = await applicationCatalog.GetApplicationsAsync(cancellationToken);
-                await DispatchAsync(() => applications = [.. loadedApplications.Select(application => new DesktopApplicationPickerItemViewModel(application))]);
+                await DispatchAsync(() => applications = [.. loadedApplications.Select(application => new DesktopApplicationPickerItemViewModel(Provider!, Factory!, Messenger, Disposer!, application))]);
             }
             finally
             {
@@ -64,7 +64,6 @@ public sealed partial class DesktopApplicationPickerViewModel(
         await DispatchAsync(RefreshResults);
     }
 
-
     partial void OnSearchTextChanged(string value) => RefreshResults();
 
     partial void OnIsLoadingChanged(bool value) => RefreshStateProperties();
@@ -72,20 +71,20 @@ public sealed partial class DesktopApplicationPickerViewModel(
     private void RefreshResults()
     {
         string search = SearchText.Trim();
-        Results.Clear();
+        Clear();
         foreach (DesktopApplicationPickerItemViewModel application in applications)
         {
             if (search.Length == 0 || application.DisplayName.Contains(search, StringComparison.CurrentCultureIgnoreCase))
             {
-                Results.Add(application);
+                Add(application);
             }
         }
 
         RefreshStateProperties();
     }
 
-
-    public async Task LoadIconAsync(DesktopApplicationPickerItemViewModel item, CancellationToken cancellationToken = default)
+    public async Task LoadIconAsync(DesktopApplicationPickerItemViewModel item,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(item);
         if (!item.TryBeginIconLoad())
@@ -104,13 +103,21 @@ public sealed partial class DesktopApplicationPickerViewModel(
         }
     }
 
+    public override void Dispose()
+    {
+        foreach (DesktopApplicationPickerItemViewModel application in applications)
+        {
+            application.Dispose();
+        }
+
+        base.Dispose();
+    }
 
     private void RefreshStateProperties()
     {
         OnPropertyChanged(nameof(HasResults));
         OnPropertyChanged(nameof(ShowEmptyState));
     }
-
 
     private Task DispatchAsync(Action action)
     {

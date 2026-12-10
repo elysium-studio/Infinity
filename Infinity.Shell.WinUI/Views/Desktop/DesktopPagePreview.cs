@@ -14,53 +14,91 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class DesktopPagePreview : Button, IDisposable
+public sealed partial class DesktopPagePreview :
+    Button,
+    IDisposable
 {
     internal const float VisibleCornerRadius = 8;
+
     private const float ShadowDepth = 64;
+
     private const double DragThreshold = 4;
+
     private const int DraggedZIndex = 1_000_000;
+
     private static readonly TimeSpan HoverAnimationDuration = TimeSpan.FromMilliseconds(167);
+
     private readonly Border shadowHost;
+
     private readonly ThemeShadow pageShadow;
+
     private readonly Canvas wallpaperHost;
+
     private readonly DesktopWallpaperBrushFactory wallpaperBrushFactory;
+
     private readonly SpriteVisual wallpaperVisual;
+
     private readonly Border interactionLayer;
+
     private readonly Border dropOutline;
+
     private readonly DesktopSnapZonePresenter snapZones;
+
     private readonly double visualScale;
+
     private readonly CompositionRoundedRectangleGeometry clipGeometry;
+
     private readonly CompositionGeometricClip clip;
+
     private readonly ExpressionAnimation cornerRadiusExpression;
+
     private readonly Visual pageHostVisual;
+
     private readonly Visual pageVisual;
+
     private readonly Visual interactionVisual;
+
     private readonly Visual shadowVisual;
+
     private readonly Visual titleVisual;
+
     private LoadedImageSurface? wallpaperSurface;
+
     private CompositionSurfaceBrush? wallpaperBrush;
+
     private Vector3 pageTranslation;
+
     private Vector3 shadowTranslation;
+
     private Vector3 titleTranslation;
+
     private (Vector3 Page, Vector3 Shadow, Vector3 Title)? appliedTranslations;
+
     private bool translationAnimationRunning;
+
     private UIElement? dragCaptureElement;
+
     private UIElement? dragCoordinateRoot;
+
     private uint? dragPointerId;
+
     private Point dragStartPoint;
+
     private bool isHovered;
+
     private bool isPressed;
+
     private bool isDragging;
+
     private bool interactionEnabled;
+
     private bool disposed;
 
-    public DesktopPagePreview(
-        Visual scaleVisual,
+    public DesktopPagePreview(Visual scaleVisual,
         double overviewScale,
         DesktopSnapLayoutCatalog snapLayoutCatalog,
         DesktopWallpaperBrushFactory wallpaperBrushFactory,
-        DesktopPageEditorLabels labels)
+        DesktopPageTitleViewModel titleViewModel)
     {
         this.wallpaperBrushFactory = wallpaperBrushFactory;
         visualScale = double.IsFinite(overviewScale) && overviewScale > 0 ? overviewScale : 1;
@@ -94,7 +132,7 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
             Opacity = 0
         };
         snapZones = new(snapLayoutCatalog, visualScale);
-        TitleEditor = new(labels, snapLayoutCatalog);
+        TitleEditor = new(titleViewModel);
         Grid content = new();
         content.Children.Add(wallpaperHost);
         content.Children.Add(snapZones.Host);
@@ -149,7 +187,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         pageVisual.Clip = clip;
     }
 
-
     public Grid PageHost { get; }
 
     public void SetDropTarget(bool value)
@@ -191,7 +228,14 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
 
     public event Action<DesktopPagePreview>? DragCanceled;
 
-    public void Bind(int page, double width, double height, DesktopPageBackground background, DesktopWallpaperPlacement wallpaperPlacement, string title, DesktopSnapLayoutKind layout, double rasterizationScale)
+    public void Bind(int page,
+        double width,
+        double height,
+        DesktopPageBackground background,
+        DesktopWallpaperPlacement wallpaperPlacement,
+        string title,
+        DesktopSnapLayoutKind layout,
+        double rasterizationScale)
     {
         if (Page != page)
         {
@@ -233,7 +277,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         Opacity = 1;
     }
 
-
     public void SetScreenBounds(double x, double y, double width, double height)
     {
         ScreenX = x;
@@ -241,7 +284,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         ScreenWidth = width;
         ScreenHeight = height;
     }
-
 
     public void ShowSnapZones(DesktopSnapLayoutKind layout, int highlightedSlot = -1, bool animate = true) => snapZones.Show(layout, highlightedSlot, animate);
 
@@ -262,7 +304,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         ApplyInteractionState(false, false);
     }
 
-
     public void Update(double pageTranslationX, double titleTranslationX, TimeSpan? transitionDuration = null)
     {
         pageTranslation = new(ToFloat(pageTranslationX), 0, 0);
@@ -279,7 +320,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         StartTranslationAnimation(shadowVisual, shadowTranslation, transitionDuration.Value);
         StartTranslationAnimation(titleVisual, titleTranslation, transitionDuration.Value);
     }
-
 
     public void ClearTranslationTransition()
     {
@@ -303,7 +343,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         appliedTranslations = translations;
     }
 
-
     public void SetInteractionEnabled(bool value)
     {
         interactionEnabled = value;
@@ -322,7 +361,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         }
     }
 
-
     public void Reset()
     {
         Page = 0;
@@ -337,7 +375,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         ClearTranslationTransition();
         Hide();
     }
-
 
     public void Dispose()
     {
@@ -379,7 +416,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         GC.SuppressFinalize(this);
     }
 
-
     private void SetWallpaperSurface(LoadedImageSurface surface)
     {
         if (ReferenceEquals(wallpaperSurface, surface) && wallpaperBrush is not null)
@@ -394,7 +430,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         wallpaperVisual.Brush = wallpaperBrush;
     }
 
-
     private static void StartTranslationAnimation(Visual visual, Vector3 target, TimeSpan duration)
     {
         Compositor compositor = visual.Compositor;
@@ -405,7 +440,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         animation.InsertKeyFrame(1, target, easing);
         visual.Properties.StartAnimation("Translation", animation);
     }
-
 
     private void ApplyInteractionState(bool hovered, bool pressed, bool animate = false)
     {
@@ -435,7 +469,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         interactionVisual.StartAnimation(nameof(Visual.Opacity), animation);
     }
 
-
     private void HandlePointerEntered(object sender, PointerRoutedEventArgs args) => ApplyInteractionState(true, false, true);
 
     private void HandlePointerExited(object sender, PointerRoutedEventArgs args) => ApplyInteractionState(false, false, true);
@@ -464,7 +497,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         dragStartPoint = args.GetCurrentPoint(dragCoordinateRoot).Position;
         ApplyInteractionState(true, true, true);
     }
-
 
     private void HandlePointerMoved(object sender, PointerRoutedEventArgs args)
     {
@@ -502,7 +534,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         args.Handled = true;
     }
 
-
     private void HandlePointerReleased(object sender, PointerRoutedEventArgs args)
     {
         if (dragPointerId != args.Pointer.PointerId)
@@ -526,7 +557,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         }
     }
 
-
     private void HandlePointerCanceled(object sender, PointerRoutedEventArgs args)
     {
         if (dragPointerId != args.Pointer.PointerId)
@@ -539,7 +569,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         captureElement?.ReleasePointerCapture(args.Pointer);
         args.Handled = true;
     }
-
 
     private void HandlePointerCaptureLost(object sender, PointerRoutedEventArgs args)
     {
@@ -559,7 +588,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         }
     }
 
-
     private void CancelPointerOperation(bool notify)
     {
         bool canceledDrag = isDragging;
@@ -572,7 +600,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         }
     }
 
-
     private void ResetPointerOperation()
     {
         dragPointerId = null;
@@ -583,7 +610,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
         Canvas.SetZIndex(ShadowHost, 0);
         Canvas.SetZIndex(TitleEditor, 0);
     }
-
 
     private bool IsTitleEditorControl(DependencyObject? source)
     {
@@ -597,7 +623,6 @@ public sealed partial class DesktopPagePreview : Button, IDisposable
 
         return false;
     }
-
 
     private void HandleActualThemeChanged(FrameworkElement sender, object args) => ApplyInteractionState(isHovered, isPressed);
 

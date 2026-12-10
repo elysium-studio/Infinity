@@ -9,8 +9,11 @@ namespace Infinity.Tests;
 public sealed class DesktopWindowGroupDragCoordinatorTests
 {
     private readonly WindowStore store = new();
+
     private readonly TestWorkspace workspace = new();
+
     private readonly TestPager pager = new();
+
     private readonly TestScroller scroller = new();
 
     [Fact]
@@ -28,7 +31,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal(1, scroller.RepositionCount);
     }
 
-
     [Fact]
     public void SnapDropMovesFollowersBySamePageDeltaWithoutResizingThem()
     {
@@ -43,7 +45,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal((2200, 200, 300, 250), (follower.CanvasX, follower.CanvasY, follower.Width, follower.Height));
     }
 
-
     [Fact]
     public void DropBackOnLeaderSourceRestoresEntireGroup()
     {
@@ -57,7 +58,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal((100, 100), (leader.CanvasX, leader.CanvasY));
         Assert.Equal((1200, 200), (follower.CanvasX, follower.CanvasY));
     }
-
 
     [Fact]
     public void FollowerConflictRejectsEntireDrop()
@@ -75,7 +75,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal(0, scroller.RepositionCount);
     }
 
-
     [Fact]
     public void OccupiedLeaderTargetSwapsOccupantToLeaderSource()
     {
@@ -92,7 +91,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal((100, 100), (occupant.CanvasX, occupant.CanvasY));
     }
 
-
     [Fact]
     public void PageDeltaThatWouldMoveFollowerBeforeFirstPageIsRejected()
     {
@@ -107,7 +105,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         Assert.Equal((100, 200), (follower.CanvasX, follower.CanvasY));
     }
 
-
     private DesktopWindowGroupDragCoordinator CreateCoordinator()
     {
         DesktopPageLayoutCalculator layoutCalculator = new();
@@ -117,7 +114,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         DesktopWindowPlacementCoordinator placementCoordinator = new(store, scroller, workspace, new TestWindowResizeSynchronizer(), new TestWindowCloser(), new TestWindowStateController(), new TestWindowPageTransitionGuard(), snapPlacementResolver, occupancyResolver, new(new TestWindowFrameGeometryReader()));
         return new(store, workspace, pager, dragPositionResolver, occupancyResolver, placementCoordinator, new(new TestWindowFrameGeometryReader()));
     }
-
 
     private TrackedWindow AddWindow(nint handle, int x, int y, int width, int height)
     {
@@ -133,8 +129,8 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         return window;
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 
@@ -153,8 +149,8 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         }
     }
 
-
-    private sealed class TestPager : IPager
+    private sealed class TestPager :
+        IPager
     {
         public event Action<int>? PageChanged;
 
@@ -163,7 +159,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         public int PageCount => 10;
 
         public int? MaxPages { get; private set; }
-
 
         public bool IsPageCentered(int page) => page == CurrentPage;
 
@@ -175,16 +170,19 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestScroller : IScroller
+    private sealed class TestScroller :
+        IScroller
     {
-        public event EventHandler? ScrollStarted;
+        public event EventHandler? ScrollStarted
+        {
+            add { }
+            remove { }
+        }
 
         public event EventHandler? ScrollStopped;
 
@@ -192,33 +190,27 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
 
         public int RepositionCount { get; private set; }
 
-
         public void Reposition() => RepositionCount++;
 
         public void CancelNavigation()
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void Dispose()
         {
         }
 
-
         public void OnTick()
         {
         }
 
-
         public void Reset()
         {
         }
-
 
         public void ScrollTo(double offset, bool animate = true) => ScrollStopped?.Invoke(this, EventArgs.Empty);
 
@@ -226,26 +218,25 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
         {
         }
 
-
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWindowResizeSynchronizer : IWindowResizeSynchronizer
+    private sealed class TestWindowResizeSynchronizer :
+        IWindowResizeSynchronizer
     {
         public bool TrySynchronize(nint windowHandle, int width, int height) => true;
     }
 
-
-    private sealed class TestWindowCloser : IWindowCloser
+    private sealed class TestWindowCloser :
+        IWindowCloser
     {
         public bool TryClose(nint windowHandle) => true;
     }
 
-
-    private sealed class TestWindowStateController : IWindowStateController
+    private sealed class TestWindowStateController :
+        IWindowStateController
     {
         public WindowCommandState GetState(nint windowHandle) => WindowCommandState.Unavailable;
 
@@ -258,7 +249,6 @@ public sealed class DesktopWindowGroupDragCoordinatorTests
             bounds = default;
             return false;
         }
-
 
         public bool TryMinimize(nint windowHandle) => true;
     }

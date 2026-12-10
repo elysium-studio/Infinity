@@ -145,7 +145,7 @@
     <value>Editar</value>
   </data>
   <data name="ScrollShortcutRecordingHint.Text" xml:space="preserve">
-    <value>Pressione teclas de atalho...</value>
+    <value>Pressione teclas de atalho</value>
   </data>
   <data name="ScrollShortcutPressKeysToSave" xml:space="preserve">
     <value>Pressione as teclas {0} para salvar este atalho.</value>
@@ -295,7 +295,7 @@
     <value>Ilimitado</value>
   </data>
   <data name="WindowSearchBox.PlaceholderText" xml:space="preserve">
-    <value>Encontre uma janela da área de trabalho...</value>
+    <value>Encontre uma janela da área de trabalho</value>
   </data>
   <data name="WindowsSectionTitle.Text" xml:space="preserve">
     <value>Janelas</value>

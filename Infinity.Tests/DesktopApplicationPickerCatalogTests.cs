@@ -16,7 +16,6 @@ public sealed class DesktopApplicationPickerCatalogTests
         Assert.Equal(1, source.ApplicationRequestCount);
     }
 
-
     [Fact]
     public async Task IconsRemainLazyAndAreDelegatedPerRequest()
     {
@@ -28,13 +27,12 @@ public sealed class DesktopApplicationPickerCatalogTests
         Assert.Equal(1, source.IconRequestCount);
     }
 
-
-    private sealed class TestApplicationCatalog : IApplicationCatalog
+    private sealed class TestApplicationCatalog :
+        IApplicationCatalog
     {
         public int ApplicationRequestCount { get; private set; }
 
         public int IconRequestCount { get; private set; }
-
 
         public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default)
         {
@@ -42,8 +40,8 @@ public sealed class DesktopApplicationPickerCatalogTests
             return Task.FromResult<IReadOnlyList<LaunchableApplication>>([new("calculator", "Calculator")]);
         }
 
-
-        public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
+        public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,
+            CancellationToken cancellationToken = default)
         {
             IconRequestCount++;
             return Task.FromResult<ApplicationIcon?>(null);

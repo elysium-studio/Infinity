@@ -8,18 +8,28 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class InfinityGlanceBridge(
-    ILogger<InfinityGlanceBridge> logger) : BackgroundService, IInfinityGlanceBridge
+public sealed class InfinityGlanceBridge(ILogger<InfinityGlanceBridge> logger) :
+    BackgroundService,
+    IInfinityGlanceBridge
 {
     private readonly Lock synchronization = new();
+
     private readonly SemaphoreSlim updateSignal = new(0, 1);
+
     private InfinityPageNavigationState? latestState;
+
     private bool? latestVisibility;
+
     private InfinityPageNavigationSurface visibleSurfaces;
+
     private bool pageUpdatePending;
+
     private bool visibilityUpdatePending;
+
     private bool isPageNavigationAvailable;
+
     private int updateQueued;
+
     private int disposed;
 
     public bool IsPageNavigationAvailable
@@ -32,7 +42,6 @@ public sealed class InfinityGlanceBridge(
             }
         }
     }
-
 
     public event EventHandler<InfinityGlanceAvailabilityChangedEventArgs>? AvailabilityChanged;
 
@@ -48,7 +57,6 @@ public sealed class InfinityGlanceBridge(
         SignalUpdate();
     }
 
-
     public void SetPageNavigationSurfaceVisible(InfinityPageNavigationSurface surface, bool isVisible)
     {
         ArgumentOutOfRangeException.ThrowIfEqual(surface, InfinityPageNavigationSurface.None);
@@ -57,7 +65,6 @@ public sealed class InfinityGlanceBridge(
             SignalUpdate();
         }
     }
-
 
     internal bool TrySetPageNavigationSurfaceVisibility(InfinityPageNavigationSurface surface, bool isVisible)
     {
@@ -79,7 +86,6 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
     internal bool TrySetLatestState(InfinityPageNavigationState state)
     {
         lock (synchronization)
@@ -95,7 +101,6 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
     internal (InfinityPageNavigationState? State, bool? Visibility) TakePendingUpdates()
     {
         lock (synchronization)
@@ -108,7 +113,6 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
     public override void Dispose()
     {
         if (Interlocked.Exchange(ref disposed, 1) != 0)
@@ -119,7 +123,6 @@ public sealed class InfinityGlanceBridge(
         base.Dispose();
         updateSignal.Dispose();
     }
-
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -158,7 +161,6 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
     private async Task RunConnectionAsync(NamedPipeClientStream pipe, CancellationToken cancellationToken)
     {
         using StreamReader reader = new(pipe, Encoding.UTF8, false, leaveOpen: true);
@@ -184,7 +186,6 @@ public sealed class InfinityGlanceBridge(
         {
         }
     }
-
 
     private async Task ReadMessagesAsync(StreamReader reader, CancellationToken cancellationToken)
     {
@@ -213,7 +214,6 @@ public sealed class InfinityGlanceBridge(
             }
         }
     }
-
 
     private async Task WriteUpdatesAsync(StreamWriter writer, CancellationToken cancellationToken)
     {
@@ -255,7 +255,6 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
     private void QueueLatestUpdates()
     {
         lock (synchronization)
@@ -266,7 +265,6 @@ public sealed class InfinityGlanceBridge(
 
         SignalUpdate();
     }
-
 
     private void SignalUpdate()
     {
@@ -285,14 +283,14 @@ public sealed class InfinityGlanceBridge(
         }
     }
 
-
-    private static async Task WriteAsync(StreamWriter writer, GlanceBridgeWireMessage message, CancellationToken cancellationToken)
+    private static async Task WriteAsync(StreamWriter writer,
+        GlanceBridgeWireMessage message,
+        CancellationToken cancellationToken)
     {
         string json = JsonSerializer.Serialize(message, GlanceBridgeJsonContext.Default.GlanceBridgeWireMessage);
         await writer.WriteLineAsync(json.AsMemory(), cancellationToken);
         await writer.FlushAsync(cancellationToken);
     }
-
 
     private void UpdateAvailability(bool value)
     {

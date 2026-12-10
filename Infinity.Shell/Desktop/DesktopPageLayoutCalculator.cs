@@ -6,7 +6,12 @@ public sealed class DesktopPageLayoutCalculator
 
     public int CalculateVisiblePageCapacity(double viewportWidth, double desktopWidth, double overviewScale) => viewportWidth > 0 && desktopWidth > 0 && overviewScale > 0 ? (int)Math.Ceiling(viewportWidth / (desktopWidth * overviewScale)) + 4 : 0;
 
-    public (int FirstPage, int LastPage) CalculateVisiblePageRange(int? maximumPageCount, double visualOffset, double desktopWidth, double viewportWidth, double overviewScale, double spacingProgress = 1)
+    public (int FirstPage, int LastPage) CalculateVisiblePageRange(int? maximumPageCount,
+        double visualOffset,
+        double desktopWidth,
+        double viewportWidth,
+        double overviewScale,
+        double spacingProgress = 1)
     {
         if (desktopWidth <= 0 || viewportWidth <= 0 || overviewScale <= 0 || maximumPageCount == 0)
         {
@@ -30,12 +35,17 @@ public sealed class DesktopPageLayoutCalculator
         return (firstPage, lastPage);
     }
 
-
     public double CalculatePageX(int page, double desktopWidth, double offset, double spacingProgress = 1) => (page * (desktopWidth + (PageSpacing * spacingProgress))) - CalculateContentOffset(offset, desktopWidth, spacingProgress);
 
     public double CalculateContentOffset(double offset, double desktopWidth, double spacingProgress = 1) => desktopWidth > 0 ? offset * ((desktopWidth + (PageSpacing * spacingProgress)) / desktopWidth) : offset;
 
-    public double CalculateWindowX(double x, int canvasX, int windowWidth, int monitorOriginX, double desktopWidth, double offset, double spacingProgress = 1)
+    public double CalculateWindowX(double x,
+        int canvasX,
+        int windowWidth,
+        int monitorOriginX,
+        double desktopWidth,
+        double offset,
+        double spacingProgress = 1)
     {
         if (desktopWidth <= 0)
         {

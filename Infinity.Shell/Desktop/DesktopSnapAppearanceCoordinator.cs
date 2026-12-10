@@ -4,8 +4,7 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopSnapAppearanceCoordinator(
-    IWindowStore windows,
+public sealed class DesktopSnapAppearanceCoordinator(IWindowStore windows,
     IWorkspace workspace,
     PageLayoutStore layouts,
     DesktopSnapLayoutCatalog catalog,
@@ -14,10 +13,15 @@ public sealed class DesktopSnapAppearanceCoordinator(
     DesktopWindowFrameGeometry frameGeometry)
 {
     private readonly HashSet<nint> slotted = [];
+
     private readonly HashSet<nint> dragging = [];
+
     private readonly HashSet<nint> observed = [];
+
     private readonly HashSet<nint> attempted = [];
+
     private readonly Lock gate = new();
+
     private bool started;
 
     public bool IsSlotted(nint handle)
@@ -27,7 +31,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
             return slotted.Contains(handle);
         }
     }
-
 
     public void Start()
     {
@@ -44,7 +47,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
         workspace.WorkspaceLayoutChanged += HandleWorkspaceChanged;
         RefreshAll();
     }
-
 
     public void Stop()
     {
@@ -73,7 +75,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
         }
     }
 
-
     public void BeginMove(nint handle)
     {
         lock (gate)
@@ -84,7 +85,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
             appearance.Restore(handle);
         }
     }
-
 
     public void EndMove(nint handle)
     {
@@ -98,7 +98,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
             Refresh(window);
         }
     }
-
 
     public void Refresh(TrackedWindow window)
     {
@@ -124,7 +123,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
             }
         }
     }
-
 
     private bool MatchesSlot(TrackedWindow window)
     {
@@ -153,7 +151,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
         return false;
     }
 
-
     private void HandleChanged(object? sender, TrackedWindow window) => Refresh(window);
 
     private void HandleRemoved(object? sender, nint handle)
@@ -167,7 +164,6 @@ public sealed class DesktopSnapAppearanceCoordinator(
             appearance.Restore(handle);
         }
     }
-
 
     private void HandleLayoutChanged(int page, DesktopSnapLayoutKind layout) => RefreshAll();
 

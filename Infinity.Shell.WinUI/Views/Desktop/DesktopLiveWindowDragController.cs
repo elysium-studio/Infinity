@@ -12,25 +12,40 @@ namespace Infinity.Shell.WinUI;
 public sealed class DesktopLiveWindowDragController
 {
     private readonly DesktopLiveWindowDragGesture gesture = new();
+
     private readonly DesktopContentDragNavigation navigation = new();
+
     private readonly DesktopOverviewView overlay;
+
     private readonly DesktopScrollPreviewView preview;
+
     private readonly IModifierKeyState modifiers;
+
     private readonly IWindowDragGuard dragGuard;
+
     private readonly IWindowStore windows;
+
     private readonly IWindowGeometryReader geometry;
+
     private readonly ITrackedWindowDragController dragController;
+
     private readonly ILogger<DesktopLiveWindowDragController> logger;
+
     private readonly DispatcherQueue dispatcher;
+
     private bool handingOff;
+
     private nint candidateWindow;
+
     private volatile bool isActive;
+
     private int pointerRefreshQueued;
+
     private int? releasedThrowDirection;
+
     private DesktopSnapPlacement? throwOrigin;
 
-    public DesktopLiveWindowDragController(
-        DesktopOverviewView overlay,
+    public DesktopLiveWindowDragController(DesktopOverviewView overlay,
         DesktopScrollPreviewView preview,
         IModifierKeyState modifiers,
         IWindowEventListener events,

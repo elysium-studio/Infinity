@@ -25,10 +25,10 @@ public sealed class DesktopDragBoundaryCalculatorTests
         Assert.Equal(650, y);
     }
 
-
     private static DesktopDragBoundaryCalculator CreateCalculator() => new(new TestPager(), new TestScroller(), new TestWorkspace(), new DesktopPageLayoutCalculator());
 
-    private sealed class TestPager : IPager
+    private sealed class TestPager :
+        IPager
     {
         public event Action<int>? PageChanged;
 
@@ -46,19 +46,17 @@ public sealed class DesktopDragBoundaryCalculatorTests
         {
         }
 
-
         public void Start()
         {
         }
-
 
         public void Stop()
         {
         }
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

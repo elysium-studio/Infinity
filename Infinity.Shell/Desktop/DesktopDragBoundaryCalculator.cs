@@ -3,8 +3,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class DesktopDragBoundaryCalculator(
-    IPager pager,
+public sealed class DesktopDragBoundaryCalculator(IPager pager,
     IScroller scroller,
     IWorkspace workspace,
     DesktopPageLayoutCalculator pageLayoutCalculator)
@@ -13,7 +12,11 @@ public sealed class DesktopDragBoundaryCalculator(
 
     public void SetWorkAreaOffsetY(double value) => workAreaOffsetY = double.IsFinite(value) ? value : 0;
 
-    public (double X, double Y) Constrain(double pointerX, double pointerY, double viewportWidth, double viewportHeight, double overviewScale)
+    public (double X, double Y) Constrain(double pointerX,
+        double pointerY,
+        double viewportWidth,
+        double viewportHeight,
+        double overviewScale)
     {
         DesktopDragBounds bounds = GetBounds(viewportWidth, viewportHeight, overviewScale);
         if (!double.IsFinite(pointerX) || !double.IsFinite(pointerY) || !bounds.IsValid)
@@ -23,7 +26,6 @@ public sealed class DesktopDragBoundaryCalculator(
 
         return (Math.Clamp(pointerX, bounds.MinimumX, bounds.MaximumX), Math.Clamp(pointerY, bounds.MinimumY, bounds.MaximumY));
     }
-
 
     public double ConstrainHorizontal(double pointerX, double viewportWidth, double overviewScale)
     {
@@ -35,7 +37,6 @@ public sealed class DesktopDragBoundaryCalculator(
         DesktopDragBounds bounds = GetBounds(viewportWidth, workspace.Height, overviewScale);
         return bounds.IsValid ? Math.Clamp(pointerX, bounds.MinimumX, bounds.MaximumX) : pointerX;
     }
-
 
     public DesktopDragBounds GetBounds(double viewportWidth, double viewportHeight, double overviewScale)
     {
@@ -50,9 +51,6 @@ public sealed class DesktopDragBoundaryCalculator(
         double maximumY = Math.Min(viewportHeight, minimumY + pageHeight);
         return new(minimumX, minimumY, maximumX, maximumY);
     }
-
-
-
 
     private (double MinimumX, double MaximumX) GetHorizontalBounds(double viewportWidth, double overviewScale)
     {
@@ -71,7 +69,6 @@ public sealed class DesktopDragBoundaryCalculator(
         maximumX = Math.Clamp(maximumX, minimumX, viewportWidth);
         return (minimumX, maximumX);
     }
-
 
     private bool HasValidDesktop(double overviewScale) => double.IsFinite(overviewScale) && overviewScale > 0 && workspace.Width > 0 && workspace.Height > 0;
 

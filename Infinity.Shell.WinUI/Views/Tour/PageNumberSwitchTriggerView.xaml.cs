@@ -2,7 +2,8 @@ using Microsoft.UI.Xaml.Controls;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed partial class PageNumberSwitchTriggerView : UserControl
+public sealed partial class PageNumberSwitchTriggerView :
+    UserControl
 {
     public PageNumberSwitchTriggerView() => InitializeComponent();
 

@@ -7,11 +7,15 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed unsafe partial class WindowBoundaryResizer : IWindowBoundaryResizer
+public sealed unsafe partial class WindowBoundaryResizer :
+    IWindowBoundaryResizer
 {
     private const uint GetMinMaxInfo = 0x0024;
+
     private const uint AbortIfHungAndBlock = 0x0003;
+
     private const uint QueryTimeoutMilliseconds = 20;
+
     private const SET_WINDOW_POS_FLAGS ResizeFlags = SET_WINDOW_POS_FLAGS.SWP_ASYNCWINDOWPOS | SET_WINDOW_POS_FLAGS.SWP_NOACTIVATE | SET_WINDOW_POS_FLAGS.SWP_NOZORDER | SET_WINDOW_POS_FLAGS.SWP_NOOWNERZORDER;
 
     public bool TryGetLimits(nint handle, out WindowResizeLimits limits)
@@ -58,15 +62,25 @@ public sealed unsafe partial class WindowBoundaryResizer : IWindowBoundaryResize
     private static partial int GetSystemMetricsForDpi(int index, uint dpi);
 
     [LibraryImport("user32.dll")]
-    private static partial nint SendMessageTimeoutW(nint hwnd, uint message, nuint wParam, MinMaxInfo* info, uint flags, uint timeout, out nuint result);
+    private static partial nint SendMessageTimeoutW(nint hwnd,
+        uint message,
+        nuint wParam,
+        MinMaxInfo* info,
+        uint flags,
+        uint timeout,
+        out nuint result);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct MinMaxInfo
     {
         public Point Reserved;
+
         public Point MaximumSize;
+
         public Point MaximumPosition;
+
         public Point MinimumTrackSize;
+
         public Point MaximumTrackSize;
     }
 }

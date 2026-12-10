@@ -1,6 +1,7 @@
 namespace Infinity.Tests;
 
-internal sealed class ManualScrollTimeProvider : TimeProvider
+internal sealed class ManualScrollTimeProvider :
+    TimeProvider
 {
     private long timestamp;
 

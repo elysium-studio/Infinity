@@ -16,7 +16,6 @@ public sealed class SettingsNavigationPathResolverTests
         Assert.Equal([root, child], path);
     }
 
-
     [Fact]
     public void SelectionPathFindsNestedItemAndOpensItsDefaultChild()
     {
@@ -26,7 +25,6 @@ public sealed class SettingsNavigationPathResolverTests
         IReadOnlyList<ISettingViewModel> path = resolver.GetSelectionPath([root], section);
         Assert.Equal([root, section, leaf], path);
     }
-
 
     [Fact]
     public void BreadcrumbPathReturnsToSectionDefaultChild()
@@ -39,7 +37,6 @@ public sealed class SettingsNavigationPathResolverTests
         Assert.Equal([root, section, firstLeaf], path);
     }
 
-
     [Fact]
     public void BackPathRemovesOnlyCurrentItem()
     {
@@ -50,10 +47,10 @@ public sealed class SettingsNavigationPathResolverTests
         Assert.Equal([root, section], path);
     }
 
-
-    private sealed class TestSetting(
-        string title,
-        IReadOnlyList<ISettingViewModel>? children = null) : List<object>, ISettingViewModel
+    private sealed class TestSetting(string title,
+        IReadOnlyList<ISettingViewModel>? children = null) :
+        List<object>,
+        ISettingViewModel
     {
         public IReadOnlyList<ISettingViewModel> Children { get; } = children ?? [];
 
@@ -69,7 +66,6 @@ public sealed class SettingsNavigationPathResolverTests
             {
             }
         }
-
 
         public void Dispose()
         {

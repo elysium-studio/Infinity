@@ -5,13 +5,18 @@ using Microsoft.Extensions.Logging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed partial class ApplicationCatalog(
-    ILogger<ApplicationCatalog> logger) : IApplicationCatalog, IApplicationLauncher
+public sealed partial class ApplicationCatalog(ILogger<ApplicationCatalog> logger) :
+    IApplicationCatalog,
+    IApplicationLauncher
 {
     private const string LibraryName = "Infinity.Platform.Windows.Native.dll";
+
     private const int ApplicationIconSize = 32;
+
     private readonly Lock syncRoot = new();
+
     private readonly ConcurrentDictionary<string, Task<ApplicationIcon?>> cachedIcons = new(StringComparer.Ordinal);
+
     private Task<IReadOnlyList<LaunchableApplication>>? cachedApplications;
 
     public Task<IReadOnlyList<LaunchableApplication>> GetApplicationsAsync(CancellationToken cancellationToken = default)
@@ -24,7 +29,6 @@ public sealed partial class ApplicationCatalog(
 
         return cancellationToken.CanBeCanceled ? applications.WaitAsync(cancellationToken) : applications;
     }
-
 
     public bool TryLaunch(LaunchableApplication application)
     {
@@ -47,14 +51,13 @@ public sealed partial class ApplicationCatalog(
         return false;
     }
 
-
-    public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application, CancellationToken cancellationToken = default)
+    public Task<ApplicationIcon?> GetIconAsync(LaunchableApplication application,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(application);
         Task<ApplicationIcon?> icon = cachedIcons.GetOrAdd(application.Id, id => Task.Run(() => GetIcon(id)));
         return cancellationToken.CanBeCanceled ? icon.WaitAsync(cancellationToken) : icon;
     }
-
 
     private IReadOnlyList<LaunchableApplication> EnumerateApplications()
     {
@@ -93,7 +96,6 @@ public sealed partial class ApplicationCatalog(
         }
     }
 
-
     private ApplicationIcon? GetIcon(string parsingName)
     {
         nint buffer = 0;
@@ -123,7 +125,6 @@ public sealed partial class ApplicationCatalog(
         }
     }
 
-
     [LibraryImport(LibraryName, EntryPoint = "ApplicationCatalog_Enumerate")]
     private static partial int ApplicationCatalog_Enumerate(out nint buffer, out int characterCount);
 
@@ -131,7 +132,11 @@ public sealed partial class ApplicationCatalog(
     private static partial void ApplicationCatalog_Free(nint buffer);
 
     [LibraryImport(LibraryName, EntryPoint = "ApplicationCatalog_GetIcon", StringMarshalling = StringMarshalling.Utf16)]
-    private static partial int ApplicationCatalog_GetIcon(string parsingName, int requestedSize, out nint buffer, out int width, out int height);
+    private static partial int ApplicationCatalog_GetIcon(string parsingName,
+        int requestedSize,
+        out nint buffer,
+        out int width,
+        out int height);
 
     [LibraryImport(LibraryName, EntryPoint = "ApplicationCatalog_FreeIcon")]
     private static partial void ApplicationCatalog_FreeIcon(nint buffer);

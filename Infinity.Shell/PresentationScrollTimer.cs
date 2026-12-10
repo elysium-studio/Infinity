@@ -3,17 +3,23 @@ using Infinity.Platform.Abstractions;
 
 namespace Infinity.Shell;
 
-public sealed class PresentationScrollTimer : IScrollTimer, IDisposable
+public sealed class PresentationScrollTimer :
+    IScrollTimer,
+    IDisposable
 {
     private readonly IScrollTimer desktopTimer;
+
     private readonly IScrollTimer presentationTimer;
+
     private readonly IScrollPresentationSession presentationSession;
+
     private readonly Lock syncLock = new();
+
     private IScrollTimer? activeTimer;
+
     private bool disposed;
 
-    public PresentationScrollTimer(
-        IScrollTimer desktopTimer,
+    public PresentationScrollTimer(IScrollTimer desktopTimer,
         IScrollTimer presentationTimer,
         IScrollPresentationSession presentationSession)
     {

@@ -27,7 +27,6 @@ public sealed class StartupPageRestorerTests
         Assert.Equal(2600, secondPageWindow.CanvasX);
     }
 
-
     [Fact]
     public void RestoreKeepsPartiallyVisibleWindowsOnCurrentPage()
     {
@@ -43,7 +42,6 @@ public sealed class StartupPageRestorerTests
         Assert.Equal(-1810, window.CanvasX);
     }
 
-
     [Fact]
     public void RestoreUsesTrackedBoundsWhenVisibleFrameCannotBeRead()
     {
@@ -57,8 +55,9 @@ public sealed class StartupPageRestorerTests
         Assert.Equal(100, window.CanvasX);
     }
 
-
-    private static StartupPageRestorer CreateRestorer(WindowStore store, PanState state, IWindowGeometryReader geometryReader) => new(store, state, new TestWorkspace(), geometryReader, NullLogger<StartupPageRestorer>.Instance);
+    private static StartupPageRestorer CreateRestorer(WindowStore store,
+        PanState state,
+        IWindowGeometryReader geometryReader) => new(store, state, new TestWorkspace(), geometryReader, NullLogger<StartupPageRestorer>.Instance);
 
     private static TrackedWindow CreateWindow(int handle, int canvasX, int width) => new()
     {
@@ -69,7 +68,8 @@ public sealed class StartupPageRestorerTests
         Height = 600
     };
 
-    private sealed class TestGeometryReader : IWindowGeometryReader
+    private sealed class TestGeometryReader :
+        IWindowGeometryReader
     {
         private readonly Dictionary<IntPtr, Geometry> visibleGeometries = [];
 
@@ -99,16 +99,14 @@ public sealed class StartupPageRestorerTests
             return false;
         }
 
-
-        private readonly record struct Geometry(
-            int X,
+        private readonly record struct Geometry(int X,
             int Y,
             int Width,
             int Height);
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

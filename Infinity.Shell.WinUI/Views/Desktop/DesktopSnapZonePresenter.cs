@@ -8,18 +8,29 @@ using Windows.UI;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class DesktopSnapZonePresenter : IDisposable
+internal sealed class DesktopSnapZonePresenter :
+    IDisposable
 {
     private static readonly TimeSpan RevealDuration = TimeSpan.FromMilliseconds(167);
+
     private readonly List<Border> zones = [];
+
     private readonly DesktopSnapLayoutCatalog catalog;
+
     private readonly double visualScale;
+
     private readonly Visual visual;
+
     private DesktopSnapLayoutKind layout;
+
     private int highlightedSlot = -1;
+
     private double width;
+
     private double height;
+
     private bool isVisible;
+
     private bool disposed;
 
     public Canvas Host { get; } = new()
@@ -27,8 +38,7 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         IsHitTestVisible = false
     };
 
-    public DesktopSnapZonePresenter(
-        DesktopSnapLayoutCatalog catalog,
+    public DesktopSnapZonePresenter(DesktopSnapLayoutCatalog catalog,
         double scale)
     {
         this.catalog = catalog;
@@ -36,7 +46,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         visual = ElementCompositionPreview.GetElementVisual(Host);
         visual.Opacity = 0;
     }
-
 
     public void Bind(double requestedWidth, double requestedHeight)
     {
@@ -51,7 +60,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         Host.Height = height;
         ArrangeZones();
     }
-
 
     public void Show(DesktopSnapLayoutKind requestedLayout, int highlightedSlot = -1, bool animate = true)
     {
@@ -83,7 +91,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         AnimateOpacity(1, animate);
     }
 
-
     public void Hide(bool animate = true)
     {
         if (!isVisible && animate)
@@ -94,7 +101,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         isVisible = false;
         AnimateOpacity(0, animate);
     }
-
 
     public void Dispose()
     {
@@ -109,7 +115,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         zones.Clear();
         GC.SuppressFinalize(this);
     }
-
 
     private void CreateZones()
     {
@@ -137,7 +142,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         ArrangeZones();
     }
 
-
     private void ArrangeZones()
     {
         const double gap = DesktopSnapPlacementResolver.SlotGap;
@@ -156,7 +160,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
         }
     }
 
-
     private void UpdateHighlight(int highlightedSlot)
     {
         for (int index = 0; index < zones.Count; index++)
@@ -166,7 +169,6 @@ internal sealed class DesktopSnapZonePresenter : IDisposable
             zones[index].BorderBrush = highlighted ? FluentVisualResources.GetBrush("AccentFillColorDefaultBrush", Color.FromArgb(255, 0, 120, 212)) : FluentVisualResources.GetBrush("SurfaceStrokeColorDefaultBrush", Color.FromArgb(96, 255, 255, 255));
         }
     }
-
 
     private void AnimateOpacity(float target, bool animate)
     {

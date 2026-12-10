@@ -18,7 +18,6 @@ public sealed class PagerNavigationTests
         Assert.Equal(["SuppressForegroundFollow", "ScrollTo:2000"], operations);
     }
 
-
     [Fact]
     public void PageIsNotCenteredWhenOffsetRoundsToPageButIsMisaligned()
     {
@@ -31,7 +30,6 @@ public sealed class PagerNavigationTests
         Assert.False(pager.IsPageCentered(1));
     }
 
-
     [Fact]
     public void PageIsCenteredAtItsExactOffset()
     {
@@ -41,9 +39,8 @@ public sealed class PagerNavigationTests
         Assert.True(pager.IsPageCentered(1));
     }
 
-
-    private sealed class TestNavigationScroller(
-        List<string> operations) : IScroller
+    private sealed class TestNavigationScroller(List<string> operations) :
+        IScroller
     {
         public event EventHandler? ScrollStarted;
 
@@ -51,16 +48,13 @@ public sealed class PagerNavigationTests
 
         public double VisualOffset { get; private set; }
 
-
         public void CancelNavigation()
         {
         }
 
-
         public void CommitPresentation()
         {
         }
-
 
         public void Dispose() => GC.SuppressFinalize(this);
 
@@ -68,23 +62,19 @@ public sealed class PagerNavigationTests
         {
         }
 
-
         public void Reposition()
         {
         }
 
-
         public void Reset()
         {
         }
-
 
         public void ScrollTo(double offset, bool animate = true)
         {
             operations.Add($"ScrollTo:{offset}");
             VisualOffset = offset;
         }
-
 
         public void SetVisualOffset(double offset) => VisualOffset = offset;
 
@@ -93,8 +83,8 @@ public sealed class PagerNavigationTests
         public void Stop() => ScrollStopped?.Invoke(this, EventArgs.Empty);
     }
 
-
-    private sealed class TestWorkspace : IWorkspace
+    private sealed class TestWorkspace :
+        IWorkspace
     {
         public event EventHandler? WorkspaceLayoutChanged;
 

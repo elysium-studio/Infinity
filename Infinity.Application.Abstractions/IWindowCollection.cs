@@ -18,7 +18,6 @@ public interface IWindowCollection
 
     IEnumerable<TrackedWindow> AllTrackedWindows { get; }
 
-
     bool TryGetTrackedWindow(IntPtr handle, out TrackedWindow? trackedWindow);
 
     void Queue(bool refreshWindowStack);

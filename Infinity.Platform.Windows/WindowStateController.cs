@@ -5,7 +5,8 @@ using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace Infinity.Platform.Windows;
 
-public sealed class WindowStateController : IWindowStateController
+public sealed class WindowStateController :
+    IWindowStateController
 {
     public WindowCommandState GetState(nint windowHandle)
     {
@@ -22,7 +23,6 @@ public sealed class WindowStateController : IWindowStateController
         bool hasMaximizeBox = style.HasFlag(WINDOW_STYLE.WS_MAXIMIZEBOX);
         return new(hasMinimizeBox && !isMinimized, hasMaximizeBox && !isMaximized, isMaximized);
     }
-
 
     public bool TryMaximize(nint windowHandle) => TryShow(windowHandle, SHOW_WINDOW_CMD.SW_MAXIMIZE);
 
@@ -50,7 +50,6 @@ public sealed class WindowStateController : IWindowStateController
         bounds = new(rectangle.left, rectangle.top, rectangle.Width, rectangle.Height);
         return true;
     }
-
 
     public bool TryMinimize(nint windowHandle) => TryShow(windowHandle, SHOW_WINDOW_CMD.SW_MINIMIZE);
 

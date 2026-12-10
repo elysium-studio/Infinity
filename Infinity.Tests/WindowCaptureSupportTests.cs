@@ -29,7 +29,6 @@ public sealed class WindowCaptureSupportTests
         Assert.Equal(1, calls);
     }
 
-
     [Fact]
     public void FailedProbeIsContainedAndNotRetriedByInput()
     {

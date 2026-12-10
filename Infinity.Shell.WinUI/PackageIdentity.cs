@@ -6,6 +6,7 @@ namespace Infinity.Shell.WinUI;
 internal static partial class PackageIdentity
 {
     private const int AppModelErrorNoPackage = 15700;
+
     private const int ErrorInsufficientBuffer = 122;
 
     public static bool IsPackaged
@@ -27,7 +28,6 @@ internal static partial class PackageIdentity
             throw new Win32Exception(result);
         }
     }
-
 
     [LibraryImport("kernel32.dll")]
     private static partial int GetCurrentPackageFullName(ref uint packageFullNameLength, nint packageFullName);

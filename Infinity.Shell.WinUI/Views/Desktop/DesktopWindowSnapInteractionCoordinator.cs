@@ -3,8 +3,7 @@ using Infinity.Application.Abstractions;
 
 namespace Infinity.Shell.WinUI;
 
-public sealed class DesktopWindowSnapInteractionCoordinator(
-    DesktopOverviewConfiguration configuration,
+public sealed class DesktopWindowSnapInteractionCoordinator(DesktopOverviewConfiguration configuration,
     DesktopPageStrip pageStrip,
     DesktopSnapPlacementResolver placementResolver,
     DesktopSnapSlotOccupancyResolver occupancyResolver,
@@ -12,10 +11,15 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
     IWindowCollection windowCollection)
 {
     private nint activeWindow;
+
     private bool isActive;
+
     private int monitorOriginX;
+
     private int monitorOriginY;
+
     private double pointerX;
+
     private double pointerY;
 
     public void Start(int originX, int originY)
@@ -32,13 +36,11 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
         previews.WindowDragCompleted += HandleWindowDragCompleted;
     }
 
-
     public void UpdateMonitorOrigin(int originX, int originY)
     {
         monitorOriginX = originX;
         monitorOriginY = originY;
     }
-
 
     public void Stop()
     {
@@ -52,7 +54,6 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
         isActive = false;
         Clear();
     }
-
 
     public void Refresh()
     {
@@ -86,7 +87,6 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
         previews.SetSnapTarget(activeWindow, new DesktopWindowSnapTarget(placement, occupant?.Handle ?? 0));
     }
 
-
     public void Clear()
     {
         ClearPreviewTarget();
@@ -98,7 +98,6 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
         pageStrip.ClearWindowSnapTarget();
     }
 
-
     private void HandleWindowDragMoved(nint handle, double x, double y)
     {
         activeWindow = handle;
@@ -107,7 +106,6 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
         Refresh();
     }
 
-
     private void HandleWindowDragCompleted(nint handle)
     {
         if (activeWindow == handle)
@@ -115,7 +113,6 @@ public sealed class DesktopWindowSnapInteractionCoordinator(
             Clear();
         }
     }
-
 
     private void ClearPreviewTarget()
     {
