@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>Bardzo szybko</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>Otwórz ustawienia lub zamknij Infinity za pomocą ikony w zasobniku</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>Pokaż w zasobniku systemowym</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>Automatycznie uruchamiaj Infinity po zalogowaniu</value>
   </data>

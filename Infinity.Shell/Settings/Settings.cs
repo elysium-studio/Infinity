@@ -30,6 +30,8 @@ public sealed class Settings
 
     public bool ShowHintOnStartup { get; set; } = true;
 
+    public bool ShowInSystemTray { get; set; }
+
     public bool ShowOverviewApplicationDock { get; set; } = true;
 
     public bool ShowOverviewKeyboardShortcutButton { get; set; } = true;

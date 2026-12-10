@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>非常に速い</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>トレイ アイコンから設定を開いたり、Infinity を終了したりできます</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>システム トレイに表示</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>サインイン時に Infinity を自動的に起動する</value>
   </data>

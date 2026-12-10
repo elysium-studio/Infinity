@@ -83,7 +83,6 @@ public sealed class DesktopModule :
             .AddSingleton<DesktopOverviewInputController>()
             .AddSingleton<DesktopWindowSnapInteractionCoordinator>()
             .AddSingleton<DesktopOverviewLayoutPresenter>()
-            .AddSingleton<IDesktopOverviewSettingsNavigator, DesktopOverviewSettingsNavigator>()
             .AddSingleton<DesktopOverviewSessionController>()
             .AddSingleton<WindowInputTransparencyController>()
             .AddSingleton<DesktopShortcutHintsViewModel>()

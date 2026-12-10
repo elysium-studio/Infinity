@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using Elysium.Application.Abstractions;
 using Elysium.Presentation.Abstractions;
 using Microsoft.UI.Windowing;
@@ -42,9 +44,12 @@ public sealed partial class SettingsWindow :
         this.navigationPathResolver = navigationPathResolver;
 
         InitializeComponent();
+
+        Title = "Infinity";
         Closed += HandleClosed;
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "Infinity.ico"));
         OverlappedPresenter presenter = (OverlappedPresenter)AppWindow.Presenter;
         presenter.IsResizable = false;
         presenter.IsMinimizable = false;

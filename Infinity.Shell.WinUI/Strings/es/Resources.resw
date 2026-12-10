@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>muy rapido</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>Abre Configuración o sal de Infinity desde el icono de la bandeja</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>Mostrar en la bandeja del sistema</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>Inicie Infinity automáticamente al iniciar sesión</value>
   </data>

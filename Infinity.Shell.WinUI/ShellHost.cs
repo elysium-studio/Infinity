@@ -3,6 +3,7 @@ using System.IO;
 using Elysium.Application.Abstractions;
 using Elysium.Application.DependencyInjection;
 using Infinity.Application.DependencyInjection;
+using Infinity.Platform.Windows;
 using Infinity.Platform.Windows.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -15,7 +16,8 @@ internal static class ShellHost
 {
     public static IHost Build(DispatcherQueue dispatcher,
         Action<Action<Exception?>> registerExceptionHandler,
-        IApplicationLifetime lifetime)
+        IApplicationLifetime lifetime,
+        InstanceActivation activation)
     {
         string applicationData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Infinity");
 
@@ -23,6 +25,7 @@ internal static class ShellHost
             .UseWritableContentRoot(applicationData)
             .ConfigureServices(services => services
                 .AddSingleton(lifetime)
+                .AddSingleton(activation)
                 .AddSingleton<LaunchRouter>()
                 .AddInfinityApplication()
                 .AddInfinityPlatform()
@@ -39,7 +42,9 @@ internal static class ShellHost
                     new TourModule(),
                     new UpdateModule(),
                     new WindowsSettingsModule(),
-                    new WindowingModule()))
+                    new WindowingModule())
+                .AddHostedService<InfinityTray>()
+                .AddHostedService<SettingsActivationService>())
             .Build();
     }
 }

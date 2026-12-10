@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Elysium.Application;
 using Elysium.UI.WinUI;
+using Infinity.Platform.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -10,7 +11,7 @@ using Microsoft.UI.Dispatching;
 
 namespace Infinity.Shell.WinUI;
 
-internal sealed class ShellSession
+internal sealed class ShellSession(InstanceActivation activation)
 {
     private readonly Lock shutdownLock = new();
 
@@ -35,7 +36,7 @@ internal sealed class ShellSession
         ILogger<ShellSession>? logger = null;
         try
         {
-            startingHost = ShellHost.Build(dispatcher, registerExceptionHandler, new ApplicationLifetime(ShutdownAsync));
+            startingHost = ShellHost.Build(dispatcher, registerExceptionHandler, new ApplicationLifetime(ShutdownAsync), activation);
             host = startingHost;
             IServiceProvider services = startingHost.Services;
             logger = services.GetRequiredService<ILogger<ShellSession>>();

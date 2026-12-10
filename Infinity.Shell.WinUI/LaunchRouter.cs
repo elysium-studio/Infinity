@@ -13,6 +13,7 @@ internal sealed class LaunchRouter(INavigator navigator,
 #if DEBUG
     DispatcherQueue dispatcher,
     DesktopOverviewConfiguration configuration,
+    SettingsNavigation settingsNavigation,
 #endif
     ILogger<LaunchRouter> logger)
 {
@@ -60,7 +61,7 @@ internal sealed class LaunchRouter(INavigator navigator,
                 await overview.OpenApplicationPickerForDebugAsync();
                 break;
             case DebugLaunchLevel.Settings:
-                await navigator.NavigateAsync(nameof(SettingsWindow));
+                await settingsNavigation.NavigateAsync();
                 break;
         }
     }

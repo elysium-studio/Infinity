@@ -7,6 +7,8 @@ public sealed class SettingsModule :
     IModule
 {
     public void Register(IServiceCollection services) => services
+        .AddSingleton<SettingsNavigation>()
+        .AddSingleton<IDesktopOverviewSettingsNavigator>(provider => provider.GetRequiredService<SettingsNavigation>())
         .AddTransient<SettingsNavigationPathResolver>()
         .AddView(ServiceLifetime.Transient, provider => ActivatorUtilities.CreateInstance<AboutDialog>(provider))
         .AddView(ServiceLifetime.Transient, provider => ActivatorUtilities.CreateInstance<QuitDialog>(provider))

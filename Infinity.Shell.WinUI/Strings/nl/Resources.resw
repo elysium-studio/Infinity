@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>Zeer snel</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>Open Instellingen of sluit Infinity af via het systeemvakpictogram</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>Weergeven in het systeemvak</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>Start Infinity automatisch wanneer u zich aanmeldt</value>
   </data>

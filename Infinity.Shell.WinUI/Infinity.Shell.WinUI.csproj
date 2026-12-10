@@ -52,6 +52,7 @@
 		<PackageReference Include="Elysium.Presentation" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Presentation.Abstractions" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Presentation.DependencyInjection" Version="$(ElysiumVersion)" />
+		<PackageReference Include="Elysium.UI.Controls.WinUI" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.UI.WinUI" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Updates" Version="$(ElysiumVersion)" />
 		<PackageReference Include="Elysium.Updates.Abstractions" Version="$(ElysiumVersion)" />

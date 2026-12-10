@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>非常快</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>通过托盘图标打开设置或退出 Infinity</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>在系统托盘中显示</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>登录时自动启动 Infinity</value>
   </data>

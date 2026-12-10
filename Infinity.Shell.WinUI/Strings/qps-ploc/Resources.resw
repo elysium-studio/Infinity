@@ -192,6 +192,12 @@
   <data name="SpeedVeryFastOption.Content" xml:space="preserve">
     <value>[!! Ṽëŕÿ Ƒàšţ ~~~ !!]</value>
   </data>
+  <data name="ShowInSystemTrayCard.Description" xml:space="preserve">
+    <value>[Ôþéñ Šéţţîñĝš ôŕ ǫûîţ Infinity ƒŕôɱ ţĥé ţŕåý îçôñ]</value>
+  </data>
+  <data name="ShowInSystemTrayCard.Header" xml:space="preserve">
+    <value>[Šĥôŵ îñ ţĥé šýšţéɱ ţŕåý]</value>
+  </data>
   <data name="StartWithWindowsCard.Description" xml:space="preserve">
     <value>[!! Àûţôɱàţîçàļļÿ ļàûñçħ Infinity ŵħëñ ÿôû šîĝñ îñ ~~~~~~~~~~~~~~ !!]</value>
   </data>

@@ -3,6 +3,8 @@ DCompositionWaitForCompositorClock
 RedrawWindow
 MSLLHOOKSTRUCT
 SetForegroundWindow
+AllowSetForegroundWindow
+GetNamedPipeServerProcessId
 ShowWindow
 GetAncestor
 CreateCompatibleBitmap

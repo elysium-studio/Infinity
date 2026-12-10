@@ -43,13 +43,10 @@
         <TitleBar
             x:Name="AppTitleBar"
             x:Uid="SettingsTitleBar"
+            Subtitle="Infinity"
             BackRequested="HandleBackRequested"
             IsBackButtonEnabled="False"
-            IsBackButtonVisible="False">
-            <TitleBar.IconSource>
-                <ImageIconSource ImageSource="ms-appx:///Assets/Infinity.png" />
-            </TitleBar.IconSource>
-        </TitleBar>
+            IsBackButtonVisible="False" />
         <NavigationView
             x:Name="SettingsNavigation"
             Grid.Row="1"
