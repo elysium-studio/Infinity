@@ -33,6 +33,8 @@
             Text="{x:Bind ViewModel.Copyright}" />
         <HyperlinkButton
             HorizontalAlignment="Center"
+            HorizontalContentAlignment="Center"
+            MinWidth="132"
             Padding="4,0"
             Content="elysiumstud.io"
             NavigateUri="{x:Bind ViewModel.WebsiteUri}" />
